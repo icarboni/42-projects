@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   arguments_check.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:38:57 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/07 15:33:30 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/07 16:19:32 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,19 @@ int	check_arguments(int argc, char **argv)
 	{
 		if (arguments_are_int(argv))
 			return (TRUE);
-		return (print_error("\nNo arguments - should be above the int limits!\n\n"), FALSE);
+		else
+		{
+			error("\nArguments should not be above the int limits!");
+			return (FALSE);
+		}
 	}
-	return (print_error("\n./philo[philos][death_time][eating_time][sleeping_time]\n\n"), FALSE);
+	error("\n./philo[philos][death_time][eating_time][sleeping_time]\n\n");
+	return (FALSE);
 }
 
 int	quantity_of_arguments(int argc)
 {
-	return !(argc < 5 || argc > 6)
+	return (!(argc < 5 || argc > 6));
 }
 
 int	arguments_are_int(char **argv)
