@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   philo.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/12/10 19:59:51 by icarboni          #+#    #+#             */
+/*   Updated: 2024/02/07 15:15:41 by icarboni         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../includes/philosophers.h"
 
 int	initialise_philosophers(t_general *general)
@@ -48,7 +60,7 @@ void	unlock_philosophers_mutex(t_general *philosophers)
 	pthread_mutex_unlock(philosophers->right_fork);
 }
 
-int	structs(t_general *general, char **argv)
+int	create_structs(t_general *general, char **argv)
 {
 	general->number_of_philosophers = ft_atoi(argv[1]);
 	general->time_to_die = ft_atoi(argv[2]);
@@ -70,9 +82,9 @@ int	main(int argc, char **argv)
 {
 	t_general	general;
 
-	if (arguments_are_correct(argc, argv))
+	if (check_arguments(argc, argv))
 	{
-		if (structs(&general, argv))
+		if (create_structs(&general, argv))
 		{
 			begin_philosophers_routine(&general);
 			begin_monitoring(&general);

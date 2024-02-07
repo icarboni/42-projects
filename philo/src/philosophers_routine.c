@@ -1,4 +1,16 @@
-#include "../../includes/philosophers.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   philosophers_routine.c                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/12/10 20:39:27 by icarboni          #+#    #+#             */
+/*   Updated: 2023/12/10 20:43:56 by icarboni         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../includes/philosophers.h"
 
 void	*philosophers_routine(void *arguments)
 {
