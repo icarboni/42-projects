@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosophers_routine.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:27 by icarboni          #+#    #+#             */
-/*   Updated: 2023/12/10 20:43:56 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/07 16:44:23 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,27 +14,27 @@
 
 void	*philosophers_routine(void *arguments)
 {
-	t_philo	*philosophers;
+	t_philo	*philosopher;
 
-	philosophers = (t_philo *)arguments;
-	while (philosophers->general->philosopher_dead == 0)
+	philosopher = (t_philo *)arguments;
+	while (philosopher->p->philosopher_dead == 0)
 	{
-		if (philosopher_is_dead(philosophers))
+		if (philosopher_is_dead(philosopher))
 			return (0);
-		philosopher_takes_forks(philosophers);
-		if (philosopher_is_dead(philosophers))
+		philosopher_takes_forks(philosopher);
+		if (philosopher_is_dead(philosopher))
 		{
-			pthread_mutex_unlock(philosophers->left_fork);
-			pthread_mutex_unlock(philosophers->right_fork);
+			pthread_mutex_unlock(philosopher->left_fork);
+			pthread_mutex_unlock(philosopher->right_fork);
 			return (0);
 		}
-		philosophers_is_eating(philosophers);
-		if (philosopher_is_dead(philosophers))
+		philosophers_is_eating(philosopher);
+		if (philosopher_is_dead(philosopher))
 			return (0);
-		philosophers_is_sleeping(philosophers);
-		if (philosopher_is_dead(philosophers))
+		philosophers_is_sleeping(philosopher);
+		if (philosopher_is_dead(philosopher))
 			return (0);
-		philosophers_is_thinking(philosophers);
+		philosophers_is_thinking(philosopher);
 	}
 	return (0);
 }
@@ -51,22 +51,22 @@ void	join_threads(t_general *data)
 	}
 }
 
-void	begin_philosophers_routine(t_general *data)
+void	begin_philosophers_routine(t_general *p)
 {
 	int	i;
 
 	i = 0;
-	data->starting_time = get_time();
-	while (i < data->number_of_philosophers)
+	p->starting_time = get_time();
+	while (i < p->number_of_philosophers)
 	{
-		pthread_create(&data->philosophers[i].thread_id,
-			NULL, &philosophers_routine, (void *)&data->philosophers[i]);
+		pthread_create(&p->philosophers[i].thread_id,
+			NULL, &philosophers_routine, (void *)&p->philosophers[i]);
 		i++;
 	}
 	i = 0;
-	while (i < data->number_of_philosophers)
+	while (i < p->number_of_philosophers)
 	{
-		pthread_join(data->philosophers[i].thread_id, NULL);
+		pthread_join(p->philosophers[i].thread_id, NULL);
 		i++;
 	}
 }

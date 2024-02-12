@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosophers.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 19:59:42 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/07 15:42:37 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/07 16:22:49 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ typedef struct s_philo
 	int					is_eating;
 	int					number_of_meals;
 	pthread_t			thread_id;
-	struct s_general	*general;
+	struct s_general	*p;
 	pthread_mutex_t		*right_fork;
 	pthread_mutex_t		*left_fork;
 }	t_philo;
@@ -59,10 +59,10 @@ typedef struct s_general
 }	t_general;
 
 // philo.c
-int		initialise_philosophers(t_general *general);
-int		mutex(t_general *general);
-void	unlock_philosophers_mutex(t_general *philosophers);
-int		create_structs(t_general *general, char **argv);
+int		init_philosophers(t_general *p);
+int		mutex(t_general *p);
+void	unlock_philosophers_mutex(t_general *p);
+int		create_structs(t_general *p, char **argv);
 
 // arguments_check.c
 int		check_arguments(int argc, char **argv);
@@ -77,8 +77,8 @@ void	begin_philosophers_routine(t_general *data);
 
 //philosophers_monitoring.c
 int		check_last_meal(t_philo *philo);
-int		check_if_one_is_dead(t_general *general);
-void	free_philosophers(t_general *philosophers);
+int		check_if_one_is_dead(t_general *p);
+void	free_philosophers(t_general *p);
 void	*begin_monitoring(void *arg);
 
 // philosophers_actions.c
@@ -98,6 +98,6 @@ int		string_is_numeric(char *str);
 void	print_message(char *str, t_philo *philosopher);
 int		get_time(void);
 void	ft_sleep(int time, t_philo *philosophers);
-void	print_error(char *str);
+void	error(char *str);
 
 #endif
