@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosophers_routine.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:27 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/07 16:44:23 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/12 10:52:40 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,27 +14,27 @@
 
 void	*philosophers_routine(void *arguments)
 {
-	t_philo	*philosopher;
+	t_philo	*philo;
 
-	philosopher = (t_philo *)arguments;
-	while (philosopher->p->philosopher_dead == 0)
+	philo = (t_philo *)arguments;
+	while (philo->p->philosopher_dead == 0)
 	{
-		if (philosopher_is_dead(philosopher))
+		if (philosopher_is_dead(philo))
 			return (0);
-		philosopher_takes_forks(philosopher);
-		if (philosopher_is_dead(philosopher))
+		philosopher_takes_forks(philo);
+		if (philosopher_is_dead(philo))
 		{
-			pthread_mutex_unlock(philosopher->left_fork);
-			pthread_mutex_unlock(philosopher->right_fork);
+			pthread_mutex_unlock(philo->left_fork);
+			pthread_mutex_unlock(philo->right_fork);
 			return (0);
 		}
-		philosophers_is_eating(philosopher);
-		if (philosopher_is_dead(philosopher))
+		philosopher_is_eating(philo);
+		if (philosopher_is_dead(philo))
 			return (0);
-		philosophers_is_sleeping(philosopher);
-		if (philosopher_is_dead(philosopher))
+		philosopher_is_sleeping(philo);
+		if (philosopher_is_dead(philo))
 			return (0);
-		philosophers_is_thinking(philosopher);
+		philosopher_is_thinking(philo);
 	}
 	return (0);
 }

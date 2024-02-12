@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosophers.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 19:59:42 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/07 16:22:49 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/12 15:43:27 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,9 +37,9 @@ typedef struct s_philo
 	int					is_eating;
 	int					number_of_meals;
 	pthread_t			thread_id;
-	struct s_general	*p;
 	pthread_mutex_t		*right_fork;
 	pthread_mutex_t		*left_fork;
+	struct s_general	*p;
 }	t_philo;
 
 typedef struct s_general
@@ -59,7 +59,7 @@ typedef struct s_general
 }	t_general;
 
 // philo.c
-int		init_philosophers(t_general *p);
+int		create_philosophers(t_general *p);
 int		mutex(t_general *p);
 void	unlock_philosophers_mutex(t_general *p);
 int		create_structs(t_general *p, char **argv);
@@ -68,7 +68,7 @@ int		create_structs(t_general *p, char **argv);
 int		check_arguments(int argc, char **argv);
 int		quantity_of_arguments(int argc);
 int		arguments_are_int(char **argv);
-int		arguments_are_numbers(char **argv);
+int		arguments_are_valid_numbers(char **argv);
 
 // philosophers_routine.c
 void	*philosophers_routine(void *arguments);
@@ -82,11 +82,11 @@ void	free_philosophers(t_general *p);
 void	*begin_monitoring(void *arg);
 
 // philosophers_actions.c
-int		philosopher_takes_forks(t_philo *philosophers);
-void	philosophers_is_eating(t_philo *philosophers);
-void	philosophers_is_sleeping(t_philo *philosophers);
-void	philosophers_is_thinking(t_philo *philosophers);
-int		philosopher_is_dead(t_philo *philosophers);
+int		philosopher_takes_forks(t_philo *philo);
+void	philosopher_is_eating(t_philo *philo);
+void	philosopher_is_sleeping(t_philo *philo);
+void	philosopher_is_thinking(t_philo *philo);
+int		philosopher_is_dead(t_philo *philo);
 
 // libft_utils.c
 int		ft_atoi(const char *str);

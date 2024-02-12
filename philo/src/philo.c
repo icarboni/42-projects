@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   philo.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 19:59:51 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/07 16:24:06 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/12 15:51:49 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philosophers.h"
 
-int	init_philosophers(t_general*p)
+int	create_philosophers(t_general*p)
 {
 	int	i;
 
@@ -34,6 +34,18 @@ int	init_philosophers(t_general*p)
 		p->philosophers[i].last_meal = 0;
 		p->philosophers[i].is_eating = 0;
 		p->philosophers[i].number_of_meals = 0;
+
+		printf("\nid: %d\n", p->philosophers[i].id);
+		printf("left fork: %p\n", p->philosophers[i].left_fork);
+		printf("right fork: %p\n", p->philosophers[i].right_fork);
+		printf("time to die: %d\n", p->philosophers[i].time_to_die);
+		printf("time to eat: %d\n", p->philosophers[i].time_to_eat);
+		printf("time to sleep: %d\n", p->philosophers[i].time_to_sleep);
+		printf("last meal: %d\n", p->philosophers[i].last_meal);
+		printf("is eating: %d\n", p->philosophers[i].is_eating);
+		printf("number of meals: %d\n\n", p->philosophers[i].number_of_meals);
+		
+
 		i++;
 	}
 	return (SUCCESS);
@@ -71,11 +83,21 @@ int	create_structs(t_general*p, char **argv)
 	else
 		p->number_of_meals = -1;
 	p->philosopher_dead = 0;
+	
+	printf("\nnumber of philo: %d\n", p->number_of_philosophers);
+	printf("time to die: %d\n", p->time_to_die);
+	printf("time to eat: %d\n", p->time_to_eat);
+	printf("time to sleep: %d\n", p->time_to_sleep);
+	printf("number of meals: %d\n", p->number_of_meals);
+	printf("starting time: %d\n", p->starting_time);
+	printf("philosopher dead: %d\n\n\n", p->philosopher_dead);
+	
 	if (mutex(p) == FAILURE)
 		return (FAILURE);
-	if (init_philosophers(p) == FAILURE)
+	if (create_philosophers(p) == FAILURE)
 		return (FAILURE);
 	return (SUCCESS);
+	
 }
 
 int	main(int argc, char **argv)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosopher_monitoring.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:32 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/07 16:34:55 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/12 10:45:57 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	check_last_meal(t_philo *philo)
 		return (1);
 }
 
-int	check_if_one_is_dead(t_general*p)
+int	check_if_one_is_dead(t_general *p)
 {
 	int	i;
 
@@ -39,10 +39,10 @@ int	check_if_one_is_dead(t_general*p)
 	return (1);
 }
 
-void	free_philosophers(t_general*philosophers)
+void	free_philosophers(t_general *p)
 {
-	free(philosophers->philosophers);
-	free(philosophers->fork_mutex);
+	free(p->philosophers);
+	free(p->fork_mutex);
 }
 
 void	*begin_monitoring(void *arg)
