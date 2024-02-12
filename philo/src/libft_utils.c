@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:00:01 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/07 15:35:35 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/12 17:12:28 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ int	string_is_numeric(char *str)
 	i = -1;
 	while (str[++i])
 	{
-		if (is_numeric(str[i]) == FALSE)
+		if (is_numeric(str[i]) == FALSE && str[i] != '-' && str[i] != '+')
 			return (FALSE);
 	}
 	return (TRUE);

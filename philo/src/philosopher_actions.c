@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosopher_actions.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:52 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/12 10:53:23 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/12 17:31:19 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,13 +42,12 @@ void	philosopher_is_eating(t_philo *philo)
 	print_message("is eating", philo);
 	pthread_mutex_lock(&philo->p->mutex);
 	philo->last_meal = get_time() - philo->p->starting_time;
-	philo->time_to_die = philo->last_meal
-		+ philo->p->time_to_die;
+	philo->time_to_die = philo->last_meal + philo->p->time_to_die;
 	pthread_mutex_unlock(&philo->p->mutex);
 	ft_sleep(philo->p->time_to_eat, philo);
 	pthread_mutex_lock(&philo->p->mutex);
-	if (philo->number_of_meals != -1)
-		philo->number_of_meals++;
+	if (philo->meals_eaten != -1)
+		philo->meals_eaten++;
 	pthread_mutex_unlock(&philo->p->mutex);
 	pthread_mutex_unlock(philo->left_fork);
 	pthread_mutex_unlock(philo->right_fork);
@@ -68,7 +67,7 @@ void	philosopher_is_thinking(t_philo *philo)
 int	philosopher_is_dead(t_philo *philo)
 {
 	pthread_mutex_lock(&philo->p->mutex);
-	if (philo->p->philosopher_dead == 1)
+	if (philo->p->is_dead == 1)
 	{
 		pthread_mutex_unlock(&philo->p->mutex);
 		return (1);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosophers.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 19:59:42 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/12 15:43:27 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/12 17:31:19 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ typedef struct s_philo
 	int					time_to_sleep;
 	int					last_meal;
 	int					is_eating;
-	int					number_of_meals;
+	int					meals_eaten;
 	pthread_t			thread_id;
 	pthread_mutex_t		*right_fork;
 	pthread_mutex_t		*left_fork;
@@ -44,13 +44,13 @@ typedef struct s_philo
 
 typedef struct s_general
 {
-	int					number_of_philosophers;
+	int					num_philo;
 	int					time_to_die;
 	int					time_to_sleep;
 	int					time_to_eat;
 	int					number_of_meals;
 	int					starting_time;
-	int					philosopher_dead;
+	int					is_dead;
 	pthread_mutex_t		*fork_mutex;
 	pthread_mutex_t		mutex;
 	pthread_mutex_t		*left_fork;
@@ -67,19 +67,19 @@ int		create_structs(t_general *p, char **argv);
 // arguments_check.c
 int		check_arguments(int argc, char **argv);
 int		quantity_of_arguments(int argc);
-int		arguments_are_int(char **argv);
-int		arguments_are_valid_numbers(char **argv);
+int		arguments_are_valid(char **argv);
+int		arguments_are_numbers(char **argv);
 
 // philosophers_routine.c
 void	*philosophers_routine(void *arguments);
-void	join_threads(t_general *data);
-void	begin_philosophers_routine(t_general *data);
+void	join_threads(t_general *p);
+void	begin_philosophers_routine(t_general *p);
 
 //philosophers_monitoring.c
 int		check_last_meal(t_philo *philo);
 int		check_if_one_is_dead(t_general *p);
 void	free_philosophers(t_general *p);
-void	*begin_monitoring(void *arg);
+void	*monitor(void *arg);
 
 // philosophers_actions.c
 int		philosopher_takes_forks(t_philo *philo);
