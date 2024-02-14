@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosophers.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 19:59:42 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/12 17:31:19 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/14 13:39:43 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,22 +27,7 @@
 # include <unistd.h>
 # include <limits.h>
 
-typedef struct s_philo
-{
-	int					id;
-	int					time_to_die;
-	int					time_to_eat;
-	int					time_to_sleep;
-	int					last_meal;
-	int					is_eating;
-	int					meals_eaten;
-	pthread_t			thread_id;
-	pthread_mutex_t		*right_fork;
-	pthread_mutex_t		*left_fork;
-	struct s_general	*p;
-}	t_philo;
-
-typedef struct s_general
+typedef struct s_common
 {
 	int					num_philo;
 	int					time_to_die;
@@ -50,40 +35,50 @@ typedef struct s_general
 	int					time_to_eat;
 	int					number_of_meals;
 	int					starting_time;
-	int					is_dead;
-	pthread_mutex_t		*fork_mutex;
-	pthread_mutex_t		mutex;
-	pthread_mutex_t		*left_fork;
+	int					dead;
+	pthread_mutex_t*	fork_mutex;
+	pthread_mutex_t		dead_mutex;
+	pthread_mutex_t		meal_mutex;
+	pthread_mutex_t		write_mutex;
+}	t_common;
+
+typedef struct s_philo
+{
+	int					id;
+	int					last_meal;
+	int					is_eating;
+	int					meals_eaten;
+	pthread_t			thread_id;
 	pthread_mutex_t		*right_fork;
-	t_philo				*philosophers;
-}	t_general;
+	pthread_mutex_t		*left_fork;
+	struct s_common		*c;
+}	t_philo;
 
 // philo.c
-int		create_philosophers(t_general *p);
-int		mutex(t_general *p);
-void	unlock_philosophers_mutex(t_general *p);
-int		create_structs(t_general *p, char **argv);
+int		create_common(t_common *c, char **argv);
+int		create_philos(t_philo *philos, t_common *c);
+int		mutex(t_common *c);
 
 // arguments_check.c
 int		check_arguments(int argc, char **argv);
 int		quantity_of_arguments(int argc);
-int		arguments_are_valid(char **argv);
-int		arguments_are_numbers(char **argv);
+int		arguments_are_valid(int argc, char **argv);
+int		arguments_are_numbers(int argc, char **argv);
 
 // philosophers_routine.c
-void	*philosophers_routine(void *arguments);
-void	join_threads(t_general *p);
-void	begin_philosophers_routine(t_general *p);
+//void	*philosophers_routine(void *arguments);
+void	join_threads(t_philo *philos, t_common *c);
+void	begin_philosophers_routine(t_philo *philos, t_common *c);
 
 //philosophers_monitoring.c
-int		check_last_meal(t_philo *philo);
-int		check_if_one_is_dead(t_general *p);
-void	free_philosophers(t_general *p);
-void	*monitor(void *arg);
+//int		check_last_meal(t_philo *philo);
+int	check_if_one_is_dead(t_philo *philo, t_common *c);
+//void	free_philosophers(t_general *p);
+void	*monitor(t_philo *philos, t_common *c);
 
 // philosophers_actions.c
-int		philosopher_takes_forks(t_philo *philo);
-void	philosopher_is_eating(t_philo *philo);
+//int		philosopher_takes_forks(t_philo *philo);
+//void	philosopher_is_eating(t_philo *philo);
 void	philosopher_is_sleeping(t_philo *philo);
 void	philosopher_is_thinking(t_philo *philo);
 int		philosopher_is_dead(t_philo *philo);
@@ -95,9 +90,13 @@ int		is_numeric(int count);
 int		string_is_numeric(char *str);
 
 // utils.c
-void	print_message(char *str, t_philo *philosopher);
+void	print_message(char *str, t_philo *philo);
 int		get_time(void);
-void	ft_sleep(int time, t_philo *philosophers);
+void	ft_sleep(int time, t_philo *philo);
 void	error(char *str);
+
+// new_philos.c
+void	*philo_routine(void *pointer);
+void	eat(t_philo *philo);
 
 #endif
