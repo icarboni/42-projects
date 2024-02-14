@@ -3,75 +3,64 @@
 /*                                                        :::      ::::::::   */
 /*   philosopher_actions.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:52 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/14 14:47:47 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/14 18:00:57 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philosophers.h"
-/* 
-int	philosopher_takes_forks(t_philo *philo)
-{
-	if (philo->id % 2 == 0)
-		pthread_mutex_lock(philo->right_fork);
-	else
-		pthread_mutex_lock(philo->left_fork);
-	if (!philosopher_is_dead(philo))
-		print_message("has taken a fork", philo);
-	if (philo->id % 2 == 0)
-	{
-		if (pthread_mutex_lock(philo->left_fork) != 0)
-			return (pthread_mutex_unlock(philo->right_fork), 1);
-		if (!philosopher_is_dead(philo))
-			print_message("has taken a fork", philo);
-	}
-	else
-	{
-		if (pthread_mutex_lock(philo->right_fork) != 0)
-			return (pthread_mutex_unlock(philo->left_fork), 1);
-		if (!philosopher_is_dead(philo))
-			print_message("has taken a fork", philo);
-	}
-	return (0);
-}
 
-void	philosopher_is_eating(t_philo *philo, t_common *c)
+void	philosopher_is_eating(t_philo *philo)
 {
+	pthread_mutex_lock(philo->right_fork);
+	print_message("has taken a fork", philo);
+	if (philo->c->num_philo == 1)
+	{
+		ft_sleep(philo->c->time_to_die, philo);
+		philo->last_meal = philo->c->starting_time;
+		pthread_mutex_unlock(philo->right_fork);
+		return ;
+	}
+	pthread_mutex_lock(philo->left_fork);
+	print_message("has taken a fork", philo);
 	print_message("is eating", philo);
-	pthread_mutex_lock(c->meal_mutex);
-	philo->last_meal = get_time() - philo->p->starting_time;
-	philo->time_to_die = philo->last_meal + philo->p->time_to_die;
-	pthread_mutex_unlock(c->meal_mutex);
-	ft_sleep(philo->p->time_to_eat, philo);
-	pthread_mutex_lock(c->meal_mutex);
+	philo->is_eating = 1;
+	pthread_mutex_lock(&philo->c->meal_mutex);
+	philo->last_meal = get_time();
 	if (philo->meals_eaten != -1)
 		philo->meals_eaten++;
-	pthread_mutex_unlock(c->meal_mutex);
+	pthread_mutex_unlock(&philo->c->meal_mutex);
+	ft_sleep(philo->c->time_to_eat, philo);
+	philo->is_eating = 0;
 	pthread_mutex_unlock(philo->left_fork);
 	pthread_mutex_unlock(philo->right_fork);
-} */
+}
 
 void	philosopher_is_sleeping(t_philo *philo)
 {
-	print_message("is sleeping", philo);
-	ft_sleep(philo->c->time_to_sleep, philo);
+	if (!any_philo_dead_or_full(philo))
+	{
+		print_message("is sleeping", philo);
+		ft_sleep(philo->c->time_to_sleep, philo);
+	}
 }
 
 void	philosopher_is_thinking(t_philo *philo)
 {
-	print_message("is thinking", philo);
+	if (!any_philo_dead_or_full(philo))
+		print_message("is thinking", philo);
 }
 
-int	philosopher_is_dead(t_philo *philo)
+int	any_philo_dead_or_full(t_philo *philo)
 {
-	pthread_mutex_lock(&philo->c->meal_mutex);
-	if (philo->c->dead)
+	pthread_mutex_lock(&philo->c->dead_mutex);
+	if (philo->c->dead || philo->c->full)
 	{
-		pthread_mutex_unlock(&philo->c->meal_mutex);
+		pthread_mutex_unlock(&philo->c->dead_mutex);
 		return (1);
 	}
-	pthread_mutex_unlock(&philo->c->meal_mutex);
+	pthread_mutex_unlock(&philo->c->dead_mutex);
 	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosophers.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 19:59:42 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/14 13:39:43 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/14 17:47:31 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ typedef struct s_common
 	int					number_of_meals;
 	int					starting_time;
 	int					dead;
+	int					full;
 	pthread_mutex_t*	fork_mutex;
 	pthread_mutex_t		dead_mutex;
 	pthread_mutex_t		meal_mutex;
@@ -66,22 +67,20 @@ int		arguments_are_valid(int argc, char **argv);
 int		arguments_are_numbers(int argc, char **argv);
 
 // philosophers_routine.c
-//void	*philosophers_routine(void *arguments);
+void	*philo_routine(void *pointer);
 void	join_threads(t_philo *philos, t_common *c);
 void	begin_philosophers_routine(t_philo *philos, t_common *c);
 
 //philosophers_monitoring.c
-//int		check_last_meal(t_philo *philo);
-int	check_if_one_is_dead(t_philo *philo, t_common *c);
-//void	free_philosophers(t_general *p);
+int		check_if_one_is_dead(t_philo *philo, t_common *c);
+int		check_everyone_ate(t_philo *philos, t_common *c);
 void	*monitor(t_philo *philos, t_common *c);
 
-// philosophers_actions.c
-//int		philosopher_takes_forks(t_philo *philo);
-//void	philosopher_is_eating(t_philo *philo);
+// philosophers_actions.
+void	philosopher_is_eating(t_philo *philo);
 void	philosopher_is_sleeping(t_philo *philo);
 void	philosopher_is_thinking(t_philo *philo);
-int		philosopher_is_dead(t_philo *philo);
+int		any_philo_dead_or_full(t_philo *philo);
 
 // libft_utils.c
 int		ft_atoi(const char *str);
@@ -94,9 +93,5 @@ void	print_message(char *str, t_philo *philo);
 int		get_time(void);
 void	ft_sleep(int time, t_philo *philo);
 void	error(char *str);
-
-// new_philos.c
-void	*philo_routine(void *pointer);
-void	eat(t_philo *philo);
 
 #endif
