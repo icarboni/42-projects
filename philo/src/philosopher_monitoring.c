@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosopher_monitoring.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:32 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/12 10:45:57 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/12 17:52:16 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	check_last_meal(t_philo *philo)
 {
 	if (get_time() - philo->p->starting_time > philo->time_to_die)
 	{
-		philo->p->philosopher_dead = 1;
+		philo->p->is_dead = 1;
 		printf("%d %d died\n", get_time()
 			- philo->p->starting_time, philo->id);
 		return (0);
@@ -30,7 +30,7 @@ int	check_if_one_is_dead(t_general *p)
 	int	i;
 
 	i = 0;
-	while (i < p->number_of_philosophers)
+	while (i < p->num_philo)
 	{
 		if (check_last_meal(&p->philosophers[i]) == ERROR)
 			return (ERROR);
@@ -45,20 +45,21 @@ void	free_philosophers(t_general *p)
 	free(p->fork_mutex);
 }
 
-void	*begin_monitoring(void *arg)
+void	*monitor(void *arg)
 {
-	t_general	*data;
+	t_general	*p;
 
-	data = (t_general *) arg;
+	printf("------------monitoring\n");
+	p = (t_general *) arg;
 	while (1)
 	{
-		pthread_mutex_lock(&data->mutex);
-		if (check_if_one_is_dead(data) == ERROR)
+		pthread_mutex_lock(&p->mutex);
+		if (check_if_one_is_dead(p) == ERROR)
 		{
 			usleep(100);
-			return (pthread_mutex_unlock(&data->mutex), NULL);
+			return (pthread_mutex_unlock(&p->mutex), NULL);
 		}
-		pthread_mutex_unlock(&data->mutex);
+		pthread_mutex_unlock(&p->mutex);
 		usleep(200);
 	}
 }
