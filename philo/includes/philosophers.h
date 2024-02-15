@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 19:59:42 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/14 20:27:29 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/15 13:48:10 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,11 +35,11 @@ typedef struct s_common
 	int					time_to_eat;
 	int					number_of_meals;
 	int					starting_time;
-	int					dead;
-	int					full;
+	int					end;
 	pthread_mutex_t*	fork_mutex;
-	pthread_mutex_t		dead_mutex;
+	pthread_mutex_t		end_mutex;
 	pthread_mutex_t		meal_mutex;
+	pthread_mutex_t		common_mutex;
 	pthread_mutex_t		write_mutex;
 }	t_common;
 
@@ -58,6 +58,7 @@ typedef struct s_philo
 // philo.c
 int		create_common(t_common *c, char **argv);
 int		create_philos(t_philo *philos, t_common *c);
+void	destroy_mutex(t_common *c);
 int		mutex(t_common *c);
 
 // arguments_check.c
@@ -69,10 +70,11 @@ int		arguments_are_numbers(int argc, char **argv);
 // philosophers_routine.c
 void	*philo_routine(void *pointer);
 void	join_threads(t_philo *philos, t_common *c);
-void	begin_philosophers_routine(t_philo *philos, t_common *c);
+void	begin_routine(t_philo *philos, t_common *c);
 
 //philosophers_monitoring.c
 int		check_if_one_is_dead(t_philo *philo, t_common *c);
+int		check_death(t_philo *philos, t_common *c);
 int		check_everyone_ate(t_philo *philos, t_common *c);
 void	monitor(t_philo *philos, t_common *c);
 
@@ -80,7 +82,8 @@ void	monitor(t_philo *philos, t_common *c);
 void	philosopher_is_eating(t_philo *philo);
 void	philosopher_is_sleeping(t_philo *philo);
 void	philosopher_is_thinking(t_philo *philo);
-int		any_philo_dead_or_full(t_philo *philo);
+int		is_end_condition(t_philo *philo);
+void	lonely_philo(t_philo *philo);
 
 // libft_utils.c
 int		ft_atoi(const char *str);

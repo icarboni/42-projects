@@ -6,27 +6,35 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:32 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/15 10:36:50 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/15 14:05:50 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/philosophers.h"
 
-int	check_if_one_is_dead(t_philo *philos, t_common *c)
+int	check_if_one_is_dead(t_philo *philo, t_common *c)
+{
+	pthread_mutex_lock(&c->meal_mutex);
+	if ((get_time() - philo->last_meal >= c->time_to_die)
+		&& !philo->is_eating)
+		return (pthread_mutex_unlock(&c->meal_mutex), 1);
+	pthread_mutex_unlock(&c->meal_mutex);
+	return (0);
+}
+
+int check_death(t_philo *philos, t_common *c)
 {
 	int	i;
-	int	death_time;
 
 	i = 0;
 	while (i < c->num_philo)
 	{
-		if ((get_time() - philos[i].last_meal >= c->time_to_die)
-			&& !philos[i].is_eating)
+		if(check_if_one_is_dead(&philos[i], c))
 		{
-			//pthread_mutex_lock(&c->write_mutex);
-			c->dead = 1;
-			death_time = get_time() - c->starting_time;
-			printf("---- %d %d died\n", death_time, philos[i].id + 1);
+			print_message("died", &philos[i]);
+			pthread_mutex_lock(&c->end_mutex);
+			c->end = 1;
+			pthread_mutex_unlock(&c->end_mutex);
 			return (1);
 		}
 		i++;
@@ -43,11 +51,15 @@ int	check_everyone_ate(t_philo *philos, t_common *c)
 		return (0);
 	while (i < c->num_philo)
 	{
-		if (philos[i].meals_eaten != c->number_of_meals)
-			return (0);
+		pthread_mutex_lock(&c->meal_mutex);
+		if (philos[i].meals_eaten < c->number_of_meals)
+			return (pthread_mutex_unlock(&c->meal_mutex), 0);
+		pthread_mutex_unlock(&c->meal_mutex);
 		i++;
 	}
-	c->full = 1;
+	pthread_mutex_lock(&c->end_mutex);
+	c->end = 1;
+	pthread_mutex_unlock(&c->end_mutex);
 	printf("everyone has eaten %d meals\n", c->number_of_meals);
 	return (1);
 }
@@ -56,14 +68,11 @@ void	monitor(t_philo *philos, t_common *c)
 {
 	while (1)
 	{
-		pthread_mutex_lock(&c->dead_mutex);
-		if (check_everyone_ate(philos, c) || check_if_one_is_dead(philos, c))
+		if (check_death(philos, c) || check_everyone_ate(philos, c))
 		{
 			usleep(50);
-			pthread_mutex_unlock(&c->dead_mutex);
 			return ;
 		}
-		pthread_mutex_unlock(&c->dead_mutex);
 		usleep(200);
 	}
 }

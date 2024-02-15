@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 19:59:51 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/14 20:25:04 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/15 12:52:09 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,7 @@ int	create_common(t_common *c, char **argv)
 	c->time_to_die = ft_atoi(argv[2]);
 	c->time_to_eat = ft_atoi(argv[3]);
 	c->time_to_sleep = ft_atoi(argv[4]);
-	c->dead = 0;
-	c->full = 0;
+	c->end = 0;
 	if (argv[5])
 		c->number_of_meals = ft_atoi(argv[5]);
 	else
@@ -48,7 +47,7 @@ int	create_philos(t_philo *philos, t_common *c)
 			philos[i].meals_eaten = -1;
 		i++;
 	}
-	return (SUCCESS);
+	return (1);
 }
 
 int	mutex(t_common *c)
@@ -59,29 +58,30 @@ int	mutex(t_common *c)
 	c->fork_mutex = malloc(sizeof(pthread_mutex_t) * c->num_philo);
 	if (!c->fork_mutex)
 		return (0);
-	pthread_mutex_init(&c->dead_mutex, NULL);
+	pthread_mutex_init(&c->end_mutex, NULL);
 	pthread_mutex_init(&c->meal_mutex, NULL);
 	pthread_mutex_init(&c->write_mutex, NULL);
+	pthread_mutex_init(&c->common_mutex, NULL);
 	while (++i < c->num_philo)
 		pthread_mutex_init(&c->fork_mutex[i], NULL);
 	return (1);
 }
 
-void	destroy_philos(t_philo *philos, t_common c)
+void	destroy_mutex(t_common *c)
 {
 	int	i;
 
 	i = 0;
-	pthread_mutex_destroy(&c.dead_mutex);
-	pthread_mutex_destroy(&c.meal_mutex);
-	pthread_mutex_destroy(&c.write_mutex);
-	while (i < c.num_philo)
+	pthread_mutex_destroy(&c->end_mutex);
+	pthread_mutex_destroy(&c->meal_mutex);
+	pthread_mutex_destroy(&c->write_mutex);
+	pthread_mutex_destroy(&c->common_mutex);
+	while (i < c->num_philo)
 	{
-		pthread_mutex_destroy(&c.fork_mutex[i]);
+		pthread_mutex_destroy(&c->fork_mutex[i]);
 		i++;
 	}
-	free(c.fork_mutex);
-	free(philos);
+	free(c->fork_mutex);
 }
 
 int	main(int argc, char **argv)
@@ -95,12 +95,12 @@ int	main(int argc, char **argv)
 		return (0);
 	philos = malloc(sizeof(t_philo) * c.num_philo);
 	if (!philos)
-		return (0);
-	if (!create_philos(philos, &c))
-		return (0);
-	begin_philosophers_routine(philos, &c);
+		return (destroy_mutex(&c), 0);
+	create_philos(philos, &c);
+	begin_routine(philos, &c);
 	monitor(philos, &c);
 	join_threads(philos, &c);
-	destroy_philos(philos, c);
+	destroy_mutex(&c);
+	free(philos);
 	return (0);
 }

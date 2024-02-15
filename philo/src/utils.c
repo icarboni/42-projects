@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:41 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/14 17:42:01 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/15 13:44:58 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 
 void	print_message(char *str, t_philo *philo)
 {
-	if (!any_philo_dead_or_full(philo))
-	{
 		pthread_mutex_lock(&philo->c->write_mutex);
-		printf("%d %d %s\n", get_time() - philo->c->starting_time, philo->id + 1, str);
+		if (!is_end_condition(philo))
+		{
+			printf("%d %d %s\n", get_time() - philo->c->starting_time, philo->id + 1, str);
+		}
 		pthread_mutex_unlock(&philo->c->write_mutex);
-	}
 }
 
 int	get_time(void)
@@ -35,7 +35,7 @@ void	ft_sleep(int time, t_philo *philo)
 	int	start;
 
 	start = get_time();
-	while ((get_time() - start) < time && !any_philo_dead_or_full(philo))
+	while ((get_time() - start) < time && !is_end_condition(philo))
 		usleep(50);
 }
 
