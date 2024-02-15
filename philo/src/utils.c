@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:41 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/15 13:44:58 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/15 16:23:48 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,11 @@
 
 void	print_message(char *str, t_philo *philo)
 {
-		pthread_mutex_lock(&philo->c->write_mutex);
-		if (!is_end_condition(philo))
-		{
-			printf("%d %d %s\n", get_time() - philo->c->starting_time, philo->id + 1, str);
-		}
-		pthread_mutex_unlock(&philo->c->write_mutex);
+	pthread_mutex_lock(&philo->c->write_mutex);
+	if (!is_end_condition(philo))
+		printf("%d %d %s\n", get_time() - philo->c->starting_time,
+			philo->id + 1, str);
+	pthread_mutex_unlock(&philo->c->write_mutex);
 }
 
 int	get_time(void)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosophers.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 19:59:42 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/15 13:48:10 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/15 16:22:02 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ typedef struct s_common
 	int					number_of_meals;
 	int					starting_time;
 	int					end;
-	pthread_mutex_t*	fork_mutex;
+	pthread_mutex_t		*fork_mutex;
 	pthread_mutex_t		end_mutex;
 	pthread_mutex_t		meal_mutex;
 	pthread_mutex_t		common_mutex;

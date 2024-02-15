@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   arguments_check.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:38:57 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/14 13:46:26 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/15 16:22:17 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,6 @@ int	arguments_are_numbers(int argc, char **argv)
 	i = 1;
 	while (i < argc)
 	{
-
 		if (!string_is_numeric(argv[i]))
 			return (FALSE);
 		i++;

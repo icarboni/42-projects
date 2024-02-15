@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosophers_routine.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:27 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/15 14:06:02 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/15 16:22:54 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	*philo_routine(void *pointer)
 
 	philo = (t_philo *)pointer;
 	if (philo->c->num_philo == 1)
-			lonely_philo(philo);
+		lonely_philo(philo);
 	if (philo->id % 2 == 0)
 		ft_sleep(1, philo);
 	while (!is_end_condition(philo))

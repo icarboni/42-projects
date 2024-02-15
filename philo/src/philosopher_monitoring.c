@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosopher_monitoring.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:32 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/15 14:05:50 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/15 16:22:40 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,14 +22,14 @@ int	check_if_one_is_dead(t_philo *philo, t_common *c)
 	return (0);
 }
 
-int check_death(t_philo *philos, t_common *c)
+int	check_death(t_philo *philos, t_common *c)
 {
 	int	i;
 
 	i = 0;
 	while (i < c->num_philo)
 	{
-		if(check_if_one_is_dead(&philos[i], c))
+		if (check_if_one_is_dead(&philos[i], c))
 		{
 			print_message("died", &philos[i]);
 			pthread_mutex_lock(&c->end_mutex);
