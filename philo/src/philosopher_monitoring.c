@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:32 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/15 16:22:40 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/15 17:13:59 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,6 @@ int	check_everyone_ate(t_philo *philos, t_common *c)
 	pthread_mutex_lock(&c->end_mutex);
 	c->end = 1;
 	pthread_mutex_unlock(&c->end_mutex);
-	printf("everyone has eaten %d meals\n", c->number_of_meals);
 	return (1);
 }
 

@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:38:57 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/15 16:22:17 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/15 17:13:44 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	check_arguments(int argc, char **argv)
 			return (TRUE);
 		else
 		{
-			error("\nArgs should be > 0 and above the int limits!");
+			error("\nArgs should be > 0 and below the int limits!");
 			return (FALSE);
 		}
 	}
