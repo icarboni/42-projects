@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosopher_actions.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:52 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/14 18:00:57 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/15 10:43:45 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,17 +40,13 @@ void	philosopher_is_eating(t_philo *philo)
 
 void	philosopher_is_sleeping(t_philo *philo)
 {
-	if (!any_philo_dead_or_full(philo))
-	{
-		print_message("is sleeping", philo);
-		ft_sleep(philo->c->time_to_sleep, philo);
-	}
+	print_message("is sleeping", philo);
+	ft_sleep(philo->c->time_to_sleep, philo);
 }
 
 void	philosopher_is_thinking(t_philo *philo)
 {
-	if (!any_philo_dead_or_full(philo))
-		print_message("is thinking", philo);
+	print_message("is thinking", philo);
 }
 
 int	any_philo_dead_or_full(t_philo *philo)
@@ -58,6 +54,7 @@ int	any_philo_dead_or_full(t_philo *philo)
 	pthread_mutex_lock(&philo->c->dead_mutex);
 	if (philo->c->dead || philo->c->full)
 	{
+		//printf("dead: %d, full: %d\n", philo->c->dead, philo->c->full);
 		pthread_mutex_unlock(&philo->c->dead_mutex);
 		return (1);
 	}

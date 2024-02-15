@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philo.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 19:59:51 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/14 17:44:18 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/14 20:25:04 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,23 @@ int	mutex(t_common *c)
 	return (1);
 }
 
+void	destroy_philos(t_philo *philos, t_common c)
+{
+	int	i;
+
+	i = 0;
+	pthread_mutex_destroy(&c.dead_mutex);
+	pthread_mutex_destroy(&c.meal_mutex);
+	pthread_mutex_destroy(&c.write_mutex);
+	while (i < c.num_philo)
+	{
+		pthread_mutex_destroy(&c.fork_mutex[i]);
+		i++;
+	}
+	free(c.fork_mutex);
+	free(philos);
+}
+
 int	main(int argc, char **argv)
 {
 	t_philo		*philos;
@@ -84,5 +101,6 @@ int	main(int argc, char **argv)
 	begin_philosophers_routine(philos, &c);
 	monitor(philos, &c);
 	join_threads(philos, &c);
-	free(philos);
+	destroy_philos(philos, c);
+	return (0);
 }

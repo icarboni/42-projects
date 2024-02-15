@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosophers.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 19:59:42 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/14 17:47:31 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/14 20:27:29 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ void	begin_philosophers_routine(t_philo *philos, t_common *c);
 //philosophers_monitoring.c
 int		check_if_one_is_dead(t_philo *philo, t_common *c);
 int		check_everyone_ate(t_philo *philos, t_common *c);
-void	*monitor(t_philo *philos, t_common *c);
+void	monitor(t_philo *philos, t_common *c);
 
 // philosophers_actions.
 void	philosopher_is_eating(t_philo *philo);

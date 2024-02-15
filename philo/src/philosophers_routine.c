@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   philosophers_routine.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/10 20:39:27 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/14 18:03:11 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/02/14 21:24:41 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,12 @@ void	*philo_routine(void *pointer)
 		ft_sleep(1, philo);
 	while (!any_philo_dead_or_full(philo))
 	{
-		philosopher_is_eating(philo);
-		philosopher_is_sleeping(philo);
-		philosopher_is_thinking(philo);
+		if (!any_philo_dead_or_full(philo))
+			philosopher_is_eating(philo);
+		if (!any_philo_dead_or_full(philo))
+			philosopher_is_sleeping(philo);
+		if (!any_philo_dead_or_full(philo))
+			philosopher_is_thinking(philo);
 	}
 	return (pointer);
 }
