@@ -6,26 +6,52 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/21 18:50:38 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/05/12 21:30:32 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-# include <stdio.h>
-# include <unistd.h>
+# include <fcntl.h>
 # include <readline/readline.h>
 # include <readline/history.h>
-# include <stdlib.h>
+# include <signal.h>
+# include <sys/wait.h>
+# include <dirent.h>
+# include <sys/ioctl.h>
 
-typedef struct s_shell
+# define READ_END 0
+# define WRITE_END 1
+
+typedef struct s_prompt
 {
-	char	*last_cmd;
-}	t_shell;
+	t_list	*cmds;
+	char	**envp;
+	pid_t	pid;
+}			t_prompt;
 
-int	ft_strncmp(const char *s1, const char *s2, size_t n);
-void	check_input(t_shell *shell);
-int		ft_strlen(const char *s);
+typedef struct s_mini
+{
+	char	**full_cmd;
+	char	*full_path;
+	int		infile;
+	int		outfile;
+}			t_mini;
+
+enum	e_mini_error
+{
+	QUOTE = 1,
+	NDIR = 2,
+	NPERM = 3,
+	NCMD = 6,
+	DUPERR = 7,
+	FORKERR = 8,
+	PIPERR = 9,
+	PIPENDERR = 10,
+	MEM = 11,
+	IS_DIR = 12,
+	NOT_DIR = 13
+};
 
 #endif

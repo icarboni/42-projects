@@ -6,11 +6,11 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:44 by icarboni          #+#    #+#             */
-/*   Updated: 2024/02/21 18:53:06 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/05/12 21:28:01 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "../inc/minishell.h"
 
 void   init_shell(t_shell *shell)
 {
