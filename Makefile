@@ -6,7 +6,7 @@
 #    By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/25 15:15:36 by icarboni          #+#    #+#              #
-#    Updated: 2024/02/21 18:47:31 by icarboni         ###   ########.fr        #
+#    Updated: 2024/05/12 15:11:14 by icarboni         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,8 +19,11 @@ SRCS = 	./src/minishell.c \
 
 OBJ		= 	${SRCS:.c=.o}
 
-INC = /Users/icarboni/.brew/opt/readline/include
-LIB = /Users/icarboni/.brew/opt/readline/lib
+#INC = /Users/icarboni/.brew/opt/readline/include
+#LIB = /Users/icarboni/.brew/opt/readline/lib
+
+INC = /opt/homebrew/opt/readline/include
+LIB = /opt/homebrew/opt/readline/lib
 
 COLOUR_GREEN=\033[0;32m
 COLOUR_RED=\033[0;31m
