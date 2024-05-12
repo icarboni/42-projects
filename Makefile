@@ -3,21 +3,27 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+         #
+#    By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/25 15:15:36 by icarboni          #+#    #+#              #
-#    Updated: 2024/05/12 15:11:14 by icarboni         ###   ########.fr        #
+#    Updated: 2024/05/12 16:03:46 by lguisado         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
 CC = gcc
 FLAGS = -Wall -Wextra -Werror
-SRCS = 	./src/minishell.c \
-		./src/check_input.c \
-		./src/libft_utils.c \
 
-OBJ		= 	${SRCS:.c=.o}
+SRC		= src
+SRCS	= check_input.c \
+			libft_utils.c \
+			minishell.c \
+			parser.c
+SRC_FILES = ${addprefix ${SRC}/, ${SRCS}}
+
+OBJ		= obj
+OBJS	= ${SRCS:.c=.o}
+OBJ_FILES = $(addprefix $(OBJ)/, $(OBJS))
 
 #INC = /Users/icarboni/.brew/opt/readline/include
 #LIB = /Users/icarboni/.brew/opt/readline/lib
@@ -31,15 +37,18 @@ COLOUR_END=\033[0m
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	$(CC) $(OBJ) $(FLAGS) -L$(LIB) -lreadline -o $(NAME)
+$(NAME): $(OBJ_FILES)
+	@$(CC) $(OBJ_FILES) $(FLAGS) -L$(LIB) -lreadline -o $(NAME)
 	@echo "$(COLOUR_GREEN)Compiling minishell$(COLOUR_END)"
 
-%.o: %.c
-	$(CC) $(FLAGS) -I$(INC) -c $< -o $@
+$(OBJ)/%.o: $(SRC)/%.c obj
+	@$(CC) $(FLAGS) -c $< -o $@
+
+obj:
+	@mkdir obj
 
 clean	:
-		@rm -f ${OBJ}
+		@rm -rf ${OBJ}
 		@echo "$(COLOUR_RED)Deleting all .o Files$(COLOUR_END)"
 		
 fclean	:	clean
@@ -47,3 +56,5 @@ fclean	:	clean
 		@echo "$(COLOUR_RED)Deleting .a Files$(COLOUR_END)"
 
 re: fclean all
+
+.PHONY: all clean fclean re
