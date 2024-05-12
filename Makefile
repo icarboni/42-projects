@@ -6,7 +6,7 @@
 #    By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/25 15:15:36 by icarboni          #+#    #+#              #
-#    Updated: 2024/05/12 16:03:46 by lguisado         ###   ########.fr        #
+#    Updated: 2024/05/12 21:49:22 by lguisado         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,10 +15,7 @@ CC = gcc
 FLAGS = -Wall -Wextra -Werror
 
 SRC		= src
-SRCS	= check_input.c \
-			libft_utils.c \
-			minishell.c \
-			parser.c
+SRCS	= minishell.c 
 SRC_FILES = ${addprefix ${SRC}/, ${SRCS}}
 
 OBJ		= obj
@@ -27,6 +24,9 @@ OBJ_FILES = $(addprefix $(OBJ)/, $(OBJS))
 
 #INC = /Users/icarboni/.brew/opt/readline/include
 #LIB = /Users/icarboni/.brew/opt/readline/lib
+
+LIBFT = libft/libft.a
+LIBFT-INC = -I libft
 
 INC = /opt/homebrew/opt/readline/include
 LIB = /opt/homebrew/opt/readline/lib
@@ -37,8 +37,8 @@ COLOUR_END=\033[0m
 
 all: $(NAME)
 
-$(NAME): $(OBJ_FILES)
-	@$(CC) $(OBJ_FILES) $(FLAGS) -L$(LIB) -lreadline -o $(NAME)
+$(NAME): $(LIBFT) $(OBJ_FILES)
+	@$(CC) $(OBJ_FILES) $(FLAGS) -L$(LIB) -lreadline $(LIBFT-INC) -o $(NAME) $(LIBFT)
 	@echo "$(COLOUR_GREEN)Compiling minishell$(COLOUR_END)"
 
 $(OBJ)/%.o: $(SRC)/%.c obj
@@ -47,12 +47,17 @@ $(OBJ)/%.o: $(SRC)/%.c obj
 obj:
 	@mkdir obj
 
+$(LIBFT):
+	@make -C libft
+
 clean	:
 		@rm -rf ${OBJ}
+		@make -C libft/ clean
 		@echo "$(COLOUR_RED)Deleting all .o Files$(COLOUR_END)"
 		
 fclean	:	clean
 		@rm -f ${NAME}
+		@make -C libft/ fclean
 		@echo "$(COLOUR_RED)Deleting .a Files$(COLOUR_END)"
 
 re: fclean all
