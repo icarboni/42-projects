@@ -6,33 +6,74 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:44 by icarboni          #+#    #+#             */
-/*   Updated: 2024/05/12 21:28:01 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/15 22:35:29 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
 
-void   init_shell(t_shell *shell)
-{
-	(void)shell;
-}
+int g_status = 0;
 
-int	main()
-{
-	//char	*input;
-	t_shell	shell;
+// extern int	g_status;
 
-	//init_shell(&shell);
-	shell.last_cmd = "";
-	while (shell.last_cmd)
+// void   init_shell(t_shell *shell)
+// {
+// 	(void)shell;
+// }
+
+static int	check_args(char *input)
+{
+	ft_printf("check_args\n");
+	if (!input)
 	{
-		shell.last_cmd = readline("icarboni");
-		check_input(&shell);
-		printf("You entered: %s\n", shell.last_cmd);
-		free(shell.last_cmd);
+		ft_printf("exit\n");
+		return (0);
 	}
-	return (0);
+	if (input[0] != '\0')
+		add_history(input);
+	return (1);
 }
+
+static t_command	init_command(char **envp)
+{
+	ft_printf("init_command\n");
+	t_command	command;
+
+	command.sub_cmds = NULL;
+	command.envp = ft_dup_matrix(envp);
+	
+	// ft_getpid(&command);
+	// command = init_vars(command, str, argv);
+	return (command);
+}
+
+int	main(int argc, char **argv, char **envp)
+{
+	(void)argc;
+	(void)argv;
+	char				*str;
+	char				*input;
+	t_command			command;
+
+	command = init_command(envp);
+	printf("command: %s\n", command.envp[0]);
+	while (1)
+	{
+		// signal(SIGINT, handle_sigint);
+		// signal(SIGQUIT, SIG_IGN);
+		str = ft_get_prompt(envp);
+		input = readline(str);
+		free(str);
+		if (!check_args(input))
+			break ;
+		if (!ft_parser(input, &command))
+			break ;
+		break;
+	}
+	// exit(g_status);
+	exit(0);
+}
+
 
 // la crtl + D para matar el proceso la gestiona readline, no tiene que usar el signal
 

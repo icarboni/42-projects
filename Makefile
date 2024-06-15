@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+         #
+#    By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/25 15:15:36 by icarboni          #+#    #+#              #
-#    Updated: 2024/05/12 21:49:22 by lguisado         ###   ########.fr        #
+#    Updated: 2024/06/15 20:51:24 by icarboni         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,22 @@ CC = gcc
 FLAGS = -Wall -Wextra -Werror
 
 SRC		= src
-SRCS	= minishell.c 
+SRCS	= minishell.c \
+			utils.c \
+			prompt.c \
+			env.c \
+			cmd.c \
+			matrix.c \
+			parse_args.c \
+			cmdtrim.c \
+			error.c \
+			expand.c \
+			cmdsubsplit.c \
+			fill_node.c \
+			get_params.c \
+			ft_strtrim_all.c \
+			heredoc.c
+#error.c
 SRC_FILES = ${addprefix ${SRC}/, ${SRCS}}
 
 OBJ		= obj

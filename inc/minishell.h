@@ -6,13 +6,14 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/05/12 21:30:32 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/15 23:01:16 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
+# include "../libft/includes/libft.h"
 # include <fcntl.h>
 # include <readline/readline.h>
 # include <readline/history.h>
@@ -24,12 +25,14 @@
 # define READ_END 0
 # define WRITE_END 1
 
-typedef struct s_prompt
+extern int g_status;
+
+typedef struct s_command
 {
-	t_list	*cmds;
+	t_list	*sub_cmds;
 	char	**envp;
 	pid_t	pid;
-}			t_prompt;
+}			t_command;
 
 typedef struct s_mini
 {
@@ -54,4 +57,58 @@ enum	e_mini_error
 	NOT_DIR = 13
 };
 
+// env.c
+char	*ft_get_prompt(char **envp);
+char	*ft_get_env(char *key, char **envp, int n);
+char	*ft_strjoin2(char *str1, char *str2);
+char	**ft_setenv(char *var, char *value, char **envp, int n);
+char	*ft_getenv(char *var, char **envp, int n);
+
+// matrix.c
+void	ft_free_matrix(char ***m);
+int		ft_matrixlen(char **m);
+char	**ft_extend_matrix(char **in, char *newstr);
+char	**ft_dup_matrix(char **m);
+char	**ft_matrix_replace_in(char ***big, char **small, int n);
+
+// cmd.c
+void	ft_exec_path(char ***out, char *full, char *args, char **envp);
+
+// error.c
+void	*ft_perror(int err_type, char *param, int err);
+void	free_content(void *content);
+
+// parse_args.c
+void	*ft_parser(char *out, t_command *cmd);
+
+// cmdtrim.c
+char	**ft_cmdtrim(char const *str);
+
+// expand.c
+char	*expand_path(char *str, int i, int quotes[2], char *var);
+char	*expand_vars(char *str, int i, int quotes[2], t_command *cmd);
+
+// cmdsubsplit.c
+char	**ft_cmdsubsplit(char const *s, char *set);
+
+// fill_node.c
+t_list	*fill_nodes(char **args, int i);
+
+// utils.c
+int	ft_strchars_i(const char *s, char *set);
+char	*ft_strjoin_nofree(char *str1, char *str2);
+
+// get_params.c
+int		get_fd(int oldfd, char *path, int flags[2]);
+t_mini	*get_outfile1(t_mini *node, char **args, int *i);
+t_mini	*get_outfile2(t_mini *node, char **args, int *i);
+t_mini	*get_infile1(t_mini *node, char **args, int *i);
+t_mini	*get_infile2(t_mini *node, char **args, int *i);
+
+// ft_strtrim_all.c
+char	*ft_strtrim_all(char const *s1, int squote, int dquote);
+
+// heredoc.c
+int	get_here_doc(char *str[2], char *aux[2]);
+char	*get_here_str(char *str[2], size_t len, char *limit, char *warn);
 #endif
