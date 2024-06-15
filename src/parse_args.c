@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:10:16 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/15 22:51:58 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 01:36:49 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,35 +35,43 @@ static char	**split_all(char **args, t_command *cmd)
 	return (args);
 }
 
+static void *ft_execute(char **args, t_command *cmd)
+{
+	int	is_exit;
+	int	i;
+
+	is_exit = 0;
+	
+	i = ft_lstsize(cmd->sub_cmds);
+	g_status = builtin(cmd, cmd->sub_cmds, &is_exit, 0);
+	while (i-- > 0)
+		waitpid(-1, &g_status, 0);
+	if (!is_exit && g_status == 13)
+		g_status = 0;
+	if (g_status > 255)
+		g_status = g_status / 255;
+	if (args && is_exit)
+	{
+		ft_lstclear(&cmd->sub_cmds, free_content);
+		return (NULL);
+	}
+	return (cmd);
+}
+
 static void	*parse_args(char **args, t_command *cmd)
 {
 	ft_printf("parse_args\n");
-	//int	is_exit;
-	//int	i;
-
-	//is_exit = 0;
+	
 	cmd->sub_cmds = fill_nodes(split_all(args, cmd), -1);
 	if (!cmd->sub_cmds)
 		return (cmd);
 	while(cmd->sub_cmds)
 	{
-		printf("cmd->sub_cmds->content: %s\n", (char *)cmd->sub_cmds->content);
+		t_mini	*node = cmd->sub_cmds->content;
+		ft_printf("----- full_cmd: %s\n", node->full_cmd[0]);
+		ft_printf("----- full_cmd: %s\n", node->full_cmd[1]);
 		cmd->sub_cmds = cmd->sub_cmds->next;
 	}
-	
-	//i = ft_lstsize(cmd->sub_cmds);
-	// g_status = builtin(cmd, cmd->sub_cmds, &is_exit, 0);
-	// while (i-- > 0)
-	// 	waitpid(-1, &g_status, 0);
-	// if (!is_exit && g_status == 13)
-	// 	g_status = 0;
-	// if (g_status > 255)
-	// 	g_status = g_status / 255;
-	// if (args && is_exit)
-	// {
-	// 	ft_lstclear(&cmd->sub_cmds, free_content);
-	// 	return (NULL);
-	// }
 	return (cmd);
 }
 
@@ -88,6 +96,9 @@ void	*ft_parser(char *out, t_command *cmd)
 	if (!a)
 		return ("");
 	cmd = parse_args(a, cmd);
+
+	//sacar de aqui a una funcion execute
+	cmd = ft_execute(a, cmd);
 	if (cmd && cmd->sub_cmds)
 		n = cmd->sub_cmds->content;
 	if (cmd && cmd->sub_cmds && n && n->full_cmd && ft_lstsize(cmd->sub_cmds) == 1)

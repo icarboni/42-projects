@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/15 23:01:16 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 00:47:00 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,6 +97,7 @@ t_list	*fill_nodes(char **args, int i);
 // utils.c
 int	ft_strchars_i(const char *s, char *set);
 char	*ft_strjoin_nofree(char *str1, char *str2);
+char **ft_print_matrix(char **matrix);
 
 // get_params.c
 int		get_fd(int oldfd, char *path, int flags[2]);

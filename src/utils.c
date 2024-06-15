@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:16:29 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/15 22:45:01 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 00:46:37 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,17 @@ char	*ft_strjoin_nofree(char *str1, char *str2)
 	ft_memcpy(dest, str1, ft_strlen(str1) + 1);
 	ft_strlcat(dest, str2, slen + 1);
 	return (dest);
+}
+
+char **ft_print_matrix(char **matrix)
+{
+	int i;
+
+	i = 0;
+	while (matrix[i])
+	{
+		ft_printf("----- matrix[%d]: %s\n", i, matrix[i]);
+		i++;
+	}
+	return (matrix);
 }
