@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:32:13 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/15 22:48:36 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:32:59 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 
 char	*expand_path(char *str, int i, int quotes[2], char *var)
 {
-	ft_printf("expand_path\n");
 	char	*path;
 	char	*aux;
 
@@ -46,7 +45,6 @@ char	*expand_path(char *str, int i, int quotes[2], char *var)
 
 static char	*get_substr_var(char *str, int i, t_command *cmd)
 {
-	ft_printf("get_substr_var\n");
 	char	*aux;
 	int		pos;
 	char	*path;
@@ -73,7 +71,6 @@ static char	*get_substr_var(char *str, int i, t_command *cmd)
 
 char	*expand_vars(char *str, int i, int quotes[2], t_command *cmd)
 {
-	ft_printf("expand_vars\n");
 	quotes[0] = 0;
 	quotes[1] = 0;
 	while (str && str[++i])

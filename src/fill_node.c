@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:50:15 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 00:23:23 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:30:02 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,31 +26,30 @@ static t_mini	*mini_init(void)
 	return (mini);
 }
 
-static t_mini	*get_params(t_mini *node, char **a[2], int *i)
+static int get_params(t_mini *node, char **args, char** trimmed, int *i)
 {
-	if (a[0][*i])
+	if (args[*i])
 	{
-		if (a[0][*i][0] == '>' && a[0][*i + 1] && a[0][*i + 1][0] == '>')
-			node = get_outfile2(node, a[1], i);
-		else if (a[0][*i][0] == '>')
-			node = get_outfile1(node, a[1], i);
-		else if (a[0][*i][0] == '<' && a[0][*i + 1] && \
-			a[0][*i + 1][0] == '<')
-			node = get_infile2(node, a[1], i);
-		else if (a[0][*i][0] == '<')
-			node = get_infile1(node, a[1], i);
-		else if (a[0][*i][0] != '|')
-			node->full_cmd = ft_extend_matrix(node->full_cmd, a[1][*i]);
+		if (args[*i][0] == '>' && args[*i + 1] && args[*i + 1][0] == '>')
+			node = get_outfile2(node, trimmed, i);
+		else if (args[*i][0] == '>')
+			node = get_outfile1(node, trimmed, i);
+		else if (args[*i][0] == '<' && args[*i + 1] && \
+			args[*i + 1][0] == '<')
+			node = get_infile2(node, trimmed, i);
+		else if (args[*i][0] == '<')
+			node = get_infile1(node, trimmed, i);
+		else if (args[*i][0] != '|')
+			node->full_cmd = ft_extend_matrix(node->full_cmd, trimmed[*i]);
 		else
 		{
 			ft_perror(PIPENDERR, NULL, 2);
-			*i = -2;
+			return (0);
 		}
-		return (node);
+		return (1);
 	}
 	ft_perror(PIPENDERR, NULL, 2);
-	*i = -2;
-	return (node);
+	return (0);
 }
 
 static char	**get_trimmed(char **args)
@@ -78,30 +77,38 @@ static t_list	*stop_fill(t_list *cmds, char **args, char **temp)
 	return (NULL);
 }
 
-t_list	*fill_nodes(char **args, int i)
+static void ft_add_node(char **args, int *i, t_list **list, t_list **last_elem)
 {
-	t_list	*cmds[2];
-	char	**temp[2];
-
-	cmds[0] = NULL;
-	temp[1] = get_trimmed(args);
-	while (args[++i])
-	{
-		cmds[1] = ft_lstlast(cmds[0]);
-		if (i == 0 || (args[i][0] == '|' && args[i + 1] && args[i + 1][0]))
+	if (*i == 0 || (args[*i][0] == '|' && args[*i + 1] && args[*i + 1][0]))
 		{
-			i += args[i][0] == '|';
-			ft_lstadd_back(&cmds[0], ft_lstnew(mini_init()));
-			cmds[1] = ft_lstlast(cmds[0]);
+			*i += args[*i][0] == '|';
+			ft_lstadd_back(*(&list), ft_lstnew(mini_init()));
+			*last_elem = ft_lstlast(*list);
 		}
-		temp[0] = args;
-		cmds[1]->content = get_params(cmds[1]->content, temp, &i);
-		if (i < 0)
-			return (stop_fill(cmds[0], args, temp[1]));
+}
+
+t_list	*fill_nodes(char **args)
+{
+	int 	i;
+	t_list	*list;
+	t_list 	*last_elem;
+	char	**trimmed;
+
+	i = 0;
+	list = NULL;
+	trimmed = get_trimmed(args);
+	last_elem = ft_lstlast(list);
+	while (args[i])
+	{
+		ft_add_node(args, &i, &list, &last_elem);
+		// cambiado, asegurarse de que el nodo se cambie correctamemente y que el error funcione
+		if (!get_params(last_elem->content, args, trimmed, &i))
+			return (stop_fill(list, args, args));
 		if (!args[i])
 			break ;
+		i++;
 	}
-	ft_free_matrix(&temp[1]);
+	ft_free_matrix(&trimmed);
 	ft_free_matrix(&args);
-	return (cmds[0]);
+	return (list);
 }

@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:25:26 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/15 22:33:46 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:31:05 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 
 int	get_fd(int oldfd, char *path, int flags[2])
 {
-	ft_printf("get_fd\n");
 	int	fd;
 
 	if (oldfd > 2)
@@ -42,7 +41,6 @@ int	get_fd(int oldfd, char *path, int flags[2])
 
 t_mini	*get_outfile1(t_mini *node, char **args, int *i)
 {
-	ft_printf("get_outfile1\n");
 	char	*nl;
 	int		flags[2];
 
@@ -68,7 +66,6 @@ t_mini	*get_outfile1(t_mini *node, char **args, int *i)
 
 t_mini	*get_outfile2(t_mini *node, char **args, int *i)
 {
-	ft_printf("get_outfile2\n");
 	char	*nl;
 	int		flags[2];
 
@@ -94,7 +91,6 @@ t_mini	*get_outfile2(t_mini *node, char **args, int *i)
 
 t_mini	*get_infile1(t_mini *node, char **args, int *i)
 {
-	ft_printf("get_infile1\n");
 	char	*nl;
 	int		flags[2];
 
@@ -120,7 +116,6 @@ t_mini	*get_infile1(t_mini *node, char **args, int *i)
 
 t_mini	*get_infile2(t_mini *node, char **args, int *i)
 {
-	ft_printf("get_infile2\n");
 	char	*aux[2];
 	char	*nl;
 	char	*str[2];

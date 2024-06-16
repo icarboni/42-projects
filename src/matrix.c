@@ -6,7 +6,7 @@
 /*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 23:32:09 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:36:36 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:56:15 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,14 @@
 
 void	ft_free_matrix(char ***m)
 {
-	ft_printf("ft_free_matrix\n");
 	int	i;
 
 	i = 0;
 	while (m && m[0] && m[0][i])
 	{
-        printf("LLEGAMOS\n");
 		// free(m[0][i]);
 		i++;
 	}
-    printf("LLEGAMOS SIIIIII\n");
 	if (m)
 	{
 		free(m[0]);
@@ -34,7 +31,6 @@ void	ft_free_matrix(char ***m)
 
 int	ft_matrixlen(char **m)
 {
-	ft_printf("ft_matrixlen\n");
 	int	i;
 
 	i = 0;
@@ -45,7 +41,6 @@ int	ft_matrixlen(char **m)
 
 char	**ft_extend_matrix(char **in, char *newstr)
 {
-	ft_printf("ft_extend_matrix\n");
 	char	**out;
 	int		len;
 	int		i;
@@ -75,7 +70,6 @@ char	**ft_extend_matrix(char **in, char *newstr)
 
 char	**ft_dup_matrix(char **m)
 {
-	ft_printf("ft_dup_matrix\n");
 	char	**out;
 	int		n_rows;
 	int		i;
@@ -101,7 +95,6 @@ char	**ft_dup_matrix(char **m)
 
 char	**ft_matrix_replace_in(char ***big, char **small, int n)
 {
-	ft_printf("ft_matrix_replace_in\n");
 	char	**aux;
 	int		i[3];
 

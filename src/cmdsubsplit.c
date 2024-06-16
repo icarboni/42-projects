@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:43:49 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/15 23:17:21 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:30:35 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 static int	ft_count_words(char *s, char *set, int count)
 {
-	ft_printf("ft_count_words cmdsubsplit\n");
 	int		q[2];
 	int		i;
 
@@ -43,7 +42,6 @@ static int	ft_count_words(char *s, char *set, int count)
 
 static char	**ft_fill_array(char **aux, char *s, char *set, int i[3])
 {
-	ft_printf("ft_fill_array cmdsubsplit\n");
 	int		q[2];
 
 	q[0] = 0;
@@ -69,7 +67,6 @@ static char	**ft_fill_array(char **aux, char *s, char *set, int i[3])
 
 char	**ft_cmdsubsplit(char const *s, char *set)
 {
-	ft_printf("ft_cmdsubsplit\n");
 	char	**aux;
 	int		nwords;
 	int		i[3];

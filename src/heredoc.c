@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:49:18 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/15 22:36:04 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:31:10 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 
 char	*get_here_str(char *str[2], size_t len, char *limit, char *warn)
 {
-	ft_printf("get_here_str\n");
 	char	*temp;
 
 	while (g_status != 130 && (!str[0] || ft_strncmp(str[0], limit, len) \
@@ -43,7 +42,6 @@ char	*get_here_str(char *str[2], size_t len, char *limit, char *warn)
 
 int	get_here_doc(char *str[2], char *aux[2])
 {
-	ft_printf("get_here_doc\n");
 	int		fd[2];
 
 	g_status = 0;

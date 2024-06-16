@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:47:04 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/15 23:05:07 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:30:56 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 static int	malloc_len(char const *s1)
 {
-	ft_printf("malloc_len\n");
 	int	count;
 	int	i;
 	int	dquote;

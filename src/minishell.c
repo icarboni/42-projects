@@ -6,7 +6,7 @@
 /*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:44 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:39:50 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:56:57 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,10 +23,9 @@ int g_status = 0;
 
 static int	check_args(char *input)
 {
-	ft_printf("check_args\n");
 	if (!input)
 	{
-		ft_printf("exit\n");
+		printf("exit\n");
 		return (0);
 	}
 	if (input[0] != '\0')
@@ -36,7 +35,6 @@ static int	check_args(char *input)
 
 static t_command	init_command(char **envp)
 {
-	ft_printf("init_command\n");
 	t_command	command;
 
 	command.sub_cmds = NULL;

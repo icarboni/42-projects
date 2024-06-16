@@ -6,7 +6,7 @@
 #    By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/25 15:15:36 by icarboni          #+#    #+#              #
-#    Updated: 2024/06/16 02:16:34 by lguisado         ###   ########.fr        #
+#    Updated: 2024/06/16 13:54:48 by lguisado         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,7 +22,7 @@ SRCS	= minishell.c \
 			cmd.c \
 			matrix.c \
 			parse_args.c \
-			cmdtrim.c \
+			cmd_split.c \
 			error.c \
 			expand.c \
 			cmdsubsplit.c \

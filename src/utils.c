@@ -6,7 +6,7 @@
 /*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:16:29 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 02:18:27 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:58:04 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ int	ft_strchars_i(const char *s, char *set)
 
 char	*ft_strjoin_nofree(char *str1, char *str2)
 {
-	ft_printf("ft_strjoin_nofree\n");
 	char			*dest;
 	unsigned int	slen;
 
@@ -58,7 +57,7 @@ char **ft_print_matrix(char **matrix)
 	i = 0;
 	while (matrix[i])
 	{
-		ft_printf("----- matrix[%d]: %s\n", i, matrix[i]);
+		printf("----- matrix[%d]: %s\n", i, matrix[i]);
 		i++;
 	}
 	return (matrix);
