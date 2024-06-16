@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   matrix.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 23:32:09 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 00:23:23 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:36:36 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,11 @@ void	ft_free_matrix(char ***m)
 	i = 0;
 	while (m && m[0] && m[0][i])
 	{
-		free(m[0][i]);
+        printf("LLEGAMOS\n");
+		// free(m[0][i]);
 		i++;
 	}
+    printf("LLEGAMOS SIIIIII\n");
 	if (m)
 	{
 		free(m[0]);

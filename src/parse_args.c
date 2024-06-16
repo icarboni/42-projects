@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:10:16 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 01:36:49 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 02:26:13 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,13 +65,13 @@ static void	*parse_args(char **args, t_command *cmd)
 	cmd->sub_cmds = fill_nodes(split_all(args, cmd), -1);
 	if (!cmd->sub_cmds)
 		return (cmd);
-	while(cmd->sub_cmds)
-	{
-		t_mini	*node = cmd->sub_cmds->content;
-		ft_printf("----- full_cmd: %s\n", node->full_cmd[0]);
-		ft_printf("----- full_cmd: %s\n", node->full_cmd[1]);
-		cmd->sub_cmds = cmd->sub_cmds->next;
-	}
+	// while(cmd->sub_cmds)
+	// {
+	// 	t_mini	*node = cmd->sub_cmds->content;
+	// 	ft_printf("----- full_cmd: %s\n", node->full_cmd[0]);
+	// 	ft_printf("----- full_cmd: %s\n", node->full_cmd[1]);
+	// 	cmd->sub_cmds = cmd->sub_cmds->next;
+	// }
 	return (cmd);
 }
 
@@ -96,7 +96,6 @@ void	*ft_parser(char *out, t_command *cmd)
 	if (!a)
 		return ("");
 	cmd = parse_args(a, cmd);
-
 	//sacar de aqui a una funcion execute
 	cmd = ft_execute(a, cmd);
 	if (cmd && cmd->sub_cmds)

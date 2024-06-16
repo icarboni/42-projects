@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parser.c                                           :+:      :+:    :+:   */
+/*   parser_wip.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/13 00:11:07 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/15 17:53:24 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 02:15:40 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ void   ft_parser(char *input, t_command *cmd)
 	a = ft_cmdtrim(input, " ");
 	free(input);
 	if (!a)
-		mini_perror(QUOTE, NULL, 1);
+		ft_perror(QUOTE, NULL, 1);
 	if (!a)
 		return ("");
 	cmd = parse_args(a, cmd);

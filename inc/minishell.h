@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 00:47:00 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 02:22:13 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,8 @@ char	*ft_get_env(char *key, char **envp, int n);
 char	*ft_strjoin2(char *str1, char *str2);
 char	**ft_setenv(char *var, char *value, char **envp, int n);
 char	*ft_getenv(char *var, char **envp, int n);
+int	mini_unset(t_command *cmd);
+int	mini_export(t_command *cmd);
 
 // matrix.c
 void	ft_free_matrix(char ***m);
@@ -77,7 +79,10 @@ void	ft_exec_path(char ***out, char *full, char *args, char **envp);
 // error.c
 void	*ft_perror(int err_type, char *param, int err);
 void	free_content(void *content);
-
+int	mini_exit(t_list *cmd, int *is_exit);
+void	cd_error(char **str[2]);
+int	ft_atoi2(const char *nptr, long *nbr);
+int	ft_isspace(char c);
 // parse_args.c
 void	*ft_parser(char *out, t_command *cmd);
 
@@ -98,6 +103,12 @@ t_list	*fill_nodes(char **args, int i);
 int	ft_strchars_i(const char *s, char *set);
 char	*ft_strjoin_nofree(char *str1, char *str2);
 char **ft_print_matrix(char **matrix);
+int	ft_countchar(char *s, char c);
+int	ft_putendl_fd(char *s, int fd);
+int	ft_putstr_fd(char *s, int fd);
+int	ft_putmatrix_fd(char **m, int nl, int fd);
+
+
 
 // get_params.c
 int		get_fd(int oldfd, char *path, int flags[2]);
@@ -112,4 +123,22 @@ char	*ft_strtrim_all(char const *s1, int squote, int dquote);
 // heredoc.c
 int	get_here_doc(char *str[2], char *aux[2]);
 char	*get_here_str(char *str[2], size_t len, char *limit, char *warn);
+
+// builtin.c
+int	builtin(t_command *cmd, t_list *sub_cmds, int *is_exit, int n);
+int	is_builtin(t_mini *n);
+int	mini_cd(t_command *cmd);
+int	mini_pwd(void);
+int	mini_echo(t_list *sub_cmds);
+
+//get_cmd.c
+void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path);
+void	*exec_cmd(t_command *cmd, t_list *sub_cmds);
+
+// exec.c
+void	child_builtin(t_command *cmd, t_mini *n, int l, t_list *sub_cmds);
+void	*child_process(t_command *cmd, t_list *sub_cmds, int fd[2]);
+void	exec_fork(t_command *cmd, t_list *sub_cmds, int fd[2]);
+void	*check_to_fork(t_command *cmd, t_list *sub_cmds, int fd[2]);
+
 #endif
