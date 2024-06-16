@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   matrix.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 23:32:09 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:56:15 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/16 23:43:39 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,4 +117,15 @@ char	**ft_matrix_replace_in(char ***big, char **small, int n)
 	ft_free_matrix(big);
 	*big = aux;
 	return (*big);
+}
+void ft_print_matrix(char **m)
+{
+	int i;
+
+	i = 0;
+	while (m[i])
+	{
+		printf("%s\n", m[i]);
+		i++;
+	}
 }

@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:44 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 16:16:25 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 21:30:59 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,16 @@ static void handle_cmd(t_command *cmd)
 	return ;
 }
 
+void	handle_sigint(int sig)
+{
+	if (sig == SIGINT)
+	{
+		g_status = 130;
+		ioctl(STDIN_FILENO, TIOCSTI, "\n");
+		rl_replace_line("", 0);
+		rl_on_new_line();
+	}
+}
 
 int	main(int argc, char **argv, char **envp)
 {
@@ -100,8 +110,8 @@ int	main(int argc, char **argv, char **envp)
 	//printf("command: %s\n", cmd.envp[0]);
 	while (1)
 	{
-		// signal(SIGINT, handle_sigint);
-		// signal(SIGQUIT, SIG_IGN);
+		signal(SIGINT, handle_sigint);
+		signal(SIGQUIT, SIG_IGN);
 		str = ft_get_cmd(envp);
 		input = readline(str);
 		free(str);

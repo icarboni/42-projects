@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+         #
+#    By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/25 15:15:36 by icarboni          #+#    #+#              #
-#    Updated: 2024/06/16 13:54:48 by lguisado         ###   ########.fr        #
+#    Updated: 2024/06/16 21:31:47 by icarboni         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -60,7 +60,7 @@ $(NAME): $(LIBFT) $(OBJ_FILES)
 	@echo "$(COLOUR_GREEN)Compiling minishell$(COLOUR_END)"
 
 $(OBJ)/%.o: $(SRC)/%.c obj
-	@$(CC) $(FLAGS) -c $< -o $@
+	@$(CC) -I $(INC) $(FLAGS) -c $< -o $@
 
 obj:
 	@mkdir obj

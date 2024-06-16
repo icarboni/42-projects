@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:10:16 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 17:46:03 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 22:49:59 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static char	**expand_cmd(char **args, t_command *cmd)
 	i = -1;
 	while (args && args[++i])
 	{
-		args[i] = expand_vars(args[i], -1, quotes, cmd);
+		args[i] = expand_vars(args[i], quotes, cmd);
 		env = ft_getenv("HOME", cmd->envp, 4);
 		args[i] = expand_path(args[i], -1, quotes, env);
 		subsplit = ft_cmdsubsplit(args[i], "<|>");
@@ -43,7 +43,7 @@ int ft_execute(char **args, t_command *cmd)
 	is_exit = 0;
 	
 	i = ft_lstsize(cmd->sub_cmds);
-	g_status = builtin(cmd, cmd->sub_cmds, &is_exit, 0);
+	g_status = builtin(cmd, cmd->sub_cmds, &is_exit);
 	while (i-- > 0)
 		waitpid(-1, &g_status, 0);
 	if (!is_exit && g_status == 13)
