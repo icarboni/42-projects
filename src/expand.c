@@ -6,13 +6,11 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:32:13 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 15:44:39 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 18:03:06 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
-
-// extern int	g_status;
 
 char	*expand_path(char *str, int i, int quotes[2], char *var)
 {
@@ -45,34 +43,52 @@ char	*expand_path(char *str, int i, int quotes[2], char *var)
 
 static char	*get_substr_var(char *str, int i, t_command *cmd)
 {
+	char	*res;
 	char	*aux;
 	int		pos;
 	char	*path;
-	char	*var;
+	char	*env_value;
 	
+	printf("str: %s\n", str);
+	printf("i: %d\n", i);
 	pos = ft_strchars_i(&str[i], "|\"\'$?>< ") + (ft_strchr("$?", str[i]) != 0);
+	printf("pos: %d\n", pos);
 	if (pos == -1)
 		pos = ft_strlen(str) - 1;
-	aux = ft_substr(str, 0, i - 1);
-	var = ft_getenv(&str[i], cmd->envp, \
-		ft_strchars_i(&str[i], "\"\'$|>< "));
-	// if (!var && str[i] == '$')
-	// 	var = ft_itoa(cmd->pid);
-	if (!var && str[i] == '?')
-		var = ft_itoa(g_status);
-	path = ft_strjoin(aux, var);
-	// free(aux);
-	aux = ft_strjoin(path, &str[i + pos]);
-	free(var);
+	printf("pos: %d\n", pos);
+	res = ft_substr(str, 0, i - 1);
+	aux = ft_substr(str, i, ft_strlen(str) - 1);
+	printf("res: %s\n", res);
+	printf("aux: %s\n", aux);
+	printf("str[i]: %c\n", str[i]);
+	printf("ft_strchars_i %d \n", ft_strchars_i(&str[i], "\"\'$-|>< "));
+	if (str[i] == '?')
+		env_value = ft_itoa(g_status);
+ 	else	
+		env_value = ft_getenv(&str[i], cmd->envp, \
+			ft_strchars_i(&str[i], "\"\'$|>< "));
+	// i++;
+	printf("env_value: %s\n", env_value);
+	// if (!env_value && str[i] == '$')
+	// 	env_value = ft_itoa(cmd->pid);
+	path = ft_strjoin(res, env_value);
+	printf("path: %s\n", path);
+	
+	// free(res);
+	res = ft_strjoin(path, &str[i + pos]);
+	printf("res: %s\n", res);
+	free(env_value);
 	// free(path);
 	free(str);
-	return (aux);
+	return (res);
 }
 
 char	*expand_vars(char *str, int i, int quotes[2], t_command *cmd)
 {
+	printf("----------str: %s --value \n", str);
 	quotes[0] = 0;
 	quotes[1] = 0;
+	
 	while (str && str[++i])
 	{
 		quotes[0] = (quotes[0] + (!quotes[1] && str[i] == '\'')) % 2;
@@ -83,5 +99,6 @@ char	*expand_vars(char *str, int i, int quotes[2], t_command *cmd)
 			return (expand_vars(get_substr_var(str, ++i, cmd), -1, \
 				quotes, cmd));
 	}
+	printf("----------str: %s --adiios \n", str);
 	return (str);
 }

@@ -73,7 +73,7 @@ static char	*ft_get_user(char **envp)
 	return (temp);
 }
 
-char	*ft_get_prompt(char **envp)
+char	*ft_get_cmd(char **envp)
 {
 	char	*temp;
 	char	*temp2;

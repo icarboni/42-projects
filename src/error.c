@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 23:39:05 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:33:31 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/16 16:22:47 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	*ft_perror(int err_type, char *param, int err)
 void	free_content(void *content)
 {
 	t_mini	*node;
-	ft_printf("free_content: %p\n", &content);
+	// ft_printf("free_content: %p\n", &content);
 	node = content;
 	ft_free_matrix(&node->full_cmd);
 	free(node->full_path);
