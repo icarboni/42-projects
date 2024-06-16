@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:32:13 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 21:56:43 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 01:19:50 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,11 +53,11 @@ static char	*get_substr_var(char *str, int i, t_command *cmd)
 	if (str[i] == '?')
 	{
 		env_value = ft_itoa(g_status);
-		pos = i;
+		pos = 1;
 	}
  	else
 	{
-		pos = ft_strchars_i(aux, ":$-|><%^?!\"");
+		pos = ft_strchars_i(aux, " :$-|><%^?!\"");
 		env_value = ft_getenv(aux, cmd->envp, pos);
 		if (pos == -1)
 			pos = ft_strlen(aux) + 1;
