@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:16:29 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:58:04 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/16 23:44:43 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@ int	ft_strchars_i(const char *s, char *set)
 		return (-1);
 	while (s[i] != '\0')
 	{
-        // if(ft_strchr(set, s[i]))
-		if (s[i] == *set)
+        if(ft_strchr(set, s[i]))
+		//if (s[i] == *set)
 			return (i);
 		i++;
 	}
@@ -48,19 +48,6 @@ char	*ft_strjoin_nofree(char *str1, char *str2)
 	ft_memcpy(dest, str1, ft_strlen(str1) + 1);
 	ft_strlcat(dest, str2, slen + 1);
 	return (dest);
-}
-
-char **ft_print_matrix(char **matrix)
-{
-	int i;
-
-	i = 0;
-	while (matrix[i])
-	{
-		printf("----- matrix[%d]: %s\n", i, matrix[i]);
-		i++;
-	}
-	return (matrix);
 }
 
 int	ft_countchar(char *s, char c)
@@ -113,4 +100,20 @@ int	ft_putmatrix_fd(char **m, int nl, int fd)
 		i++;
 	}
 	return (count);
+}
+
+int ft_strcmp(char *str1, char *str2)
+{
+	int i;
+
+	i = 0;
+	if (ft_strlen(str1) != ft_strlen(str2))
+		return 0;
+	while (str1[i] != '\0') {
+		if (str1[i] != str2[i]) {
+			return 0;
+		}
+		i++;
+	}
+	return 1;
 }

@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 16:11:47 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 00:33:14 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,8 @@ enum	e_mini_error
 	PIPENDERR = 10,
 	MEM = 11,
 	IS_DIR = 12,
-	NOT_DIR = 13
+	NOT_DIR = 13,
+	IDENTIFIER = 14
 };
 
 // env.c
@@ -62,8 +63,8 @@ char	*ft_get_env(char *key, char **envp, int n);
 char	*ft_strjoin2(char *str1, char *str2);
 char	**ft_setenv(char *var, char *value, char **envp, int n);
 char	*ft_getenv(char *var, char **envp, int n);
-int	mini_unset(t_command *cmd);
-int	mini_export(t_command *cmd);
+int	ft_unset(t_command *cmd);
+int	ft_export(t_command *cmd);
 
 // matrix.c
 void	ft_free_matrix(char ***m);
@@ -71,6 +72,7 @@ int		ft_matrixlen(char **m);
 char	**ft_extend_matrix(char **in, char *newstr);
 char	**ft_dup_matrix(char **m);
 char	**ft_matrix_replace_in(char ***big, char **small, int n);
+void ft_print_matrix(char **m);
 
 // cmd.c
 void	ft_exec_path(char ***out, char *full, char *args, char **envp);
@@ -78,7 +80,7 @@ void	ft_exec_path(char ***out, char *full, char *args, char **envp);
 // error.c
 void	*ft_perror(int err_type, char *param, int err);
 void	free_content(void *content);
-int	mini_exit(t_list *cmd, int *is_exit);
+int	ft_exit(t_list *cmd, int *is_exit);
 void	cd_error(char **str[2]);
 int	ft_atoi2(const char *nptr, long *nbr);
 int	ft_isspace(char c);
@@ -91,7 +93,7 @@ char	**ft_cmd_split(char const *str);
 
 // expand.c
 char	*expand_path(char *str, int i, int quotes[2], char *var);
-char	*expand_vars(char *str, int i, int quotes[2], t_command *cmd);
+char	*expand_vars(char *str, int quotes[2], t_command *cmd);
 
 // cmdsubsplit.c
 char	**ft_cmdsubsplit(char const *s, char *set);
@@ -102,11 +104,11 @@ t_list	*fill_nodes(char **args);
 // utils.c
 int	ft_strchars_i(const char *s, char *set);
 char	*ft_strjoin_nofree(char *str1, char *str2);
-char **ft_print_matrix(char **matrix);
 int	ft_countchar(char *s, char c);
 int	ft_putendl_fd(char *s, int fd);
 int	ft_putstr_fd(char *s, int fd);
 int	ft_putmatrix_fd(char **m, int nl, int fd);
+int ft_strcmp(char *str1, char *str2);
 
 // get_params.c
 int		get_fd(int oldfd, char *path, int flags[2]);
@@ -123,11 +125,11 @@ int	get_here_doc(char *str[2], char *aux[2]);
 char	*get_here_str(char *str[2], size_t len, char *limit, char *warn);
 
 // builtin.c
-int	builtin(t_command *cmd, t_list *sub_cmds, int *is_exit, int n);
+int	builtin(t_command *cmd, t_list *sub_cmds, int *is_exit);
 int	is_builtin(t_mini *n);
-int	mini_cd(t_command *cmd);
-int	mini_pwd(void);
-int	mini_echo(t_list *sub_cmds);
+int	ft_cd(t_command *cmd);
+int	ft_pwd(void);
+int	ft_echo(t_list *sub_cmds);
 
 //get_cmd.c
 void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path);

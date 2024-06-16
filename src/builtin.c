@@ -3,38 +3,38 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 01:49:32 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/16 13:32:26 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/16 23:40:02 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
 
-int	builtin(t_command *cmd, t_list *sub_cmds, int *is_exit, int n)
+int	builtin(t_command *cmd, t_list *sub_cmds, int *is_exit)
 {
-	char	**a;
+	char	**s;
 
 	while (sub_cmds)
 	{
-		a = ((t_mini *)sub_cmds->content)->full_cmd;
-		n = 0;
-		if (a)
-			n = ft_strlen(*a);
-		if (a && !ft_strncmp(*a, "exit", n) && n == 4)
-			g_status = mini_exit(sub_cmds, is_exit);
-		else if (!sub_cmds->next && a && !ft_strncmp(*a, "cd", n) && n == 2)
-			g_status = mini_cd(cmd);
-		else if (!sub_cmds->next && a && !ft_strncmp(*a, "export", n) && n == 6)
-			g_status = mini_export(cmd);
-		else if (!sub_cmds->next && a && !ft_strncmp(*a, "unset", n) && n == 5)
-			g_status = mini_unset(cmd);
-		else
+		s = ((t_mini *)sub_cmds->content)->full_cmd;
+		if (s)
 		{
-			signal(SIGINT, SIG_IGN);
-			signal(SIGQUIT, SIG_IGN);
-			exec_cmd(cmd, sub_cmds);
+			if (ft_strcmp(*s, "exit"))
+				g_status = ft_exit(sub_cmds, is_exit);
+			else if (!sub_cmds->next && ft_strcmp(*s, "cd"))
+				g_status = ft_cd(cmd);
+			else if (!sub_cmds->next && ft_strcmp(*s, "export"))
+				g_status = ft_export(cmd);
+			else if (!sub_cmds->next && ft_strcmp(*s, "unset"))
+				g_status = ft_unset(cmd);
+			else
+			{
+				signal(SIGINT, SIG_IGN);
+				signal(SIGQUIT, SIG_IGN);
+				exec_cmd(cmd, sub_cmds);
+			}
 		}
 		sub_cmds = sub_cmds->next;
 	}
@@ -43,32 +43,23 @@ int	builtin(t_command *cmd, t_list *sub_cmds, int *is_exit, int n)
 
 int	is_builtin(t_mini *n)
 {
-	int		l;
-
 	if (!n->full_cmd)
 		return (0);
-	if ((n->full_cmd && ft_strchr(*n->full_cmd, '/')) || (n->full_path && \
-		ft_strchr(n->full_path, '/')))
+	if ((n->full_cmd && ft_strchr(*n->full_cmd, '/')) ||
+		(n->full_path && ft_strchr(n->full_path, '/')))
 		return (0);
-	l = ft_strlen(*n->full_cmd);
-	if (!ft_strncmp(*n->full_cmd, "pwd", l) && l == 3)
-		return (1);
-	if (!ft_strncmp(*n->full_cmd, "env", l) && l == 3)
-		return (1);
-	if (!ft_strncmp(*n->full_cmd, "cd", l) && l == 2)
-		return (1);
-	if (!ft_strncmp(*n->full_cmd, "export", l) && l == 6)
-		return (1);
-	if (!ft_strncmp(*n->full_cmd, "unset", l) && l == 5)
-		return (1);
-	if (!ft_strncmp(*n->full_cmd, "echo", l) && l == 4)
-		return (1);
-	if (!ft_strncmp(*n->full_cmd, "exit", l) && l == 4)
+	if (ft_strcmp(*n->full_cmd, "pwd") ||
+		ft_strcmp(*n->full_cmd, "env") ||
+		ft_strcmp(*n->full_cmd, "cd") ||
+		ft_strcmp(*n->full_cmd, "export") ||
+		ft_strcmp(*n->full_cmd, "unset") ||
+		ft_strcmp(*n->full_cmd, "echo") ||
+		ft_strcmp(*n->full_cmd, "exit"))
 		return (1);
 	return (0);
 }
 
-int	mini_cd(t_command *cmd)
+int	ft_cd(t_command *cmd)
 {
 	char	**str[2];
 	char	*aux;
@@ -96,7 +87,7 @@ int	mini_cd(t_command *cmd)
 	return (g_status);
 }
 
-int	mini_pwd(void)
+int	ft_pwd(void)
 {
 	char	*buf;
 
@@ -106,7 +97,7 @@ int	mini_pwd(void)
 	return (0);
 }
 
-int	mini_echo(t_list *sub_cmds)
+int	ft_echo(t_list *sub_cmds)
 {
 	int		newline;
 	int		i[2];
