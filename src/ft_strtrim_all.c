@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:47:04 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:30:56 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 14:00:30 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@ static int	malloc_len(char const *s1)
 
 char	*ft_strtrim_all(char const *s1, int squote, int dquote)
 {
-	printf("ft_strtrim_all\n");
 	int		count;
 	int		i[2];
 	char	*trimmed;

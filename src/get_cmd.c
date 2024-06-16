@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_cmd.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:08:42 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/16 13:28:43 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/16 15:07:08 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ static char	*find_command(char **env_path, char *cmd, char *full_path)
 		if (!temp)
 			return (NULL);
 		full_path = ft_strjoin(temp, cmd);
-        printf("alo presidente\n");
 		// free(temp);
 		if (!full_path)
 			return (NULL);
@@ -63,7 +62,6 @@ static DIR	*cmd_checks(t_command *cmd, t_list *sub_cmds, char ***s, char *path)
 		*s = ft_split(path, ':');
 		free(path);
 		n->full_path = find_command(*s, *n->full_cmd, n->full_path);
-        ft_printf("LLEGAMOS ACA\n");
 		if (!n->full_path || !n->full_cmd[0] || !n->full_cmd[0][0])
 			ft_perror(NCMD, *n->full_cmd, 127);
 	}

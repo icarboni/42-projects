@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:54:56 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/16 15:29:26 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ typedef struct s_command
 {
 	t_list	*sub_cmds;
 	char	**envp;
-	pid_t	pid;
 }			t_command;
 
 typedef struct s_mini
@@ -84,7 +83,8 @@ void	cd_error(char **str[2]);
 int	ft_atoi2(const char *nptr, long *nbr);
 int	ft_isspace(char c);
 // parse_args.c
-void	*ft_parser(char *out, t_command *cmd);
+char	**ft_parser(char *out, t_command *cmd);
+int ft_execute(char **args, t_command *cmd);
 
 // cmd_split.c
 char	**ft_cmd_split(char const *str);
@@ -107,8 +107,6 @@ int	ft_countchar(char *s, char c);
 int	ft_putendl_fd(char *s, int fd);
 int	ft_putstr_fd(char *s, int fd);
 int	ft_putmatrix_fd(char **m, int nl, int fd);
-
-
 
 // get_params.c
 int		get_fd(int oldfd, char *path, int flags[2]);

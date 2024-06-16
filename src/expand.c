@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:32:13 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:32:59 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 15:44:39 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,15 +56,15 @@ static char	*get_substr_var(char *str, int i, t_command *cmd)
 	aux = ft_substr(str, 0, i - 1);
 	var = ft_getenv(&str[i], cmd->envp, \
 		ft_strchars_i(&str[i], "\"\'$|>< "));
-	if (!var && str[i] == '$')
-		var = ft_itoa(cmd->pid);
-	else if (!var && str[i] == '?')
+	// if (!var && str[i] == '$')
+	// 	var = ft_itoa(cmd->pid);
+	if (!var && str[i] == '?')
 		var = ft_itoa(g_status);
 	path = ft_strjoin(aux, var);
-	free(aux);
+	// free(aux);
 	aux = ft_strjoin(path, &str[i + pos]);
 	free(var);
-	free(path);
+	// free(path);
 	free(str);
 	return (aux);
 }
