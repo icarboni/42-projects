@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   fill_node.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:50:15 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:30:02 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 01:16:56 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static t_mini	*mini_init(void)
 	return (mini);
 }
 
-static int get_params(t_mini *node, char **args, char** trimmed, int *i)
+static t_mini *get_params(t_mini *node, char **args, char** trimmed, int *i)
 {
 	if (args[*i])
 	{
@@ -44,12 +44,13 @@ static int get_params(t_mini *node, char **args, char** trimmed, int *i)
 		else
 		{
 			ft_perror(PIPENDERR, NULL, 2);
-			return (0);
+            *i = -2;
 		}
-		return (1);
+        return (node);
 	}
 	ft_perror(PIPENDERR, NULL, 2);
-	return (0);
+    *i = -2;
+    return (node);
 }
 
 static char	**get_trimmed(char **args)
@@ -96,14 +97,14 @@ t_list	*fill_nodes(char **args)
 
 	i = 0;
 	list = NULL;
-	trimmed = get_trimmed(args);
-	last_elem = ft_lstlast(list);
+	trimmed = get_trimmed(args);    
 	while (args[i])
 	{
+	    last_elem = ft_lstlast(list);
 		ft_add_node(args, &i, &list, &last_elem);
-		// cambiado, asegurarse de que el nodo se cambie correctamemente y que el error funcione
-		if (!get_params(last_elem->content, args, trimmed, &i))
-			return (stop_fill(list, args, args));
+        last_elem->content = get_params(last_elem->content, args, trimmed, &i);
+        if (i < 0)
+			return (stop_fill(list, args, trimmed));
 		if (!args[i])
 			break ;
 		i++;
