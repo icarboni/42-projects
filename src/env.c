@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 22:01:38 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/15 22:48:01 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:30:48 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 int	ft_strchr_i(const char *s, int c)
 {
-	//ft_printf("ft_strchr_i\n");
 	unsigned char	c_unsigned;
 	int				i;
 
@@ -35,7 +34,6 @@ int	ft_strchr_i(const char *s, int c)
 
 char	*ft_get_env(char *key, char **envp, int n)
 {
-	ft_printf("ft_get_env\n");
 	int	i;
 	int	n2;
 
@@ -56,16 +54,13 @@ char	*ft_get_env(char *key, char **envp, int n)
 // mini_setenv
 char	**ft_setenv(char *var, char *value, char **envp, int n)
 {
-	ft_printf("ft_setenv\n");
 	int		i[2];
 	char	*aux[2];
 
 	if (n < 0)
 		n = ft_strlen(var);
 	i[0] = -1;
-	ft_printf("ft_setnev var: %p\n", &var);
 	aux[0] = ft_strjoin_nofree(var, "=");
-	ft_printf("xxx\n");
 	aux[1] = ft_strjoin_nofree(aux[0], value);
 	free(aux[0]);
 	while (!ft_strchr(var, '=') && envp && envp[++i[0]])
@@ -82,7 +77,6 @@ char	**ft_setenv(char *var, char *value, char **envp, int n)
 		}
 	}
 	envp = ft_extend_matrix(envp, aux[1]);
-	ft_printf("aft_setnev aux: %p\n", &aux[1]);
 	free(aux[1]);
 	return (envp);
 }
@@ -90,7 +84,6 @@ char	**ft_setenv(char *var, char *value, char **envp, int n)
 // mini_getenv
 char	*ft_getenv(char *var, char **envp, int n)
 {
-	ft_printf("ft_getenv\n");
 	int	i;
 	int	n2;
 

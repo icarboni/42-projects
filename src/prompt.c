@@ -16,7 +16,6 @@
 
 char	*ft_strjoin2(char *str1, char *str2)
 {
-	ft_printf("ft_strjoin2\n");
 	char			*dest;
 	unsigned int	slen;
 
@@ -39,7 +38,6 @@ char	*ft_strjoin2(char *str1, char *str2)
 
 static char	*ft_get_home(char **envp)
 {
-	ft_printf("ft_get_home\n");
 	char	*pwd;
 	char	*home;
     char    *substr;   
@@ -60,7 +58,6 @@ static char	*ft_get_home(char **envp)
 
 static char	*ft_get_user(char **envp)
 {
-	ft_printf("ft_get_user\n");
     (void)envp;
 	char	**user;
 	char	*temp;
@@ -78,7 +75,6 @@ static char	*ft_get_user(char **envp)
 
 char	*ft_get_prompt(char **envp)
 {
-	ft_printf("ft_get_prompt\n");
 	char	*temp;
 	char	*temp2;
 	char	*aux;

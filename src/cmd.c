@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 23:20:03 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 00:23:23 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:30:29 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 static void	update_output(char ***matrix, int fd)
 {
-	ft_printf("update_output:\n");
 	char	**aux;
 	char	*temp;
 	char	*line;
@@ -27,10 +26,8 @@ static void	update_output(char ***matrix, int fd)
 		if (!line)
 			break ;
 		temp = ft_strtrim(line, "\n");
-		ft_printf("update_output: %p\n", &temp);
 		free(line);
 		aux = ft_extend_matrix(aux, temp);
-		ft_printf("update_output: %p\n", &temp);
 		free(temp);
 	}
 	ft_free_matrix(matrix);
@@ -39,7 +36,6 @@ static void	update_output(char ***matrix, int fd)
 
 void	ft_exec_path(char ***out, char *full, char *args, char **envp)
 {
-	ft_printf("ft_exec_path\n");
 	pid_t	pid;
 	int		fd[2];
 	char	**matrix;

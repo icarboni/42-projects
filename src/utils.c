@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:16:29 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 00:46:37 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:32:11 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ int	ft_strchars_i(const char *s, char *set)
 
 char	*ft_strjoin_nofree(char *str1, char *str2)
 {
-	ft_printf("ft_strjoin_nofree\n");
 	char			*dest;
 	unsigned int	slen;
 

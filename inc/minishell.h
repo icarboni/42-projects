@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 00:47:00 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 02:07:00 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,8 +81,8 @@ void	free_content(void *content);
 // parse_args.c
 void	*ft_parser(char *out, t_command *cmd);
 
-// cmdtrim.c
-char	**ft_cmdtrim(char const *str);
+// cmd_split.c
+char	**ft_cmd_split(char const *str);
 
 // expand.c
 char	*expand_path(char *str, int i, int quotes[2], char *var);
@@ -92,7 +92,7 @@ char	*expand_vars(char *str, int i, int quotes[2], t_command *cmd);
 char	**ft_cmdsubsplit(char const *s, char *set);
 
 // fill_node.c
-t_list	*fill_nodes(char **args, int i);
+t_list	*fill_nodes(char **args);
 
 // utils.c
 int	ft_strchars_i(const char *s, char *set);
