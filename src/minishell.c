@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:44 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 15:29:12 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 21:30:59 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,41 +34,42 @@ static int	check_input(char *input)
 }
 
 
-static t_command	init_vars(t_command prompt, char **argv)
-{
-	char	*num;
-	char	*str;
+// static t_command	init_vars(t_command cmd, char **argv)
+// {
+// 	char	*num;
+// 	char	*str;
 
-	str = getcwd(NULL, 0);
-	prompt.envp = ft_setenv("PWD", str, prompt.envp, 3);
-	free(str);
-	str = ft_getenv("SHLVL", prompt.envp, 5);
-	if (!str || ft_atoi(str) <= 0)
-		num = ft_strdup("1");
-	else
-		num = ft_itoa(ft_atoi(str) + 1);
-	free(str);
-	prompt.envp = ft_setenv("SHLVL", num, prompt.envp, 5);
-	free(num);
-	str = ft_getenv("PATH", prompt.envp, 4);
-	if (!str)
-		prompt.envp = ft_setenv("PATH", \
-		"/usr/local/sbin:/usr/local/bin:/usr/bin:/bin", prompt.envp, 4);
-	free(str);
-	str = ft_getenv("_", prompt.envp, 1);
-	if (!str)
-		prompt.envp = ft_setenv("_", argv[0], prompt.envp, 1);
-	free(str);
-	return (prompt);
-}
+// 	str = getcwd(NULL, 0);
+// 	cmd.envp = ft_setenv("PWD", str, cmd.envp, 3);
+// 	free(str);
+// 	str = ft_getenv("SHLVL", cmd.envp, 5);
+// 	if (!str || ft_atoi(str) <= 0)
+// 		num = ft_strdup("1");
+// 	else
+// 		num = ft_itoa(ft_atoi(str) + 1);
+// 	free(str);
+// 	cmd.envp = ft_setenv("SHLVL", num, cmd.envp, 5);
+// 	free(num);
+// 	str = ft_getenv("PATH", cmd.envp, 4);
+// 	if (!str)
+// 		cmd.envp = ft_setenv("PATH", \
+// 		"/usr/local/sbin:/usr/local/bin:/usr/bin:/bin", cmd.envp, 4);
+// 	free(str);
+// 	str = ft_getenv("_", cmd.envp, 1);
+// 	if (!str)
+// 		cmd.envp = ft_setenv("_", argv[0], cmd.envp, 1);
+// 	free(str);
+// 	return (cmd);
+// }
 static t_command	init_command(char **argv, char **envp)
 {
+	(void)argv;
 	t_command	command;
 
 	command.sub_cmds = NULL;
 	command.envp = ft_dup_matrix(envp);
 	
-	command = init_vars(command, argv);
+	// command = init_vars(command, argv);
 	return (command);
 }
 
@@ -86,6 +87,16 @@ static void handle_cmd(t_command *cmd)
 	return ;
 }
 
+void	handle_sigint(int sig)
+{
+	if (sig == SIGINT)
+	{
+		g_status = 130;
+		ioctl(STDIN_FILENO, TIOCSTI, "\n");
+		rl_replace_line("", 0);
+		rl_on_new_line();
+	}
+}
 
 int	main(int argc, char **argv, char **envp)
 {
@@ -99,9 +110,9 @@ int	main(int argc, char **argv, char **envp)
 	//printf("command: %s\n", cmd.envp[0]);
 	while (1)
 	{
-		// signal(SIGINT, handle_sigint);
-		// signal(SIGQUIT, SIG_IGN);
-		str = ft_get_prompt(envp);
+		signal(SIGINT, handle_sigint);
+		signal(SIGQUIT, SIG_IGN);
+		str = ft_get_cmd(envp);
 		input = readline(str);
 		free(str);
 		if (!check_input(input))
@@ -115,20 +126,3 @@ int	main(int argc, char **argv, char **envp)
 	}
 	exit(g_status);
 }
-
-
-// la crtl + D para matar el proceso la gestiona readline, no tiene que usar el signal
-
-//cuando haces crtl+d el readline devuelve null en input, ahi sale
-
-// heredoc 
-// << hola cat
-// heredoc> lslaalllal
-// heredoc> cat
-// heredoc> hola
-// lslaalllal
-// cat
-
-// << hola >> hola.txt
-// heredoc> save this in the file 
-// heredoc> hola

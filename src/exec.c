@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:12:51 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/16 02:15:40 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/16 23:08:17 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,10 @@ void	child_builtin(t_command *cmd, t_mini *n, int l, t_list *sub_cmds)
 		execve(n->full_path, n->full_cmd, cmd->envp);
 	else if (n->full_cmd && !ft_strncmp(*n->full_cmd, "pwd", l) \
 		&& l == 3)
-		g_status = mini_pwd();
+		g_status = ft_pwd();
 	else if (is_builtin(n) && n->full_cmd && \
 		!ft_strncmp(*n->full_cmd, "echo", l) && l == 4)
-		g_status = mini_echo(sub_cmds);
+		g_status = ft_echo(sub_cmds);
 	else if (is_builtin(n) && n->full_cmd && \
 		!ft_strncmp(*n->full_cmd, "env", l) && l == 3)
 	{

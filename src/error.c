@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 23:39:05 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:33:31 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/17 01:06:38 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,7 @@
 void	*ft_perror(int err_type, char *param, int err)
 {
 	g_status = err;
-	ft_printf("minishell: %s: %s\n", param, strerror(err));
-    printf("wenas tarde\n");
+	// ft_printf("minishell: %s: %s\n", param, strerror(err));
 	if (err_type == QUOTE)
 		ft_putstr_fd("minishell: error while looking for matching quote\n", 2);
 	else if (err_type == NDIR)
@@ -41,6 +40,8 @@ void	*ft_perror(int err_type, char *param, int err)
 		ft_putstr_fd("minishell: Is a directory: ", 2);
 	else if (err_type == NOT_DIR)
 		ft_putstr_fd("minishell: Not a directory: ", 2);
+	else if (err_type == IDENTIFIER)
+		ft_putstr_fd("minishell: Not a valid identifier: ", 2);
 	ft_putendl_fd(param, 2);
 	return (NULL);
 }
@@ -48,7 +49,7 @@ void	*ft_perror(int err_type, char *param, int err)
 void	free_content(void *content)
 {
 	t_mini	*node;
-	ft_printf("free_content: %p\n", &content);
+	// ft_printf("free_content: %p\n", &content);
 	node = content;
 	ft_free_matrix(&node->full_cmd);
 	free(node->full_path);
@@ -59,7 +60,7 @@ void	free_content(void *content)
 	free(node);
 }
 
-int	mini_exit(t_list *cmd, int *is_exit)
+int	ft_exit(t_list *cmd, int *is_exit)
 {
 	t_mini	*node;
 	long	status[2];

@@ -6,13 +6,11 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:32:13 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 15:44:39 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 01:19:50 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
-
-// extern int	g_status;
 
 char	*expand_path(char *str, int i, int quotes[2], char *var)
 {
@@ -45,43 +43,53 @@ char	*expand_path(char *str, int i, int quotes[2], char *var)
 
 static char	*get_substr_var(char *str, int i, t_command *cmd)
 {
+	char	*res;
 	char	*aux;
 	int		pos;
-	char	*path;
-	char	*var;
+	char	*env_value;
 	
-	pos = ft_strchars_i(&str[i], "|\"\'$?>< ") + (ft_strchr("$?", str[i]) != 0);
-	if (pos == -1)
-		pos = ft_strlen(str) - 1;
-	aux = ft_substr(str, 0, i - 1);
-	var = ft_getenv(&str[i], cmd->envp, \
-		ft_strchars_i(&str[i], "\"\'$|>< "));
-	// if (!var && str[i] == '$')
-	// 	var = ft_itoa(cmd->pid);
-	if (!var && str[i] == '?')
-		var = ft_itoa(g_status);
-	path = ft_strjoin(aux, var);
-	// free(aux);
-	aux = ft_strjoin(path, &str[i + pos]);
-	free(var);
-	// free(path);
+	res = ft_substr(str, 0, i - 1);
+	aux = ft_substr(str, i, ft_strlen(str) - 1);
+	if (str[i] == '?')
+	{
+		env_value = ft_itoa(g_status);
+		pos = 1;
+	}
+ 	else
+	{
+		pos = ft_strchars_i(aux, " :$-|><%^?!\"");
+		env_value = ft_getenv(aux, cmd->envp, pos);
+		if (pos == -1)
+			pos = ft_strlen(aux) + 1;
+	}
+	// if ! , if $
+	res = ft_strjoin(res, env_value);
+	res = ft_strjoin(res, &aux[pos]);
+	free(env_value);
 	free(str);
-	return (aux);
+	return (res);
 }
 
-char	*expand_vars(char *str, int i, int quotes[2], t_command *cmd)
+char	*expand_vars(char *str, int quotes[2], t_command *cmd)
 {
+	int i;
+	
+	i = 0;
 	quotes[0] = 0;
 	quotes[1] = 0;
-	while (str && str[++i])
+	if (ft_strchr(str, '$'))
 	{
-		quotes[0] = (quotes[0] + (!quotes[1] && str[i] == '\'')) % 2;
-		quotes[1] = (quotes[1] + (!quotes[0] && str[i] == '\"')) % 2;
-		if (!quotes[0] && str[i] == '$' && str[i + 1] && \
-			((ft_strchars_i(&str[i + 1], "/~%^{}:; ") && !quotes[1]) || \
-			(ft_strchars_i(&str[i + 1], "/~%^{}:;\"") && quotes[1])))
-			return (expand_vars(get_substr_var(str, ++i, cmd), -1, \
-				quotes, cmd));
+		while (str && str[i])
+		{
+			quotes[0] = (quotes[0] + (!quotes[1] && str[i] == '\'')) % 2;
+			quotes[1] = (quotes[1] + (!quotes[0] && str[i] == '\"')) % 2;
+			if (!quotes[0] && str[i] == '$' && str[i + 1] && \
+				((ft_strchars_i(&str[i + 1], "/~%^{}:; ") && !quotes[1]) || \
+				(ft_strchars_i(&str[i + 1], "/~%^{}:;\"") && quotes[1])))
+				return (expand_vars(get_substr_var(str, ++i, cmd), \
+					quotes, cmd));
+			i++;
+		}
 	}
 	return (str);
 }
