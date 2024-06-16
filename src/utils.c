@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:16:29 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:32:11 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:58:04 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,60 @@ char **ft_print_matrix(char **matrix)
 	i = 0;
 	while (matrix[i])
 	{
-		ft_printf("----- matrix[%d]: %s\n", i, matrix[i]);
+		printf("----- matrix[%d]: %s\n", i, matrix[i]);
 		i++;
 	}
 	return (matrix);
+}
+
+int	ft_countchar(char *s, char c)
+{
+	int	count;
+
+	if (!s)
+		return (0);
+	count = 0;
+	while (*s)
+	{
+		if (*s == c)
+			count++;
+		s++;
+	}
+	return (count);
+}
+
+int	ft_putendl_fd(char *s, int fd)
+{
+	if (s != NULL)
+	{
+		ft_putstr_fd(s, fd);
+		ft_putchar_fd('\n', fd);
+		return ((int)ft_strlen(s) + 1);
+	}
+	return (0);
+}
+
+int	ft_putstr_fd(char *s, int fd)
+{
+	if (s != NULL)
+		return ((int)write(fd, s, ft_strlen(s)));
+	return (0);
+}
+
+int	ft_putmatrix_fd(char **m, int nl, int fd)
+{
+	int	i;
+	int	count;
+
+	count = 0;
+	i = 0;
+	while (m && m[i])
+	{
+		if (nl)
+			count += ft_putendl_fd(m[i], fd);
+		else
+			count += ft_putstr_fd(m[i], fd);
+		i++;
+	}
+	return (count);
 }

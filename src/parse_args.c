@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:10:16 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:35:46 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/16 13:57:28 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,13 +63,13 @@ static void	*create_cmds_list(char **args, t_command *cmd)
 	cmd->sub_cmds = fill_nodes(expand_cmd(args, cmd));
 	if (!cmd->sub_cmds)
 		return (cmd);
-	while(cmd->sub_cmds)
-	{
-		t_mini	*node = cmd->sub_cmds->content;
-		ft_printf("----- full_cmd: %s\n", node->full_cmd[0]);
-		ft_printf("----- full_cmd: %s\n", node->full_cmd[1]);
-		cmd->sub_cmds = cmd->sub_cmds->next;
-	}
+	// while(cmd->sub_cmds)
+	// {
+	// 	t_mini	*node = cmd->sub_cmds->content;
+	// 	ft_printf("----- full_cmd: %s\n", node->full_cmd[0]);
+	// 	ft_printf("----- full_cmd: %s\n", node->full_cmd[1]);
+	// 	cmd->sub_cmds = cmd->sub_cmds->next;
+	// }
 	return (cmd);
 }
 
