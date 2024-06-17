@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 01:49:32 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/17 11:54:01 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 19:05:47 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,9 +121,13 @@ int	ft_echo(t_list *sub_cmds)
 			newline = 0;
 		else
 		{
-			ft_putstr_fd(argv[i], 1);
-			if (argv[i + 1])
-				ft_putchar_fd(' ', 1);
+			if (!(ft_strcmp(argv[i], "-")
+				&& (i == 1 || (!newline && i == 2))))
+			{
+				ft_putstr_fd(argv[i], 1);
+				if (argv[i + 1])	
+					ft_putchar_fd(' ', 1);
+			}
 		}
 	}
 	return (write(1, "\n", newline) == 2);

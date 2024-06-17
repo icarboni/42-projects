@@ -3,16 +3,37 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:10:16 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 22:49:59 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 18:51:58 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
 
-// extern int	g_status;
+// static int ft_single_invalid_var(char *str, t_command *cmd)
+// {
+// 	char *aux;
+// 	char *env_value;
+	
+// 	if (str && str[0] == '$' && str[1] != '?' && str[1] == '\0')
+// 	{
+// 		aux = ft_substr(str, 1, ft_strlen(str) - 1);
+// 		if (ft_strchars_i(aux, " :$-|><%^?!\"\'") != -1)
+// 			return (0);
+// 		env_value = ft_get_env(aux, cmd->envp);
+// 		if (!env_value)
+// 		{
+// 			g_status = 0;
+// 			free(aux);
+// 			return (1);
+// 		}
+// 	}
+// 	return (0);
+// }
+
+
 
 static char	**expand_cmd(char **args, t_command *cmd)
 {
@@ -22,10 +43,14 @@ static char	**expand_cmd(char **args, t_command *cmd)
 	char 	*env;
 
 	i = -1;
+	// if (ft_single_invalid_var(args[0], cmd))
+	// {
+	// 	args = ft_remove_first_elem_matrix(args);
+	// }
 	while (args && args[++i])
 	{
 		args[i] = expand_vars(args[i], quotes, cmd);
-		env = ft_getenv("HOME", cmd->envp, 4);
+		env = ft_get_env("HOME", cmd->envp);
 		args[i] = expand_path(args[i], -1, quotes, env);
 		subsplit = ft_cmdsubsplit(args[i], "<|>");
 		ft_matrix_replace_in(&args, subsplit, i);

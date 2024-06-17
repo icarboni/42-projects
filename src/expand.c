@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:32:13 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 11:50:57 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 17:34:29 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ static char	*get_substr_var(char *str, int i, t_command *cmd)
 	{
 		pos = ft_strchars_i(aux, " :$-|><%^?!\"\'");
 		if (pos == -1)
-			pos = ft_strlen(aux) + 1;
+			pos = ft_strlen(aux);
 		env_value = ft_get_env(ft_substr(aux, 0, pos), cmd->envp);
 	}
 	res = ft_strjoin(res, env_value);

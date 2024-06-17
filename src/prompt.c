@@ -61,6 +61,8 @@ char	*ft_get_cmd(char **envp)
 	temp = ft_strjoin2(temp2, aux);
 	temp = ft_strjoin(temp2, " $ ");
     if (!temp)
-        return (ft_strdup("guest@minishell $ "));
+	{
+    	return (ft_strdup("guest@minishell $ "));
+	}
 	return (temp);
 }

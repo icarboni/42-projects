@@ -3,34 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   env.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 22:01:38 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 11:46:44 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 17:03:16 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
-
-char	*ft_getenv(char *var, char **envp, int n)
-{
-	int	i;
-	int	n2;
-
-	i = 0;
-	if (n < 0)
-		n = ft_strlen(var); 
-	while (!ft_strchr(var, '=') && envp && envp[i])
-	{
-		n2 = n;
-		if (n2 < ft_strchr_i(envp[i], '='))
-			n2 = ft_strchr_i(envp[i], '=');
-		if (!ft_strncmp(envp[i], var, n2))
-			return (ft_substr(envp[i], n2 + 1, ft_strlen(envp[i])));
-		i++;
-	}
-	return (NULL);
-}
 
 char	*ft_get_env(char *key, char **envp)
 {

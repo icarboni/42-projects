@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heredoc.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:49:18 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:31:10 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 19:20:45 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,14 +16,10 @@
 
 char	*get_here_str(char *str[2], size_t len, char *limit, char *warn)
 {
-	char	*temp;
-
 	while (g_status != 130 && (!str[0] || ft_strncmp(str[0], limit, len) \
 		|| ft_strlen(limit) != len))
 	{
-		temp = str[1];
 		str[1] = ft_strjoin(str[1], str[0]);
-		free(temp);
 		free(str[0]);
 		str[0] = readline("> ");
 		if (!str[0])
@@ -31,9 +27,7 @@ char	*get_here_str(char *str[2], size_t len, char *limit, char *warn)
 			printf("%s (wanted `%s\')\n", warn, limit);
 			break ;
 		}
-		temp = str[0];
 		str[0] = ft_strjoin(str[0], "\n");
-		free(temp);
 		len = ft_strlen(str[0]) - 1;
 	}
 	free(str[0]);

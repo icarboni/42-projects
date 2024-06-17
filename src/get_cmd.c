@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_cmd.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:08:42 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/17 12:05:50 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 16:58:20 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,9 @@ static DIR	*cmd_checks(t_command *cmd, t_list *sub_cmds, char ***s, char *path)
 		free(path);
 		n->full_path = find_command(*s, *n->full_cmd, n->full_path);
 		if (!n->full_path || !n->full_cmd[0] || !n->full_cmd[0][0])
+		{
 			ft_perror(NCMD, *n->full_cmd, 127);
+		}
 	}
 	return (dir);
 }
@@ -81,7 +83,7 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path)
 		else if (n->full_path && access(n->full_path, F_OK) == -1)
 			ft_perror(NDIR, n->full_path, 127);
 		else if (n->full_path && access(n->full_path, X_OK) == -1)
-			ft_perror(NPERM, n->full_path, 126);
+			ft_perror(NPERM, n->full_path, 127);
 	}
 	if (dir)
 		closedir(dir);

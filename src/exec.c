@@ -96,7 +96,7 @@ void	*check_to_fork(t_command *cmd, t_list *sub_cmds, int fd[2])
 		exec_fork(cmd, sub_cmds, fd);
 	else if (!is_builtin(n) && ((n->full_path && \
 		!access(n->full_path, F_OK)) || dir))
-		g_status = 126;
+			g_status = 126;
 	else if (!is_builtin(n) && n->full_cmd)
 		g_status = 127;
 	if (dir)
