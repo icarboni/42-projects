@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 18:51:42 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 20:10:23 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,7 +123,7 @@ char	*ft_strtrim_all(char const *s1, int squote, int dquote);
 
 // heredoc.c
 int	get_here_doc(char *str[2], char *aux[2]);
-char	*get_here_str(char *str[2], size_t len, char *limit, char *warn);
+char	*get_here_str(char *str[2], char *limit, char *warn);
 
 // builtin.c
 int	builtin(t_command *cmd, t_list *sub_cmds, int *is_exit);
