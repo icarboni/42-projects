@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:47:04 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 14:00:30 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 12:37:47 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,8 @@ char	*ft_strtrim_all(char const *s1, int squote, int dquote)
 	{
 		squote = (squote + (!dquote && s1[i[0]] == '\'')) % 2;
 		dquote = (dquote + (!squote && s1[i[0]] == '\"')) % 2;
-		if ((s1[i[0]] != '\"' || squote) && (s1[i[0]] != '\'' || dquote) \
+		if ((s1[i[0]] != '\"' || squote) \
+			&& (s1[i[0]] != '\'' || dquote) \
 			&& ++i[1] >= 0)
 			trimmed[i[1]] = s1[i[0]];
 		i[0]++;

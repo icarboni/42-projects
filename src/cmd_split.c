@@ -5,10 +5,11 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2021/10/28 15:28:36 by aperez-b          #+#    #+#             */
-/*   Updated: 2024/06/16 13:30:19 by icarboni         ###   ########.fr       */
+/*   Created: 2024/06/17 11:32:51 by icarboni          #+#    #+#             */
+/*   Updated: 2024/06/17 11:38:26 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include "../inc/minishell.h"
 
@@ -27,7 +28,6 @@ static int*	ft_init_counters(int size)
 	}
 	return (counter);
 }
-
 
 static int	ft_count_words(const char *s, int i[2])
 {

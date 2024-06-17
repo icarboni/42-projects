@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   get_params.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:25:26 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 00:56:57 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/17 12:15:59 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
-
-// extern int	g_status;
 
 int	get_fd(int oldfd, char *path, int flags[2])
 {
@@ -48,7 +46,6 @@ t_mini	*get_outfile1(t_mini *node, char **args, int *i)
 	flags[1] = 0;
 	nl = "minishell: syntax error near unexpected token `newline'";
 	(*i)++;
-    printf("get_outfile1\n");
 	if (args[*i])
 		node->outfile = get_fd(node->outfile, args[*i], flags);
 	if (!args[*i] || node->outfile == -1)
@@ -74,7 +71,6 @@ t_mini	*get_outfile2(t_mini *node, char **args, int *i)
 	flags[1] = 1;
 	nl = "minishell: syntax error near unexpected token `newline'";
 	(*i)++;
-    printf("get_outfile2\n");
 	if (args[++(*i)])
 		node->outfile = get_fd(node->outfile, args[*i], flags);
 	if (!args[*i] || node->outfile == -1)
@@ -99,13 +95,11 @@ t_mini	*get_infile1(t_mini *node, char **args, int *i)
 	flags[0] = 0;
 	flags[1] = 0;
 	nl = "minishell: syntax error near unexpected token `newline'";
-    printf("get_infile1\n");
 	(*i)++;
 	if (args[*i])
 		node->infile = get_fd(node->infile, args[*i], flags);
 	if (!args[*i] || node->infile == -1)
 	{
-		*i = -1;
 		if (node->infile != -1)
 		{
 			ft_putendl_fd(nl, 2);

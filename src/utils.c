@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:16:29 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 23:44:43 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 11:34:03 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ int	ft_strchars_i(const char *s, char *set)
 	while (s[i] != '\0')
 	{
         if(ft_strchr(set, s[i]))
-		//if (s[i] == *set)
 			return (i);
 		i++;
 	}
@@ -82,38 +81,4 @@ int	ft_putstr_fd(char *s, int fd)
 	if (s != NULL)
 		return ((int)write(fd, s, ft_strlen(s)));
 	return (0);
-}
-
-int	ft_putmatrix_fd(char **m, int nl, int fd)
-{
-	int	i;
-	int	count;
-
-	count = 0;
-	i = 0;
-	while (m && m[i])
-	{
-		if (nl)
-			count += ft_putendl_fd(m[i], fd);
-		else
-			count += ft_putstr_fd(m[i], fd);
-		i++;
-	}
-	return (count);
-}
-
-int ft_strcmp(char *str1, char *str2)
-{
-	int i;
-
-	i = 0;
-	if (ft_strlen(str1) != ft_strlen(str2))
-		return 0;
-	while (str1[i] != '\0') {
-		if (str1[i] != str2[i]) {
-			return 0;
-		}
-		i++;
-	}
-	return 1;
 }

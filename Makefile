@@ -6,7 +6,7 @@
 #    By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/25 15:15:36 by icarboni          #+#    #+#              #
-#    Updated: 2024/06/16 21:31:47 by icarboni         ###   ########.fr        #
+#    Updated: 2024/06/17 11:50:17 by icarboni         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,6 +17,8 @@ FLAGS = -Wall -Wextra -Werror
 SRC		= src
 SRCS	= minishell.c \
 			utils.c \
+			utils2.c \
+			utils3.c \
 			prompt.c \
 			env.c \
 			cmd.c \

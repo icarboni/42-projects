@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:08:42 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/16 15:07:08 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 12:05:50 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ static DIR	*cmd_checks(t_command *cmd, t_list *sub_cmds, char ***s, char *path)
 	}
 	else if (!is_builtin(n) && n && n->full_cmd && !dir)
 	{
-		path = ft_get_env("PATH", cmd->envp, 4);
+		path = ft_get_env("PATH", cmd->envp);
 		*s = ft_split(path, ':');
 		free(path);
 		n->full_path = find_command(*s, *n->full_cmd, n->full_path);
@@ -75,14 +75,14 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path)
     
 	n = sub_cmds->content;
 	dir = cmd_checks(cmd, sub_cmds, &s, path);
-	if (!is_builtin(n) && n && n->full_cmd && dir)
-		ft_perror(IS_DIR, *n->full_cmd, 126);
-	else if (!is_builtin(n) && n && n->full_path && \
-		access(n->full_path, F_OK) == -1)
-		ft_perror(NDIR, n->full_path, 127);
-	else if (!is_builtin(n) && n && n->full_path && \
-		access(n->full_path, X_OK) == -1)
-		ft_perror(NPERM, n->full_path, 126);
+	if (!is_builtin(n) && n) {
+		if (n->full_cmd && dir)
+			ft_perror(IS_DIR, *n->full_cmd, 126);
+		else if (n->full_path && access(n->full_path, F_OK) == -1)
+			ft_perror(NDIR, n->full_path, 127);
+		else if (n->full_path && access(n->full_path, X_OK) == -1)
+			ft_perror(NPERM, n->full_path, 126);
+	}
 	if (dir)
 		closedir(dir);
 	ft_free_matrix(&s);

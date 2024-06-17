@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 01:49:32 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/16 23:40:02 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 11:54:01 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,24 +66,31 @@ int	ft_cd(t_command *cmd)
 
 	g_status = 0;
 	str[0] = ((t_mini *)cmd->sub_cmds->content)->full_cmd;
-	aux = ft_get_env("HOME", cmd->envp, 4);
+	// printf("str[0]: %s\n", str[0][1]);
+	aux = ft_get_env("HOME", cmd->envp);
+	// printf("aux: %s\n", aux);
 	if (!aux)
 		aux = ft_strdup("");
 	str[1] = ft_extend_matrix(NULL, aux);
 	free(aux);
 	aux = getcwd(NULL, 0);
+	// printf("aux: %s\n", aux);
 	str[1] = ft_extend_matrix(str[1], aux);
+	// ft_print_matrix(str[1]);
 	free(aux);
 	cd_error(str);
+	// ft_print_matrix(str[1]);
 	if (!g_status)
-		cmd->envp = ft_setenv("OLDPWD", str[1][1], cmd->envp, 6);
+		cmd->envp = ft_setenv("OLDPWD", str[1][1], cmd->envp);
 	aux = getcwd(NULL, 0);
+	// printf("aux: %s\n", aux);
 	if (!aux)
 		aux = ft_strdup("");
 	str[1] = ft_extend_matrix(str[1], aux);
+	// ft_print_matrix(str[1]);
 	free(aux);
-	cmd->envp = ft_setenv("PWD", str[1][2], cmd->envp, 3);
-	ft_free_matrix(&str[1]);
+	cmd->envp = ft_setenv("PWD", str[1][2], cmd->envp);
+	// ft_free_matrix(&str[1]);
 	return (g_status);
 }
 
@@ -100,26 +107,22 @@ int	ft_pwd(void)
 int	ft_echo(t_list *sub_cmds)
 {
 	int		newline;
-	int		i[2];
+	int		i;
 	char	**argv;
 	t_mini	*node;
 
-	i[0] = 0;
-	i[1] = 0;
+	i = 0;
 	newline = 1;
 	node = sub_cmds->content;
 	argv = node->full_cmd;
-	while (argv && argv[++i[0]])
+	while (argv && argv[++i])
 	{
-		if (!i[1] && !ft_strncmp(argv[i[0]], "-n", 2) && \
-			(ft_countchar(argv[i[0]], 'n') == \
-			(int)(ft_strlen(argv[i[0]]) - 1)))
+		if (i == 1 && ft_strcmp(argv[i], "-n"))
 			newline = 0;
 		else
 		{
-			i[1] = 1;
-			ft_putstr_fd(argv[i[0]], 1);
-			if (argv[i[0] + 1])
+			ft_putstr_fd(argv[i], 1);
+			if (argv[i + 1])
 				ft_putchar_fd(' ', 1);
 		}
 	}

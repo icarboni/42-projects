@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 00:33:14 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 11:49:59 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,9 +59,9 @@ enum	e_mini_error
 
 // env.c
 char	*ft_get_cmd(char **envp);
-char	*ft_get_env(char *key, char **envp, int n);
+char	*ft_get_env(char *key, char **envp);
 char	*ft_strjoin2(char *str1, char *str2);
-char	**ft_setenv(char *var, char *value, char **envp, int n);
+char	**ft_setenv(char *var, char *value, char **envp);
 char	*ft_getenv(char *var, char **envp, int n);
 int	ft_unset(t_command *cmd);
 int	ft_export(t_command *cmd);
@@ -109,6 +109,7 @@ int	ft_putendl_fd(char *s, int fd);
 int	ft_putstr_fd(char *s, int fd);
 int	ft_putmatrix_fd(char **m, int nl, int fd);
 int ft_strcmp(char *str1, char *str2);
+int	ft_strchr_i(const char *s, int c);
 
 // get_params.c
 int		get_fd(int oldfd, char *path, int flags[2]);
@@ -136,7 +137,7 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path);
 void	*exec_cmd(t_command *cmd, t_list *sub_cmds);
 
 // exec.c
-void	child_builtin(t_command *cmd, t_mini *n, int l, t_list *sub_cmds);
+void	child_builtin(t_command *cmd, t_mini *n, t_list *sub_cmds);
 void	*child_process(t_command *cmd, t_list *sub_cmds, int fd[2]);
 void	exec_fork(t_command *cmd, t_list *sub_cmds, int fd[2]);
 void	*check_to_fork(t_command *cmd, t_list *sub_cmds, int fd[2]);

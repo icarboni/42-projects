@@ -6,20 +6,13 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:44 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 21:30:59 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 11:35:42 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
 
 int g_status = 0;
-
-// extern int	g_status;
-
-// void   init_shell(t_shell *shell)
-// {
-// 	(void)shell;
-// }
 
 static int	check_input(char *input)
 {
@@ -33,34 +26,6 @@ static int	check_input(char *input)
 	return (1);
 }
 
-
-// static t_command	init_vars(t_command cmd, char **argv)
-// {
-// 	char	*num;
-// 	char	*str;
-
-// 	str = getcwd(NULL, 0);
-// 	cmd.envp = ft_setenv("PWD", str, cmd.envp, 3);
-// 	free(str);
-// 	str = ft_getenv("SHLVL", cmd.envp, 5);
-// 	if (!str || ft_atoi(str) <= 0)
-// 		num = ft_strdup("1");
-// 	else
-// 		num = ft_itoa(ft_atoi(str) + 1);
-// 	free(str);
-// 	cmd.envp = ft_setenv("SHLVL", num, cmd.envp, 5);
-// 	free(num);
-// 	str = ft_getenv("PATH", cmd.envp, 4);
-// 	if (!str)
-// 		cmd.envp = ft_setenv("PATH", \
-// 		"/usr/local/sbin:/usr/local/bin:/usr/bin:/bin", cmd.envp, 4);
-// 	free(str);
-// 	str = ft_getenv("_", cmd.envp, 1);
-// 	if (!str)
-// 		cmd.envp = ft_setenv("_", argv[0], cmd.envp, 1);
-// 	free(str);
-// 	return (cmd);
-// }
 static t_command	init_command(char **argv, char **envp)
 {
 	(void)argv;
@@ -69,7 +34,6 @@ static t_command	init_command(char **argv, char **envp)
 	command.sub_cmds = NULL;
 	command.envp = ft_dup_matrix(envp);
 	
-	// command = init_vars(command, argv);
 	return (command);
 }
 
@@ -81,7 +45,7 @@ static void handle_cmd(t_command *cmd)
 		n = cmd->sub_cmds->content;
 	if (cmd && cmd->sub_cmds && n && n->full_cmd && ft_lstsize(cmd->sub_cmds) == 1)
 		cmd->envp = ft_setenv("_", n->full_cmd[ft_matrixlen(n->full_cmd) - 1], \
-			cmd->envp, 1);
+			cmd->envp);
 	if (cmd && cmd->sub_cmds)
 		ft_lstclear(&cmd->sub_cmds, free_content);
 	return ;
@@ -107,7 +71,6 @@ int	main(int argc, char **argv, char **envp)
 	char				**split;
 
 	cmd = init_command(argv, envp);
-	//printf("command: %s\n", cmd.envp[0]);
 	while (1)
 	{
 		signal(SIGINT, handle_sigint);

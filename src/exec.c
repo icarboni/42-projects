@@ -6,30 +6,29 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:12:51 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/16 23:08:17 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 11:10:43 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
 
-void	child_builtin(t_command *cmd, t_mini *n, int l, t_list *sub_cmds)
+void	child_builtin(t_command *cmd, t_mini *n, t_list *sub_cmds)
 {
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
-	if (!is_builtin(n) && n->full_cmd)
-		execve(n->full_path, n->full_cmd, cmd->envp);
-	else if (n->full_cmd && !ft_strncmp(*n->full_cmd, "pwd", l) \
-		&& l == 3)
-		g_status = ft_pwd();
-	else if (is_builtin(n) && n->full_cmd && \
-		!ft_strncmp(*n->full_cmd, "echo", l) && l == 4)
-		g_status = ft_echo(sub_cmds);
-	else if (is_builtin(n) && n->full_cmd && \
-		!ft_strncmp(*n->full_cmd, "env", l) && l == 3)
+	if (n->full_cmd && is_builtin(n))
 	{
-		ft_putmatrix_fd(cmd->envp, 1, 1);
-		g_status = 0;
-	}
+		if (ft_strcmp(*n->full_cmd, "pwd"))
+			g_status = ft_pwd();
+		else if (ft_strcmp(*n->full_cmd, "echo"))
+			g_status = ft_echo(sub_cmds);
+		else if (ft_strcmp(*n->full_cmd, "env"))
+		{
+			ft_putmatrix_fd(cmd->envp, 1, 1);
+			g_status = 0;
+		}
+	} else if (n->full_cmd)
+		execve(n->full_path, n->full_cmd, cmd->envp);
 }
 
 static void	*child_redir(t_list *sub_cmds, int fd[2])
@@ -58,15 +57,11 @@ static void	*child_redir(t_list *sub_cmds, int fd[2])
 void	*child_process(t_command *cmd, t_list *sub_cmds, int fd[2])
 {
 	t_mini	*n;
-	int		l;
 
 	n = sub_cmds->content;
-	l = 0;
-	if (n->full_cmd)
-		l = ft_strlen(*n->full_cmd);
 	child_redir(sub_cmds, fd);
 	close(fd[READ_END]);
-	child_builtin(cmd, n, l, sub_cmds);
+	child_builtin(cmd, n, sub_cmds);
 	ft_lstclear(&cmd->sub_cmds, free_content);
 	exit(g_status);
 }
