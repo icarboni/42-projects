@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_cmd.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:08:42 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/17 16:58:20 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 23:16:54 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,7 @@ static DIR	*cmd_checks(t_command *cmd, t_list *sub_cmds, char ***s, char *path)
 		n->full_path = ft_strdup(*n->full_cmd);
 		free(n->full_cmd[0]);
 		n->full_cmd[0] = ft_strdup(s[0][ft_matrixlen(*s) - 1]);
+		ft_free_matrix(s); // FREE LGUISADO
 	}
 	else if (!is_builtin(n) && n && n->full_cmd && !dir)
 	{
@@ -87,7 +88,7 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path)
 	}
 	if (dir)
 		closedir(dir);
-	ft_free_matrix(&s);
+	// ft_free_matrix(&s); -- PETA
 }
 
 void	*exec_cmd(t_command *cmd, t_list *sub_cmds)

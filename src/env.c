@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 22:01:38 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 17:03:16 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 23:04:08 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,6 +152,7 @@ int	ft_export(t_command *cmd)
 			}
 			else if (pos == 0)
 				cmd->envp = ft_extend_matrix(cmd->envp, args[i]);
+			free(args[i]); // FREE LGUISADO
 			i++;
 		}
 	}
