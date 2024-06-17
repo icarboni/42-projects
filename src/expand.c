@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:32:13 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 17:34:29 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 21:20:09 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,12 +28,10 @@ char	*expand_path(char *str, int i, int quotes[2], char *var)
 		{
 			aux = ft_substr(str, 0, i);
 			path = ft_strjoin(aux, var);
-			free(aux);
 			aux = ft_substr(str, i + 1, ft_strlen(str));
 			free(str);
 			str = ft_strjoin(path, aux);
 			free(aux);
-			free(path);
 			return (expand_path(str, i + ft_strlen(var) - 1, quotes, var));
 		}
 	}
