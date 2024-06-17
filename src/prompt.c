@@ -27,8 +27,9 @@ static char	*ft_get_home(char **envp)
         substr = ft_substr(pwd, ft_strlen(home), ft_strlen(pwd));
 		pwd = ft_strjoin2("~", substr);
 	}
-	pwd = ft_strjoin(home, " ");
-	home = ft_strjoin2(" ", pwd);
+	free(pwd); // FREE LGUISADO
+	pwd = ft_strjoin(home, "");
+	home = ft_strjoin2("", pwd);
 	return (home);
 }
 
@@ -56,13 +57,14 @@ char	*ft_get_cmd(char **envp)
 	char	*aux;
 
 	temp = ft_get_user(envp);
-	temp2 = ft_strjoin(temp, "@minishell");
+	temp2 = ft_strjoin(temp, "@minishell:~");
 	aux = ft_get_home(envp);
 	temp = ft_strjoin2(temp2, aux);
-	temp = ft_strjoin(temp2, " $ ");
-    if (!temp)
+	free(temp2);
+	temp2 = ft_strjoin(temp, "$ ");
+    if (!temp2)
 	{
-    	return (ft_strdup("guest@minishell $ "));
+    	return (ft_strdup("guest@minishell$ "));
 	}
-	return (temp);
+	return (temp2);
 }
