@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:32:13 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 21:20:09 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/18 18:20:21 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,23 +46,25 @@ static char	*get_substr_var(char *str, int i, t_command *cmd)
 	int		pos;
 	char	*env_value;
 	
-	res = ft_substr(str, 0, i - 1);
 	aux = ft_substr(str, i, ft_strlen(str) - 1);
+	pos = 1;
 	if (str[i] == '?')
-	{
 		env_value = ft_itoa(g_status);
-		pos = 1;
-	}
  	else
 	{
 		pos = ft_strchars_i(aux, " :$-|><%^?!\"\'");
 		if (pos == -1)
 			pos = ft_strlen(aux);
-		env_value = ft_get_env(ft_substr(aux, 0, pos), cmd->envp);
+		res = ft_substr(aux, 0, pos);
+		env_value = ft_get_env(res, cmd->envp);
+		free(res);
 	}
-	res = ft_strjoin(res, env_value);
+	res = ft_substr(str, 0, i - 1);
+	if (env_value)
+		res = ft_strjoin(res, env_value);
 	res = ft_strjoin(res, &aux[pos]);
 	free(env_value);
+	free(aux);
 	free(str);
 	return (res);
 }

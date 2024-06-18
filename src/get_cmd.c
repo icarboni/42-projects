@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_cmd.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:08:42 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/17 23:16:54 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/18 18:05:52 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,10 @@ static char	*find_command(char **env_path, char *cmd, char *full_path)
 	while (env_path && env_path[++i])
 	{
 		free(full_path);
-		temp = ft_strjoin(env_path[i], "/");
+		temp = ft_strjoin_nofree(env_path[i], "/");
 		if (!temp)
 			return (NULL);
 		full_path = ft_strjoin(temp, cmd);
-		// free(temp);
 		if (!full_path)
 			return (NULL);
 		if (access(full_path, F_OK) == 0)
@@ -51,6 +50,7 @@ static DIR	*cmd_checks(t_command *cmd, t_list *sub_cmds, char ***s, char *path)
 		dir = opendir(*n->full_cmd);
 	if (n && n->full_cmd && ft_strchr(*n->full_cmd, '/') && !dir)
 	{
+		printf("por aqui\n");
 		*s = ft_split(*n->full_cmd, '/');
 		n->full_path = ft_strdup(*n->full_cmd);
 		free(n->full_cmd[0]);
@@ -63,6 +63,7 @@ static DIR	*cmd_checks(t_command *cmd, t_list *sub_cmds, char ***s, char *path)
 		*s = ft_split(path, ':');
 		free(path);
 		n->full_path = find_command(*s, *n->full_cmd, n->full_path);
+		ft_free_matrix(s);
 		if (!n->full_path || !n->full_cmd[0] || !n->full_cmd[0][0])
 		{
 			ft_perror(NCMD, *n->full_cmd, 127);

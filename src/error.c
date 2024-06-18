@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 23:39:05 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 21:11:50 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/18 16:40:07 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,6 @@ void	free_content(void *content)
 {
 	t_mini	*node;
 	node = content;
-	printf("free_content\n");
 	ft_free_matrix(&node->full_cmd);
 	free(node->full_path);
 	if (node->infile != STDIN_FILENO)

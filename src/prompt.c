@@ -25,6 +25,7 @@ static char	*ft_get_home(char **envp)
 	if (home && home[0] && ft_strnstr(pwd, home, ft_strlen(pwd)))
 	{
         substr = ft_substr(pwd, ft_strlen(home), ft_strlen(pwd));
+		free(pwd);
 		pwd = ft_strjoin2("~", substr);
 	}
 	free(pwd); // FREE LGUISADO

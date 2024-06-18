@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:49:18 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 20:49:23 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/18 17:44:42 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,25 +17,32 @@
 	
 // }
 
-char	*get_here_str(char *str[2], char *limit, char *warn)
+char	*get_here_str(char *limit, char *warn)
 {
+	char *str1;
+	char *str2;
 	int is_limit;
-
-	while (g_status != 130 && (!str[0] || !is_limit))
+;
+	str2 = NULL;
+	is_limit = 0;
+	str1 = readline("> ");
+	str1 = ft_strjoin(str1, "\n");
+	while (g_status != 130 && (!str1 || !is_limit))
 	{
-		str[1] = ft_strjoin(str[1], str[0]);
-		free(str[0]);
-		str[0] = readline("> ");
-		if (!str[0])
+		str2 = ft_strjoin(str2, str1);
+		free(str1);
+		str1 = readline("> ");
+		if (!str1)
 		{
 			printf("%s (wanted `%s\')\n", warn, limit);
+			free(str2);
 			break ;
 		}
-		is_limit = ft_strcmp(str[0], limit);
-		str[0] = ft_strjoin(str[0], "\n");
+		is_limit = ft_strcmp(str1, limit);
+		str1 = ft_strjoin(str1, "\n");
 	}
-	free(str[0]);
-	return (str[1]);
+	free(str1);
+	return (str2);
 }
 
 int	get_here_doc(char *str[2], char *aux[2])
@@ -48,7 +55,7 @@ int	get_here_doc(char *str[2], char *aux[2])
 		ft_perror(PIPERR, NULL, 1);
 		return (-1);
 	}
-	str[1] = get_here_str(str, aux[0], aux[1]);
+	str[1] = get_here_str(aux[0], aux[1]);
 	if (str[1])
 		write(fd[WRITE_END], str[1], ft_strlen(str[1]));
 	free(str[1]);
