@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 01:49:32 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/17 23:18:30 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/27 18:29:51 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,18 +117,18 @@ int	ft_echo(t_list *sub_cmds)
 	argv = node->full_cmd;
 	while (argv && argv[++i])
 	{
-		if (i == 1 && ft_strcmp(argv[i], "-n"))
-			newline = 0;
+		if (i == newline && ft_strcmp(argv[i], "-n"))
+			newline++;
 		else
 		{
-			if (!(ft_strcmp(argv[i], "-")
-				&& (i == 1 || (!newline && i == 2))))
-			{
+			// if (!(ft_strcmp(argv[i], "-")
+			// 	&& (i == 1 || (i == newline + 1))))
+			// {
 				ft_putstr_fd(argv[i], 1);
 				if (argv[i + 1])	
 					ft_putchar_fd(' ', 1);
-			}
+			// }
 		}
 	}
-	return (write(1, "\n", newline) == 2);
+	return (write(1, "\n", newline % 2) == 2);
 }
