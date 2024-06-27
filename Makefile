@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+         #
+#    By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/25 15:15:36 by icarboni          #+#    #+#              #
-#    Updated: 2024/06/27 18:24:52 by icarboni         ###   ########.fr        #
+#    Updated: 2024/06/27 19:32:57 by icarboni         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -59,7 +59,7 @@ COLOUR_END=\033[0m
 all: $(NAME)
 
 $(NAME): $(LIBFT) $(OBJ_FILES)
-	@$(CC) $(OBJ_FILES) $(FLAGS) -L$(LIB) -lreadline $(LIBFT-INC) -o $(NAME) $(LIBFT)
+	$(CC) $(OBJ_FILES) $(FLAGS) -L$(LIB) -lreadline $(LIBFT-INC) -o $(NAME) $(LIBFT)
 	@echo "$(COLOUR_GREEN)Compiling minishell$(COLOUR_END)"
 
 $(OBJ)/%.o: $(SRC)/%.c obj
