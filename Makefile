@@ -3,20 +3,20 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+         #
+#    By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/25 15:15:36 by icarboni          #+#    #+#              #
-#    Updated: 2024/06/27 18:24:52 by icarboni         ###   ########.fr        #
+#    Updated: 2024/06/27 20:54:04 by lguisado         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = minishell
-CC = gcc
+NAME 	= minishell
+CC 		= gcc
 # FLAGS = -Wall -Wextra -Werror -fsanitize=address -fsanitize=leak
-FLAGS = -Wall -Wextra -Werror
+FLAGS 	= -Wall -Wextra -Werror
 
-SRC		= src
-SRCS	= minishell.c \
+SRC_DIR		= src/
+SRCS		= minishell.c \
 			utils.c \
 			utils2.c \
 			utils3.c \
@@ -36,50 +36,47 @@ SRCS	= minishell.c \
 			builtin.c \
 			get_cmd.c \
 			exec.c
+			
+OBJ_DIR		= obj
+OBJS		= ${SRCS:.c=.o}
+OBJ_FILES 	= $(addprefix $(OBJ_DIR)/, $(OBJS))
 
-SRC_FILES = ${addprefix ${SRC}/, ${SRCS}}
+INC_DIR		= inc
 
-OBJ		= obj
-OBJS	= ${SRCS:.c=.o}
-OBJ_FILES = $(addprefix $(OBJ)/, $(OBJS))
+LIBFT_DIR 	= libft
+LIBFT 		= libft/libft.a
 
-#INC = /Users/icarboni/.brew/opt/readline/include
-#LIB = /Users/icarboni/.brew/opt/readline/lib
+INC 		= /opt/homebrew/opt/readline/include
+LIB 		= /opt/homebrew/opt/readline/lib
 
-LIBFT = libft/libft.a
-LIBFT-INC = -I libft
-
-INC = /opt/homebrew/opt/readline/include
-LIB = /opt/homebrew/opt/readline/lib
-
-COLOUR_GREEN=\033[0;32m
-COLOUR_RED=\033[0;31m
-COLOUR_END=\033[0m
+COLOUR_GREEN	=	\033[0;32m
+COLOUR_RED		=	\033[0;31m
+COLOUR_END		=	\033[0m
 
 all: $(NAME)
 
 $(NAME): $(LIBFT) $(OBJ_FILES)
-	@$(CC) $(OBJ_FILES) $(FLAGS) -L$(LIB) -lreadline $(LIBFT-INC) -o $(NAME) $(LIBFT)
+	@$(CC) $(FLAGS) $(OBJ_FILES) -lreadline -L$(LIB) $(LIBFT) -o $(NAME)
 	@echo "$(COLOUR_GREEN)Compiling minishell$(COLOUR_END)"
-
-$(OBJ)/%.o: $(SRC)/%.c obj
-	@$(CC) -I $(INC) $(FLAGS) -c $< -o $@
-
-obj:
-	@mkdir obj
-
+	
+$(OBJ_DIR)/%.o: $(SRC_DIR)%.c | $(OBJ_DIR)
+	@$(CC) $(FLAGS) -I $(INC_DIR) -I $(LIBFT_DIR) -c $< -o $@
+	
+$(OBJ_DIR):
+	@mkdir -p $(OBJ_DIR)
+	
 $(LIBFT):
-	@make -C libft
+	@make -C $(LIBFT_DIR)
+	
+clean:
+	@rm -rf $(OBJ_DIR)
+	@make -C $(LIBFT_DIR) clean
+	@echo "$(COLOUR_RED)Deleting all .o Files$(COLOUR_END)"
 
-clean	:
-		@rm -rf ${OBJ}
-		@make -C libft/ clean
-		@echo "$(COLOUR_RED)Deleting all .o Files$(COLOUR_END)"
-		
-fclean	:	clean
-		@rm -f ${NAME}
-		@make -C libft/ fclean
-		@echo "$(COLOUR_RED)Deleting .a Files$(COLOUR_END)"
+fclean: clean
+	@rm -f $(NAME)
+	@make -C $(LIBFT_DIR) fclean
+	@echo "$(COLOUR_RED)Deleting .a Files$(COLOUR_END)"
 
 re: fclean all
 
