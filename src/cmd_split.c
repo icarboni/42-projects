@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cmd_split.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/17 11:32:51 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 11:38:26 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/18 15:57:58 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,5 +102,6 @@ char	**ft_cmd_split(char const *str)
 		return (NULL);
 	aux = ft_fill_array(aux, str);
 	aux[nwords] = NULL;
+	free(counts);
 	return (aux);
 }

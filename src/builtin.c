@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 01:49:32 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/17 11:54:01 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 23:18:30 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ int	ft_cd(t_command *cmd)
 	// ft_print_matrix(str[1]);
 	free(aux);
 	cmd->envp = ft_setenv("PWD", str[1][2], cmd->envp);
-	// ft_free_matrix(&str[1]);
+	ft_free_matrix(&str[1]); // FREE LGUISADO
 	return (g_status);
 }
 
@@ -121,9 +121,13 @@ int	ft_echo(t_list *sub_cmds)
 			newline = 0;
 		else
 		{
-			ft_putstr_fd(argv[i], 1);
-			if (argv[i + 1])
-				ft_putchar_fd(' ', 1);
+			if (!(ft_strcmp(argv[i], "-")
+				&& (i == 1 || (!newline && i == 2))))
+			{
+				ft_putstr_fd(argv[i], 1);
+				if (argv[i + 1])	
+					ft_putchar_fd(' ', 1);
+			}
 		}
 	}
 	return (write(1, "\n", newline) == 2);

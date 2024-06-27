@@ -3,34 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   env.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 22:01:38 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 11:46:44 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/18 17:10:43 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
-
-char	*ft_getenv(char *var, char **envp, int n)
-{
-	int	i;
-	int	n2;
-
-	i = 0;
-	if (n < 0)
-		n = ft_strlen(var); 
-	while (!ft_strchr(var, '=') && envp && envp[i])
-	{
-		n2 = n;
-		if (n2 < ft_strchr_i(envp[i], '='))
-			n2 = ft_strchr_i(envp[i], '=');
-		if (!ft_strncmp(envp[i], var, n2))
-			return (ft_substr(envp[i], n2 + 1, ft_strlen(envp[i])));
-		i++;
-	}
-	return (NULL);
-}
 
 char	*ft_get_env(char *key, char **envp)
 {
@@ -124,33 +104,56 @@ int	ft_unset(t_command *cmd)
 	}
 	return (0);
 }
-int ft_check_identifier(char *argv)
+int ft_check_identifier(char *identifier)
 {
 	int	i;
 
 	i = 0;
-	if (!ft_isalpha(argv[i]) && argv[i] != '_')
+	if (!ft_isalpha(identifier[i]) && identifier[i] != '_')
 	{
+		free(identifier);
 		ft_perror(IDENTIFIER, "export", 1);
 		return (0);
 	}
-	while (argv[++i])
+	while (identifier[++i])
 	{
-		if (!ft_isalnum(argv[i]) && argv[i] != '_')
+		if (!ft_isalnum(identifier[i]) && identifier[i] != '_')
 		{
+			free(identifier);
 			ft_perror(IDENTIFIER, "export", 1);
 			return (0);
 		}
 	}
+	free(identifier);
 	return (1);
+}
+
+int ft_export_checks(char *arg, t_command *cmd)
+{
+	char	*identifier;
+	int		pos;
+
+	if (ft_strchr_i(arg, '=') < 0)
+		identifier = ft_strdup(arg);
+	else 
+		identifier = ft_substr(arg, 0, ft_strchr_i(arg, '='));
+	if (!ft_check_identifier(identifier))
+		return (1);
+	pos = var_in_envp(arg, cmd->envp);
+	if (pos > 0)
+	{
+		free(cmd->envp[pos]);
+		cmd->envp[pos] = ft_strdup(arg);
+	}
+	else if (pos == 0)
+		cmd->envp = ft_extend_matrix(cmd->envp, arg);
+	return (0);
 }
 
 int	ft_export(t_command *cmd)
 {
 	int		i;
-	int		pos;
 	char	**args;
-	char	*identifier;
 
 	args = ((t_mini *)cmd->sub_cmds->content)->full_cmd;
 	if (ft_matrixlen(args) >= 2)
@@ -158,20 +161,8 @@ int	ft_export(t_command *cmd)
 		i = 1;
 		while (args[i])
 		{
-			if (ft_strchr_i(args[i], '=') < 0)
-				identifier = args[i];
-			else 
-				identifier = ft_substr(args[i], 0, ft_strchr_i(args[i], '='));
-			if (!ft_check_identifier(identifier))
+			if (ft_export_checks(args[i], cmd))
 				return (1);
-			pos = var_in_envp(args[i], cmd->envp);
-			if (pos > 0)
-			{
-				free(cmd->envp[pos]);
-				cmd->envp[pos] = ft_strdup(args[i]);
-			}
-			else if (pos == 0)
-				cmd->envp = ft_extend_matrix(cmd->envp, args[i]);
 			i++;
 		}
 	}

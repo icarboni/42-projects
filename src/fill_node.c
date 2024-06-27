@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   fill_node.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:50:15 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 12:35:07 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 20:54:50 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,8 @@ t_list	*fill_nodes(char **args)
 	char	**trimmed;
 
 	i = 0;
+	// if (!args)
+	// 	return (NULL);
 	list = NULL;
 	trimmed = get_trimmed(args);    
 	while (args[i])

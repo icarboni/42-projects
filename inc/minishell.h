@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 11:49:59 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/18 16:34:10 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,9 +62,8 @@ char	*ft_get_cmd(char **envp);
 char	*ft_get_env(char *key, char **envp);
 char	*ft_strjoin2(char *str1, char *str2);
 char	**ft_setenv(char *var, char *value, char **envp);
-char	*ft_getenv(char *var, char **envp, int n);
-int	ft_unset(t_command *cmd);
-int	ft_export(t_command *cmd);
+int		ft_unset(t_command *cmd);
+int		ft_export(t_command *cmd);
 
 // matrix.c
 void	ft_free_matrix(char ***m);
@@ -72,7 +71,8 @@ int		ft_matrixlen(char **m);
 char	**ft_extend_matrix(char **in, char *newstr);
 char	**ft_dup_matrix(char **m);
 char	**ft_matrix_replace_in(char ***big, char **small, int n);
-void ft_print_matrix(char **m);
+void	ft_print_matrix(char **m);
+// char **ft_remove_first_elem_matrix(char** matrix);
 
 // cmd.c
 void	ft_exec_path(char ***out, char *full, char *args, char **envp);
@@ -80,13 +80,13 @@ void	ft_exec_path(char ***out, char *full, char *args, char **envp);
 // error.c
 void	*ft_perror(int err_type, char *param, int err);
 void	free_content(void *content);
-int	ft_exit(t_list *cmd, int *is_exit);
+int		ft_exit(t_list *cmd, int *is_exit);
 void	cd_error(char **str[2]);
-int	ft_atoi2(const char *nptr, long *nbr);
-int	ft_isspace(char c);
+int		ft_atoi2(const char *nptr, long *nbr);
+int		ft_isspace(char c);
 // parse_args.c
 char	**ft_parser(char *out, t_command *cmd);
-int ft_execute(char **args, t_command *cmd);
+int		ft_execute(char **args, t_command *cmd);
 
 // cmd_split.c
 char	**ft_cmd_split(char const *str);
@@ -123,7 +123,7 @@ char	*ft_strtrim_all(char const *s1, int squote, int dquote);
 
 // heredoc.c
 int	get_here_doc(char *str[2], char *aux[2]);
-char	*get_here_str(char *str[2], size_t len, char *limit, char *warn);
+char	*get_here_str(char *limit, char *warn);
 
 // builtin.c
 int	builtin(t_command *cmd, t_list *sub_cmds, int *is_exit);

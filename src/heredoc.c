@@ -3,41 +3,46 @@
 /*                                                        :::      ::::::::   */
 /*   heredoc.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:49:18 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/16 13:31:10 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/18 17:44:42 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
 
-// extern int	g_status;
+// char *ft_expand_heredoc(char *str)
+// {
+	
+// }
 
-char	*get_here_str(char *str[2], size_t len, char *limit, char *warn)
+char	*get_here_str(char *limit, char *warn)
 {
-	char	*temp;
-
-	while (g_status != 130 && (!str[0] || ft_strncmp(str[0], limit, len) \
-		|| ft_strlen(limit) != len))
+	char *str1;
+	char *str2;
+	int is_limit;
+;
+	str2 = NULL;
+	is_limit = 0;
+	str1 = readline("> ");
+	str1 = ft_strjoin(str1, "\n");
+	while (g_status != 130 && (!str1 || !is_limit))
 	{
-		temp = str[1];
-		str[1] = ft_strjoin(str[1], str[0]);
-		free(temp);
-		free(str[0]);
-		str[0] = readline("> ");
-		if (!str[0])
+		str2 = ft_strjoin(str2, str1);
+		free(str1);
+		str1 = readline("> ");
+		if (!str1)
 		{
 			printf("%s (wanted `%s\')\n", warn, limit);
+			free(str2);
 			break ;
 		}
-		temp = str[0];
-		str[0] = ft_strjoin(str[0], "\n");
-		free(temp);
-		len = ft_strlen(str[0]) - 1;
+		is_limit = ft_strcmp(str1, limit);
+		str1 = ft_strjoin(str1, "\n");
 	}
-	free(str[0]);
-	return (str[1]);
+	free(str1);
+	return (str2);
 }
 
 int	get_here_doc(char *str[2], char *aux[2])
@@ -50,8 +55,9 @@ int	get_here_doc(char *str[2], char *aux[2])
 		ft_perror(PIPERR, NULL, 1);
 		return (-1);
 	}
-	str[1] = get_here_str(str, 0, aux[0], aux[1]);
-	write(fd[WRITE_END], str[1], ft_strlen(str[1]));
+	str[1] = get_here_str(aux[0], aux[1]);
+	if (str[1])
+		write(fd[WRITE_END], str[1], ft_strlen(str[1]));
 	free(str[1]);
 	close(fd[WRITE_END]);
 	if (g_status == 130)

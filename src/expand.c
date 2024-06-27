@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:32:13 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 11:50:57 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/18 18:20:21 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,12 +28,10 @@ char	*expand_path(char *str, int i, int quotes[2], char *var)
 		{
 			aux = ft_substr(str, 0, i);
 			path = ft_strjoin(aux, var);
-			free(aux);
 			aux = ft_substr(str, i + 1, ft_strlen(str));
 			free(str);
 			str = ft_strjoin(path, aux);
 			free(aux);
-			free(path);
 			return (expand_path(str, i + ft_strlen(var) - 1, quotes, var));
 		}
 	}
@@ -48,23 +46,25 @@ static char	*get_substr_var(char *str, int i, t_command *cmd)
 	int		pos;
 	char	*env_value;
 	
-	res = ft_substr(str, 0, i - 1);
 	aux = ft_substr(str, i, ft_strlen(str) - 1);
+	pos = 1;
 	if (str[i] == '?')
-	{
 		env_value = ft_itoa(g_status);
-		pos = 1;
-	}
  	else
 	{
 		pos = ft_strchars_i(aux, " :$-|><%^?!\"\'");
 		if (pos == -1)
-			pos = ft_strlen(aux) + 1;
-		env_value = ft_get_env(ft_substr(aux, 0, pos), cmd->envp);
+			pos = ft_strlen(aux);
+		res = ft_substr(aux, 0, pos);
+		env_value = ft_get_env(res, cmd->envp);
+		free(res);
 	}
-	res = ft_strjoin(res, env_value);
+	res = ft_substr(str, 0, i - 1);
+	if (env_value)
+		res = ft_strjoin(res, env_value);
 	res = ft_strjoin(res, &aux[pos]);
 	free(env_value);
+	free(aux);
 	free(str);
 	return (res);
 }

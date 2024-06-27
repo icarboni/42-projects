@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:44 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 11:35:42 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/17 21:23:11 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ static int	check_input(char *input)
 	if (!input)
 	{
 		printf("exit\n");
+		free(input);
 		return (0);
 	}
 	if (input[0] != '\0')
@@ -62,9 +63,15 @@ void	handle_sigint(int sig)
 	}
 }
 
+// void free_cmd(t_command *cmd)
+// {
+// 	if (cmd->envp)
+// 		ft_free_matrix(cmd->envp);
+// }
+
 int	main(int argc, char **argv, char **envp)
 {
-	(void)argc;
+	(void)				argc;
 	char				*str;
 	char				*input;
 	t_command			cmd;
@@ -81,11 +88,13 @@ int	main(int argc, char **argv, char **envp)
 		if (!check_input(input))
 			break ;
 		split = ft_parser(input, &cmd);
+		//free(input);
 		if (split) {
 			if (!ft_execute(split, &cmd))
 				break ;
 		}
 		handle_cmd(&cmd);
+		// free_cmd(&cmd);
 	}
 	exit(g_status);
 }
