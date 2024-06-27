@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:08:42 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/18 18:05:52 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/27 20:25:37 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ static DIR	*cmd_checks(t_command *cmd, t_list *sub_cmds, char ***s, char *path)
 		n->full_path = ft_strdup(*n->full_cmd);
 		free(n->full_cmd[0]);
 		n->full_cmd[0] = ft_strdup(s[0][ft_matrixlen(*s) - 1]);
-		ft_free_matrix(s); // FREE LGUISADO
+		ft_free_matrix(s); // FREE LGUISADO----
 	}
 	else if (!is_builtin(n) && n && n->full_cmd && !dir)
 	{
