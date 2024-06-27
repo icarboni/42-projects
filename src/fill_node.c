@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:50:15 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 20:54:50 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/27 20:30:06 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,7 @@ static char	**get_trimmed(char **args)
 
 static t_list	*stop_fill(t_list *cmds, char **args, char **temp)
 {
+	(void) args;
 	ft_lstclear(&cmds, free_content);
 	ft_free_matrix(&temp);
 	ft_free_matrix(&args);
@@ -96,8 +97,6 @@ t_list	*fill_nodes(char **args)
 	char	**trimmed;
 
 	i = 0;
-	// if (!args)
-	// 	return (NULL);
 	list = NULL;
 	trimmed = get_trimmed(args);    
 	while (args[i])
@@ -112,6 +111,6 @@ t_list	*fill_nodes(char **args)
 		i++;
 	}
 	ft_free_matrix(&trimmed);
-	ft_free_matrix(&args);
+	//ft_free_matrix(&args); //PETA LOS EXIT
 	return (list);
 }

@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:10:16 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/18 17:53:35 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/27 20:21:50 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,6 @@ int ft_execute(char **args, t_command *cmd)
 	if (args && is_exit)
 	{
 		ft_lstclear(&cmd->sub_cmds, free_content);
-		ft_print_matrix(cmd->envp);
 		ft_free_matrix(&args);
 		return (0);
 	}
