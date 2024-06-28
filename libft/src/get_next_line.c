@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/10/17 13:28:07 by lguisado          #+#    #+#             */
-/*   Updated: 2023/03/29 14:12:19 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/28 17:50:54 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ char	*ft_save_left_line(char *save)
 	{
 		free(save);
 		return (0);
-	}	
+	}
 	str = malloc(sizeof(char) * (ft_strlen(save) - i + 1));
 	if (!str)
 		return (0);

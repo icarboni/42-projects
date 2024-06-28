@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+         #
+#    By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/25 15:15:36 by icarboni          #+#    #+#              #
-#    Updated: 2024/06/27 20:58:30 by lguisado         ###   ########.fr        #
+#    Updated: 2024/06/28 18:02:26 by icarboni         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,6 +22,7 @@ SRCS		= minishell.c \
 			utils3.c \
 			prompt.c \
 			env.c \
+			env_export.c \
 			cmd.c \
 			matrix.c \
 			parse_args.c \
@@ -34,6 +35,7 @@ SRCS		= minishell.c \
 			ft_strtrim_all.c \
 			heredoc.c \
 			builtin.c \
+			builtin2.c \
 			get_cmd.c \
 			exec.c
 			

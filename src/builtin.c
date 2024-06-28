@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 01:49:32 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/28 18:09:06 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:52:58 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,8 +80,6 @@ static int	ft_count_cd_args(t_command *cmd)
 	if (i > 2)
 	{
 		ft_perror2(ARGS, "", 1);
-		// ft_putendl_fd("minishell: cd: too many arguments", 2);
-		// g_status = 1;
 		return (0);
 	}
 	return (1);

@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strdup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/08/24 15:15:35 by lguisado          #+#    #+#             */
-/*   Updated: 2023/03/13 17:55:11 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/28 17:51:14 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/libft.h"
 
 char	*ft_strdup(const char *s1)
-{	
+{
 	char	*src;
 	char	*dest;
 	int		i;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/09/22 11:00:15 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/16 02:21:21 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:23:30 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,9 @@ char	*ft_strdup(const char *s1);
 /*	--	ADDITIONALS	--	*/
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 char	*ft_strjoin(char *str1, char *str2);
+char	*ft_strjoin2(char *str1, char *str2);
+char	*ft_strjoin_nofree(char *str1, char *str2);
+char	*ft_strjoin_double(char *str1, char *str2);
 char	*ft_strtrim(char const *s1, char const *set);
 char	**ft_split(char const *s, char c);
 char	*ft_itoa(int n);
