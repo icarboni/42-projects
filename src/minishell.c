@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:44 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/28 18:48:29 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 19:03:53 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ int	main(int argc, char **argv, char **envp)
 	char				**split;
 
 	(void) argc;
+	(void) argv;
 	cmd = init_command(envp);
 	while (1)
 	{
@@ -82,10 +83,8 @@ int	main(int argc, char **argv, char **envp)
 			break ;
 		split = ft_parser(input, &cmd);
 		if (split)
-		{
 			if (!ft_execute(split, &cmd))
 				break ;
-		}
 		handle_cmd(&cmd);
 	}
 	exit(g_status);
