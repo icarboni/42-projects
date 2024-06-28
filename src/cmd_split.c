@@ -6,20 +6,18 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/17 11:32:51 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/18 15:57:58 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:00:13 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "../inc/minishell.h"
 
-static int*	ft_init_counters(int size)
+static int	*ft_init_counters(int size)
 {
-	int	i;
-	int* counter;
+	int		i;
+	int		*counter;
 
 	i = 0;
-	
 	counter = malloc(size * sizeof(int));
 	while (i < size)
 	{
@@ -87,7 +85,7 @@ static char	**ft_fill_array(char **aux, char const *s)
 
 char	**ft_cmd_split(char const *str)
 {
-	char	**aux;   
+	char	**aux;
 	int		nwords;
 	int		*counts;
 

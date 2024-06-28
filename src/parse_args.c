@@ -6,47 +6,20 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:10:16 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/27 20:21:50 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:48:58 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
-
-// static int ft_single_invalid_var(char *str, t_command *cmd)
-// {
-// 	char *aux;
-// 	char *env_value;
-	
-// 	if (str && str[0] == '$' && str[1] != '?' && str[1] == '\0')
-// 	{
-// 		aux = ft_substr(str, 1, ft_strlen(str) - 1);
-// 		if (ft_strchars_i(aux, " :$-|><%^?!\"\'") != -1)
-// 			return (0);
-// 		env_value = ft_get_env(aux, cmd->envp);
-// 		if (!env_value)
-// 		{
-// 			g_status = 0;
-// 			free(aux);
-// 			return (1);
-// 		}
-// 	}
-// 	return (0);
-// }
-
-
 
 static char	**expand_cmd(char **args, t_command *cmd)
 {
 	char	**subsplit;
 	int		i;
 	int		quotes[2];
-	char 	*env;
+	char	*env;
 
 	i = -1;
-	// if (ft_single_invalid_var(args[0], cmd))
-	// {
-	// 	args = ft_remove_first_elem_matrix(args);
-	// }
 	while (args && args[++i])
 	{
 		args[i] = expand_vars(args[i], quotes, cmd);
@@ -60,13 +33,12 @@ static char	**expand_cmd(char **args, t_command *cmd)
 	return (args);
 }
 
-int ft_execute(char **args, t_command *cmd)
+int	ft_execute(char **args, t_command *cmd)
 {
 	int	is_exit;
 	int	i;
 
 	is_exit = 0;
-	
 	i = ft_lstsize(cmd->sub_cmds);
 	g_status = builtin(cmd, cmd->sub_cmds, &is_exit);
 	while (i-- > 0)
@@ -84,7 +56,6 @@ int ft_execute(char **args, t_command *cmd)
 	return (1);
 }
 
-// --check_args
 char	**ft_parser(char *input, t_command *cmd)
 {
 	char	**split;
@@ -99,13 +70,5 @@ char	**ft_parser(char *input, t_command *cmd)
 	cmd->sub_cmds = fill_nodes(expand_cmd(split, cmd));
 	if (!cmd->sub_cmds)
 		return (NULL);
-	// while(cmd->sub_cmds)
-	// {
-	// 	printf("nodo: \n");
-	// 	t_mini	*node = cmd->sub_cmds->content;
-	// 	printf("----- full_cmd: %s\n", node->full_cmd[0]);
-	// 	printf("----- full_cmd: %s\n", node->full_cmd[1]);
-	// 	cmd->sub_cmds = cmd->sub_cmds->next;
-	// }
 	return (split);
 }

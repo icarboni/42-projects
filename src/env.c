@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 22:01:38 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/18 17:10:43 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:16:09 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,10 +60,10 @@ char	**ft_setenv(char *var, char *value, char **envp)
 	return (envp);
 }
 
-static int	var_in_envp(char *argv, char **envp)
+int	var_in_envp(char *argv, char **envp)
 {
 	int	pos;
-	int j;
+	int	j;
 
 	j = 0;
 	pos = ft_strchr_i(argv, '=');
@@ -94,76 +94,11 @@ int	ft_unset(t_command *cmd)
 			if (argv[i][ft_strlen(argv[i]) - 1] != '=')
 			{
 				aux = ft_strjoin(argv[i], "=");
-				// free(argv[i]);
 				argv[i] = aux;
 			}
 			pos = var_in_envp(argv[i], cmd->envp);
 			if (pos)
 				ft_matrix_replace_in(&cmd->envp, NULL, pos);
-		}
-	}
-	return (0);
-}
-int ft_check_identifier(char *identifier)
-{
-	int	i;
-
-	i = 0;
-	if (!ft_isalpha(identifier[i]) && identifier[i] != '_')
-	{
-		free(identifier);
-		ft_perror(IDENTIFIER, "export", 1);
-		return (0);
-	}
-	while (identifier[++i])
-	{
-		if (!ft_isalnum(identifier[i]) && identifier[i] != '_')
-		{
-			free(identifier);
-			ft_perror(IDENTIFIER, "export", 1);
-			return (0);
-		}
-	}
-	free(identifier);
-	return (1);
-}
-
-int ft_export_checks(char *arg, t_command *cmd)
-{
-	char	*identifier;
-	int		pos;
-
-	if (ft_strchr_i(arg, '=') < 0)
-		identifier = ft_strdup(arg);
-	else 
-		identifier = ft_substr(arg, 0, ft_strchr_i(arg, '='));
-	if (!ft_check_identifier(identifier))
-		return (1);
-	pos = var_in_envp(arg, cmd->envp);
-	if (pos > 0)
-	{
-		free(cmd->envp[pos]);
-		cmd->envp[pos] = ft_strdup(arg);
-	}
-	else if (pos == 0)
-		cmd->envp = ft_extend_matrix(cmd->envp, arg);
-	return (0);
-}
-
-int	ft_export(t_command *cmd)
-{
-	int		i;
-	char	**args;
-
-	args = ((t_mini *)cmd->sub_cmds->content)->full_cmd;
-	if (ft_matrixlen(args) >= 2)
-	{
-		i = 1;
-		while (args[i])
-		{
-			if (ft_export_checks(args[i], cmd))
-				return (1);
-			i++;
 		}
 	}
 	return (0);

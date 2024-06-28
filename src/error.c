@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 23:39:05 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/27 20:28:41 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:17:44 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,19 @@ void	*ft_perror(int err_type, char *param, int err)
 		ft_putstr_fd("minishell: Is a directory: ", 2);
 	else if (err_type == NOT_DIR)
 		ft_putstr_fd("minishell: Not a directory: ", 2);
-	else if (err_type == IDENTIFIER)
+	ft_putendl_fd(param, 2);
+	return (NULL);
+}
+
+void	*ft_perror2(int err_type, char *param, int err)
+{
+	g_status = err;
+	if (err_type == IDENTIFIER)
 		ft_putstr_fd("minishell: not a valid identifier: ", 2);
+	else if (err_type == ARGS)	
+		ft_putstr_fd("minishell: cd: too many arguments", 2);
+	else if (err_type == NEWLINEE)	
+		ft_putstr_fd("minishell: syntax error near unexpected token `newline'", 2);
 	ft_putendl_fd(param, 2);
 	return (NULL);
 }
@@ -46,6 +57,7 @@ void	*ft_perror(int err_type, char *param, int err)
 void	free_content(void *content)
 {
 	t_mini	*node;
+
 	node = content;
 	ft_free_matrix(&node->full_cmd);
 	free(node->full_path);
@@ -60,7 +72,7 @@ int	ft_exit(t_list *cmd, int *is_exit)
 {
 	t_mini	*node;
 	long	status[2];
-    
+
 	node = cmd->content;
 	*is_exit = !cmd->next;
 	if (*is_exit)
