@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:44 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 21:23:11 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 17:41:54 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,16 +63,10 @@ void	handle_sigint(int sig)
 	}
 }
 
-// void free_cmd(t_command *cmd)
-// {
-// 	if (cmd->envp)
-// 		ft_free_matrix(cmd->envp);
-// }
-
 int	main(int argc, char **argv, char **envp)
 {
 	(void)				argc;
-	char				*str;
+	char				*prompt;
 	char				*input;
 	t_command			cmd;
 	char				**split;
@@ -82,9 +76,9 @@ int	main(int argc, char **argv, char **envp)
 	{
 		signal(SIGINT, handle_sigint);
 		signal(SIGQUIT, SIG_IGN);
-		str = ft_get_cmd(envp);
-		input = readline(str);
-		free(str);
+		prompt = ft_get_prompt(envp);
+		input = readline(prompt);
+		free(prompt);
 		if (!check_input(input))
 			break ;
 		split = ft_parser(input, &cmd);

@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:08:42 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/27 20:25:37 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 17:23:04 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,6 @@ static DIR	*cmd_checks(t_command *cmd, t_list *sub_cmds, char ***s, char *path)
 		dir = opendir(*n->full_cmd);
 	if (n && n->full_cmd && ft_strchr(*n->full_cmd, '/') && !dir)
 	{
-		printf("por aqui\n");
 		*s = ft_split(*n->full_cmd, '/');
 		n->full_path = ft_strdup(*n->full_cmd);
 		free(n->full_cmd[0]);

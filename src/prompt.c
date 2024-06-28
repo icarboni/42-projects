@@ -36,7 +36,6 @@ static char	*ft_get_home(char **envp)
 
 static char	*ft_get_user(char **envp)
 {
-    (void)envp;
 	char	**user;
 	char	*temp;
 	char	*temp2;
@@ -51,21 +50,31 @@ static char	*ft_get_user(char **envp)
 	return (temp);
 }
 
-char	*ft_get_cmd(char **envp)
+char	*ft_get_prompt(char **envp)
 {
 	char	*temp;
 	char	*temp2;
-	char	*aux;
+	char	*temp3;
+	int 	i;
 
 	temp = ft_get_user(envp);
+    if (!temp)
+    	 temp = ft_strdup("guest");
 	temp2 = ft_strjoin(temp, "@minishell:~");
-	aux = ft_get_home(envp);
-	temp = ft_strjoin2(temp2, aux);
+	temp3 = ft_get_home(envp);
+	temp = getcwd(NULL, 0);
+	i = ft_strlen(temp3);
+	if(ft_strncmp(temp, temp3, i) != 0)
+	{
+		free(temp);
+		free(temp3);
+		return (temp2);
+	}
+	free(temp3);
+	temp3 = ft_substr(temp, i, ft_strlen(temp));
+	free(temp);
+	temp = ft_strjoin2(temp2, temp3);
 	free(temp2);
 	temp2 = ft_strjoin(temp, "$ ");
-    if (!temp2)
-	{
-    	return (ft_strdup("guest@minishell$ "));
-	}
 	return (temp2);
 }

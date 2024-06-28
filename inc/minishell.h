@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/18 16:34:10 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 17:25:42 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ enum	e_mini_error
 };
 
 // env.c
-char	*ft_get_cmd(char **envp);
+char	*ft_get_prompt(char **envp);
 char	*ft_get_env(char *key, char **envp);
 char	*ft_strjoin2(char *str1, char *str2);
 char	**ft_setenv(char *var, char *value, char **envp);
