@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 23:39:05 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/28 18:54:26 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:57:21 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,16 +43,16 @@ void	*ft_perror(int err_type, char *param, int err)
 
 void	*ft_perror2(int err_type, char *param, int err)
 {
+	char	*nl;
+
+	nl = "minishell: syntax error near unexpected token `newline'";
 	g_status = err;
 	if (err_type == IDENTIFIER)
 		ft_putstr_fd("minishell: not a valid identifier: ", 2);
 	else if (err_type == ARGS)
 		ft_putstr_fd("minishell: cd: too many arguments", 2);
 	else if (err_type == NEWLINEE)
-	{
-		ft_putstr_fd("minishell: syntax error near unexpected ", 2);
-		ft_putstr_fd("token `newline'", 2);
-	}
+		ft_putstr_fd(nl, 2);
 	ft_putendl_fd(param, 2);
 	return (NULL);
 }
