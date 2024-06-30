@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:12:51 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/17 11:10:43 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:52:24 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,8 @@ void	child_builtin(t_command *cmd, t_mini *n, t_list *sub_cmds)
 			ft_putmatrix_fd(cmd->envp, 1, 1);
 			g_status = 0;
 		}
-	} else if (n->full_cmd)
+	}
+	else if (n->full_cmd)
 		execve(n->full_path, n->full_cmd, cmd->envp);
 }
 
@@ -94,9 +95,9 @@ void	*check_to_fork(t_command *cmd, t_list *sub_cmds, int fd[2])
 		return (NULL);
 	if ((n->full_path && access(n->full_path, X_OK) == 0) || is_builtin(n))
 		exec_fork(cmd, sub_cmds, fd);
-	else if (!is_builtin(n) && ((n->full_path && \
-		!access(n->full_path, F_OK)) || dir))
-			g_status = 126;
+	else if (!is_builtin(n)
+		&& ((n->full_path && !access(n->full_path, F_OK)) || dir))
+		g_status = 126;
 	else if (!is_builtin(n) && n->full_cmd)
 		g_status = 127;
 	if (dir)

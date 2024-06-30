@@ -6,7 +6,7 @@
 /*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 23:32:09 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 23:13:06 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/28 19:04:15 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,37 +114,7 @@ char	**ft_matrix_replace_in(char ***big, char **small, int n)
 				aux[++i[2]] = ft_strdup(small[i[1]]);
 		}
 	}
-	ft_free_matrix(big);
+	// ft_free_matrix(big);
 	*big = aux;
 	return (*big);
 }
-void ft_print_matrix(char **m)
-{
-	int i;
-
-	i = 0;
-	while (m[i])
-	{
-		printf("%s\n", m[i]);
-		i++;
-	}
-}
-
-// char **ft_remove_first_elem_matrix(char** matrix)
-// {
-// 	char **new_matrix;
-// 	int i;
-
-// 	i = 0;
-// 	new_matrix = malloc(sizeof(char *) * (ft_matrixlen(matrix) - 1));
-// 	if (!new_matrix)
-// 		return (NULL);
-// 	while (matrix[i + 1])
-// 	{
-// 		new_matrix[i] = ft_strdup(matrix[i + 1]);
-// 		i++;
-// 	}
-// 	new_matrix[i] = NULL;
-// 	ft_free_matrix(&matrix);
-// 	return (new_matrix);
-// }

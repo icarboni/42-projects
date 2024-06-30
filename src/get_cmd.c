@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:08:42 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/18 18:05:52 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:42:43 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,23 +39,20 @@ static char	*find_command(char **env_path, char *cmd, char *full_path)
 	return (full_path);
 }
 
-static DIR	*cmd_checks(t_command *cmd, t_list *sub_cmds, char ***s, char *path)
+static DIR	*cmd_checks(t_command *cmd, t_mini *n, char ***s, char *path)
 {
-	t_mini	*n;
 	DIR		*dir;
 
 	dir = NULL;
-	n = sub_cmds->content;
 	if (n && n->full_cmd)
 		dir = opendir(*n->full_cmd);
 	if (n && n->full_cmd && ft_strchr(*n->full_cmd, '/') && !dir)
 	{
-		printf("por aqui\n");
 		*s = ft_split(*n->full_cmd, '/');
 		n->full_path = ft_strdup(*n->full_cmd);
 		free(n->full_cmd[0]);
 		n->full_cmd[0] = ft_strdup(s[0][ft_matrixlen(*s) - 1]);
-		ft_free_matrix(s); // FREE LGUISADO
+		ft_free_matrix(s);
 	}
 	else if (!is_builtin(n) && n && n->full_cmd && !dir)
 	{
@@ -65,9 +62,7 @@ static DIR	*cmd_checks(t_command *cmd, t_list *sub_cmds, char ***s, char *path)
 		n->full_path = find_command(*s, *n->full_cmd, n->full_path);
 		ft_free_matrix(s);
 		if (!n->full_path || !n->full_cmd[0] || !n->full_cmd[0][0])
-		{
 			ft_perror(NCMD, *n->full_cmd, 127);
-		}
 	}
 	return (dir);
 }
@@ -76,10 +71,11 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path)
 {
 	t_mini	*n;
 	DIR		*dir;
-    
+
 	n = sub_cmds->content;
-	dir = cmd_checks(cmd, sub_cmds, &s, path);
-	if (!is_builtin(n) && n) {
+	dir = cmd_checks(cmd, sub_cmds->content, &s, path);
+	if (!is_builtin(n) && n)
+	{
 		if (n->full_cmd && dir)
 			ft_perror(IS_DIR, *n->full_cmd, 126);
 		else if (n->full_path && access(n->full_path, F_OK) == -1)
@@ -89,13 +85,12 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path)
 	}
 	if (dir)
 		closedir(dir);
-	// ft_free_matrix(&s); -- PETA
 }
 
 void	*exec_cmd(t_command *cmd, t_list *sub_cmds)
 {
 	int		fd[2];
-    
+
 	get_cmd(cmd, sub_cmds, NULL, NULL);
 	if (pipe(fd) == -1)
 		return (ft_perror(PIPERR, NULL, 1));

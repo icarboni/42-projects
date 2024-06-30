@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:16:29 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 11:34:03 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:50:51 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,32 +21,11 @@ int	ft_strchars_i(const char *s, char *set)
 		return (-1);
 	while (s[i] != '\0')
 	{
-        if(ft_strchr(set, s[i]))
+		if (ft_strchr(set, s[i]))
 			return (i);
 		i++;
 	}
 	return (-1);
-}
-
-char	*ft_strjoin_nofree(char *str1, char *str2)
-{
-	char			*dest;
-	unsigned int	slen;
-
-	if (!str2)
-	{
-		str2 = malloc(sizeof(char) * 1);
-		str2[0] = '\0';
-	}
-	if (!str1 || !str2)
-		return (0);
-	slen = ft_strlen(str1) + ft_strlen(str2);
-	dest = malloc(sizeof(char) * (slen + 1));
-	if (!dest)
-		return (0);
-	ft_memcpy(dest, str1, ft_strlen(str1) + 1);
-	ft_strlcat(dest, str2, slen + 1);
-	return (dest);
 }
 
 int	ft_countchar(char *s, char c)
@@ -81,4 +60,21 @@ int	ft_putstr_fd(char *s, int fd)
 	if (s != NULL)
 		return ((int)write(fd, s, ft_strlen(s)));
 	return (0);
+}
+
+char	**get_trimmed(char **args)
+{
+	char	**temp;
+	char	*aux;
+	int		j;
+
+	j = -1;
+	temp = ft_dup_matrix(args);
+	while (temp && temp[++j])
+	{
+		aux = ft_strtrim_all(temp[j], 0, 0);
+		free(temp[j]);
+		temp[j] = aux;
+	}
+	return (temp);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtin.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 01:49:32 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/27 18:29:51 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:52:58 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,90 +45,69 @@ int	is_builtin(t_mini *n)
 {
 	if (!n->full_cmd)
 		return (0);
-	if ((n->full_cmd && ft_strchr(*n->full_cmd, '/')) ||
-		(n->full_path && ft_strchr(n->full_path, '/')))
+	if ((n->full_cmd && ft_strchr(*n->full_cmd, '/'))
+		|| (n->full_path && ft_strchr(n->full_path, '/')))
 		return (0);
-	if (ft_strcmp(*n->full_cmd, "pwd") ||
-		ft_strcmp(*n->full_cmd, "env") ||
-		ft_strcmp(*n->full_cmd, "cd") ||
-		ft_strcmp(*n->full_cmd, "export") ||
-		ft_strcmp(*n->full_cmd, "unset") ||
-		ft_strcmp(*n->full_cmd, "echo") ||
-		ft_strcmp(*n->full_cmd, "exit"))
+	if (ft_strcmp(*n->full_cmd, "pwd")
+		|| ft_strcmp(*n->full_cmd, "env")
+		|| ft_strcmp(*n->full_cmd, "cd")
+		|| ft_strcmp(*n->full_cmd, "export")
+		|| ft_strcmp(*n->full_cmd, "unset")
+		|| ft_strcmp(*n->full_cmd, "echo")
+		|| ft_strcmp(*n->full_cmd, "exit"))
 		return (1);
 	return (0);
+}
+
+static char	**ft_extend_and_free(char **mat, char *aux)
+{
+	char	**str;
+
+	str = ft_extend_matrix(mat, aux);
+	free(aux);
+	return (str);
+}
+
+static int	ft_count_cd_args(t_command *cmd)
+{
+	int		i;
+	char	**str;
+
+	i = 0;
+	str = ((t_mini *)cmd->sub_cmds->content)->full_cmd;
+	while (str[i])
+		i++;
+	if (i > 2)
+	{
+		ft_perror2(ARGS, "", 1);
+		return (0);
+	}
+	return (1);
 }
 
 int	ft_cd(t_command *cmd)
 {
 	char	**str[2];
-	char	*aux;
+	char	*aux;	
 
 	g_status = 0;
+	if (!ft_count_cd_args(cmd))
+		return (1);
 	str[0] = ((t_mini *)cmd->sub_cmds->content)->full_cmd;
-	// printf("str[0]: %s\n", str[0][1]);
 	aux = ft_get_env("HOME", cmd->envp);
-	// printf("aux: %s\n", aux);
 	if (!aux)
 		aux = ft_strdup("");
-	str[1] = ft_extend_matrix(NULL, aux);
-	free(aux);
+	str[1] = ft_extend_and_free(NULL, aux);
 	aux = getcwd(NULL, 0);
-	// printf("aux: %s\n", aux);
-	str[1] = ft_extend_matrix(str[1], aux);
-	// ft_print_matrix(str[1]);
-	free(aux);
+	str[1] = ft_extend_and_free(str[1], aux);
 	cd_error(str);
-	// ft_print_matrix(str[1]);
 	if (!g_status)
 		cmd->envp = ft_setenv("OLDPWD", str[1][1], cmd->envp);
 	aux = getcwd(NULL, 0);
-	// printf("aux: %s\n", aux);
 	if (!aux)
 		aux = ft_strdup("");
-	str[1] = ft_extend_matrix(str[1], aux);
-	// ft_print_matrix(str[1]);
-	free(aux);
+	str[1] = ft_extend_and_free(str[1], aux);
 	cmd->envp = ft_setenv("PWD", str[1][2], cmd->envp);
-	ft_free_matrix(&str[1]); // FREE LGUISADO
+	ft_free_matrix(&str[1]);
 	return (g_status);
-}
-
-int	ft_pwd(void)
-{
-	char	*buf;
-
-	buf = getcwd(NULL, 0);
-	ft_putendl_fd(buf, 1);
-	free(buf);
-	return (0);
-}
-
-int	ft_echo(t_list *sub_cmds)
-{
-	int		newline;
-	int		i;
-	char	**argv;
-	t_mini	*node;
-
-	i = 0;
-	newline = 1;
-	node = sub_cmds->content;
-	argv = node->full_cmd;
-	while (argv && argv[++i])
-	{
-		if (i == newline && ft_strcmp(argv[i], "-n"))
-			newline++;
-		else
-		{
-			// if (!(ft_strcmp(argv[i], "-")
-			// 	&& (i == 1 || (i == newline + 1))))
-			// {
-				ft_putstr_fd(argv[i], 1);
-				if (argv[i + 1])	
-					ft_putchar_fd(' ', 1);
-			// }
-		}
-	}
-	return (write(1, "\n", newline % 2) == 2);
 }

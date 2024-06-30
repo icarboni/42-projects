@@ -6,23 +6,18 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:49:18 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/18 17:44:42 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:45:28 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
 
-// char *ft_expand_heredoc(char *str)
-// {
-	
-// }
-
 char	*get_here_str(char *limit, char *warn)
 {
-	char *str1;
-	char *str2;
-	int is_limit;
-;
+	char	*str1;
+	char	*str2;
+	int		is_limit;
+
 	str2 = NULL;
 	is_limit = 0;
 	str1 = readline("> ");

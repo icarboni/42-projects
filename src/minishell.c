@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:44 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 21:23:11 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 19:03:53 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
 
-int g_status = 0;
+int	g_status = 0;
 
 static int	check_input(char *input)
 {
@@ -27,24 +27,23 @@ static int	check_input(char *input)
 	return (1);
 }
 
-static t_command	init_command(char **argv, char **envp)
+static t_command	init_command(char **envp)
 {
-	(void)argv;
 	t_command	command;
 
 	command.sub_cmds = NULL;
 	command.envp = ft_dup_matrix(envp);
-	
 	return (command);
 }
 
-static void handle_cmd(t_command *cmd)
+static void	handle_cmd(t_command *cmd)
 {
 	t_mini	*n;
-	
+
 	if (cmd && cmd->sub_cmds)
 		n = cmd->sub_cmds->content;
-	if (cmd && cmd->sub_cmds && n && n->full_cmd && ft_lstsize(cmd->sub_cmds) == 1)
+	if (cmd && cmd->sub_cmds && n && n->full_cmd
+		&& ft_lstsize(cmd->sub_cmds) == 1)
 		cmd->envp = ft_setenv("_", n->full_cmd[ft_matrixlen(n->full_cmd) - 1], \
 			cmd->envp);
 	if (cmd && cmd->sub_cmds)
@@ -63,38 +62,30 @@ void	handle_sigint(int sig)
 	}
 }
 
-// void free_cmd(t_command *cmd)
-// {
-// 	if (cmd->envp)
-// 		ft_free_matrix(cmd->envp);
-// }
-
 int	main(int argc, char **argv, char **envp)
 {
-	(void)				argc;
-	char				*str;
+	char				*prompt;
 	char				*input;
 	t_command			cmd;
 	char				**split;
 
-	cmd = init_command(argv, envp);
+	(void) argc;
+	(void) argv;
+	cmd = init_command(envp);
 	while (1)
 	{
 		signal(SIGINT, handle_sigint);
 		signal(SIGQUIT, SIG_IGN);
-		str = ft_get_cmd(envp);
-		input = readline(str);
-		free(str);
+		prompt = ft_get_prompt(envp);
+		input = readline(prompt);
+		free(prompt);
 		if (!check_input(input))
 			break ;
 		split = ft_parser(input, &cmd);
-		//free(input);
-		if (split) {
+		if (split)
 			if (!ft_execute(split, &cmd))
 				break ;
-		}
 		handle_cmd(&cmd);
-		// free_cmd(&cmd);
 	}
 	exit(g_status);
 }

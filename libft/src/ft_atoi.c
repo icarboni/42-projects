@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/08/21 11:59:56 by lguisado          #+#    #+#             */
-/*   Updated: 2023/03/13 17:53:57 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/06/28 17:52:49 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,6 @@ int	ft_atoi(const char *str)
 		result *= 10;
 		result += str[i] - 48;
 		i++;
-	}	
+	}
 	return (result * j);
 }

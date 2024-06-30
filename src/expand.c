@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:32:13 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/18 18:20:21 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:33:41 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,12 +45,12 @@ static char	*get_substr_var(char *str, int i, t_command *cmd)
 	char	*aux;
 	int		pos;
 	char	*env_value;
-	
+
 	aux = ft_substr(str, i, ft_strlen(str) - 1);
 	pos = 1;
 	if (str[i] == '?')
 		env_value = ft_itoa(g_status);
- 	else
+	else
 	{
 		pos = ft_strchars_i(aux, " :$-|><%^?!\"\'");
 		if (pos == -1)
@@ -61,9 +61,8 @@ static char	*get_substr_var(char *str, int i, t_command *cmd)
 	}
 	res = ft_substr(str, 0, i - 1);
 	if (env_value)
-		res = ft_strjoin(res, env_value);
+		res = ft_strjoin_double(res, env_value);
 	res = ft_strjoin(res, &aux[pos]);
-	free(env_value);
 	free(aux);
 	free(str);
 	return (res);
@@ -71,8 +70,8 @@ static char	*get_substr_var(char *str, int i, t_command *cmd)
 
 char	*expand_vars(char *str, int quotes[2], t_command *cmd)
 {
-	int i;
-	
+	int	i;
+
 	i = 0;
 	quotes[0] = 0;
 	quotes[1] = 0;

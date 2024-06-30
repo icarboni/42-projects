@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:50:15 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/17 20:54:50 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/28 18:38:19 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static t_mini	*mini_init(void)
 	return (mini);
 }
 
-static t_mini *get_params(t_mini *node, char **args, char** trimmed, int *i)
+static t_mini	*get_params(t_mini *node, char **args, char **trimmed, int *i)
 {
 	if (args[*i])
 	{
@@ -44,74 +44,55 @@ static t_mini *get_params(t_mini *node, char **args, char** trimmed, int *i)
 		else
 		{
 			ft_perror(PIPENDERR, NULL, 2);
-            *i = -2;
+			*i = -2;
 		}
-        return (node);
+		return (node);
 	}
 	ft_perror(PIPENDERR, NULL, 2);
-    *i = -2;
-    return (node);
-}
-
-static char	**get_trimmed(char **args)
-{
-	char	**temp;
-	char	*aux;
-	int		j;
-
-	j = -1;
-	temp = ft_dup_matrix(args);
-	while (temp && temp[++j])
-	{
-		aux = ft_strtrim_all(temp[j], 0, 0);
-		free(temp[j]);
-		temp[j] = aux;
-	}
-	return (temp);
+	*i = -2;
+	return (node);
 }
 
 static t_list	*stop_fill(t_list *cmds, char **args, char **temp)
 {
+	(void) args;
 	ft_lstclear(&cmds, free_content);
 	ft_free_matrix(&temp);
 	ft_free_matrix(&args);
 	return (NULL);
 }
 
-static void ft_add_node(char **args, int *i, t_list **list, t_list **last_elem)
+static void	ft_add_node(char **args, int *i, t_list **list, t_list **last_elem)
 {
 	if (*i == 0 || (args[*i][0] == '|' && args[*i + 1] && args[*i + 1][0]))
-		{
-			*i += args[*i][0] == '|';
-			ft_lstadd_back(*(&list), ft_lstnew(mini_init()));
-			*last_elem = ft_lstlast(*list);
-		}
+	{
+		*i += args[*i][0] == '|';
+		ft_lstadd_back(*(&list), ft_lstnew(mini_init()));
+		*last_elem = ft_lstlast(*list);
+	}
 }
 
 t_list	*fill_nodes(char **args)
 {
-	int 	i;
+	int		i;
 	t_list	*list;
-	t_list 	*last_elem;
+	t_list	*last_elem;
 	char	**trimmed;
 
 	i = 0;
-	// if (!args)
-	// 	return (NULL);
 	list = NULL;
-	trimmed = get_trimmed(args);    
+	trimmed = get_trimmed(args);
 	while (args[i])
 	{
-	    last_elem = ft_lstlast(list);
+		last_elem = ft_lstlast(list);
 		ft_add_node(args, &i, &list, &last_elem);
-        last_elem->content = get_params(last_elem->content, args, trimmed, &i);
-        if (i < 0)
+		last_elem->content = get_params(last_elem->content, args, trimmed, &i);
+		if (i < 0)
 			return (stop_fill(list, args, trimmed));
 		if (!args[i])
 			break ;
 		i++;
 	}
 	ft_free_matrix(&trimmed);
-	ft_free_matrix(&args);
 	return (list);
 }
