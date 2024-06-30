@@ -136,7 +136,7 @@ int		ft_pwd(void);
 int		ft_echo(t_list *sub_cmds);
 
 //get_cmd.c
-void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path);
+int	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path);
 void	*exec_cmd(t_command *cmd, t_list *sub_cmds);
 
 // exec.c

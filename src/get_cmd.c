@@ -3,19 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   get_cmd.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:08:42 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/28 18:42:43 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/01 01:08:06 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
 
-static char	*find_command(char **env_path, char *cmd, char *full_path)
+static char *find_command(char **env_path, char *cmd, char *full_path)
 {
-	char	*temp;
-	int		i;
+	char *temp;
+	int i;
 
 	i = -1;
 	full_path = NULL;
@@ -29,7 +29,7 @@ static char	*find_command(char **env_path, char *cmd, char *full_path)
 		if (!full_path)
 			return (NULL);
 		if (access(full_path, F_OK) == 0)
-			break ;
+			break;
 	}
 	if (!env_path || !env_path[i])
 	{
@@ -39,9 +39,9 @@ static char	*find_command(char **env_path, char *cmd, char *full_path)
 	return (full_path);
 }
 
-static DIR	*cmd_checks(t_command *cmd, t_mini *n, char ***s, char *path)
+static DIR *cmd_checks(t_command *cmd, t_mini *n, char ***s, char *path)
 {
-	DIR		*dir;
+	DIR *dir;
 
 	dir = NULL;
 	if (n && n->full_cmd)
@@ -57,6 +57,11 @@ static DIR	*cmd_checks(t_command *cmd, t_mini *n, char ***s, char *path)
 	else if (!is_builtin(n) && n && n->full_cmd && !dir)
 	{
 		path = ft_get_env("PATH", cmd->envp);
+		if (!path)
+		{
+			ft_perror(NDIR, *n->full_cmd, 127);
+			return (NULL);
+		}
 		*s = ft_split(path, ':');
 		free(path);
 		n->full_path = find_command(*s, *n->full_cmd, n->full_path);
@@ -67,13 +72,14 @@ static DIR	*cmd_checks(t_command *cmd, t_mini *n, char ***s, char *path)
 	return (dir);
 }
 
-void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path)
+int get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path)
 {
-	t_mini	*n;
-	DIR		*dir;
-
+	t_mini *n;
+	DIR *dir;
 	n = sub_cmds->content;
 	dir = cmd_checks(cmd, sub_cmds->content, &s, path);
+	if (!dir)
+		return 0;
 	if (!is_builtin(n) && n)
 	{
 		if (n->full_cmd && dir)
@@ -85,13 +91,14 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path)
 	}
 	if (dir)
 		closedir(dir);
+	return 1;
 }
 
-void	*exec_cmd(t_command *cmd, t_list *sub_cmds)
+void *exec_cmd(t_command *cmd, t_list *sub_cmds)
 {
-	int		fd[2];
-
-	get_cmd(cmd, sub_cmds, NULL, NULL);
+	int fd[2];
+	if(!get_cmd(cmd, sub_cmds, NULL, NULL))
+		return NULL;
 	if (pipe(fd) == -1)
 		return (ft_perror(PIPERR, NULL, 1));
 	if (!check_to_fork(cmd, sub_cmds, fd))
