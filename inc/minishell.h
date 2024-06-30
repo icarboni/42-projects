@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/28 18:37:32 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/01 00:02:57 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,6 @@ char	**ft_extend_matrix(char **in, char *newstr);
 char	**ft_dup_matrix(char **m);
 char	**ft_matrix_replace_in(char ***big, char **small, int n);
 void	ft_print_matrix(char **m);
-// char **ft_remove_first_elem_matrix(char** matrix);
 
 // cmd.c
 void	ft_exec_path(char ***out, char *full, char *args, char **envp);

@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:10:16 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/30 23:36:17 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/01 00:27:42 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,8 @@ int	ft_execute(char **args, t_command *cmd)
 		ft_free_matrix(&args);
 		return (0);
 	}
+	if (args)
+		ft_free_matrix(&args);
 	return (1);
 }
 
