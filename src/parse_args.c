@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:10:16 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/28 18:48:58 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/06/30 23:36:17 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,7 @@ int	ft_execute(char **args, t_command *cmd)
 char	**ft_parser(char *input, t_command *cmd)
 {
 	char	**split;
+	char	**expanded;
 
 	split = ft_cmd_split(input);
 	free(input);
@@ -67,8 +68,13 @@ char	**ft_parser(char *input, t_command *cmd)
 		ft_perror(QUOTE, NULL, 1);
 		return (NULL);
 	}
-	cmd->sub_cmds = fill_nodes(expand_cmd(split, cmd));
+	expanded = expand_cmd(split, cmd);
+	cmd->sub_cmds = fill_nodes(expanded);
+	ft_free_matrix(&expanded);
 	if (!cmd->sub_cmds)
+	{
+		ft_free_matrix(&split);
 		return (NULL);
+	}
 	return (split);
 }
