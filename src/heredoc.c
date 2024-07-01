@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heredoc.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:49:18 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/28 18:45:28 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 00:42:53 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,25 +18,26 @@ char	*get_here_str(char *limit, char *warn)
 	char	*str2;
 	int		is_limit;
 
-	str2 = NULL;
 	is_limit = 0;
-	str1 = readline("> ");
-	str1 = ft_strjoin(str1, "\n");
+	str1 = NULL;
+	str2 = NULL;
 	while (g_status != 130 && (!str1 || !is_limit))
 	{
-		str2 = ft_strjoin(str2, str1);
-		free(str1);
 		str1 = readline("> ");
 		if (!str1)
 		{
 			printf("%s (wanted `%s\')\n", warn, limit);
-			free(str2);
+			if (str2)
+				free(str2);
 			break ;
 		}
 		is_limit = ft_strcmp(str1, limit);
-		str1 = ft_strjoin(str1, "\n");
+		if (!is_limit)
+			str1 = ft_strjoin(str1, "\n");
+		if (!is_limit)
+			str2 = ft_strjoin(str2, str1);	
+		free(str1);
 	}
-	free(str1);
 	return (str2);
 }
 
