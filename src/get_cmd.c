@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:08:42 by lguisado          #+#    #+#             */
-/*   Updated: 2024/07/01 19:28:37 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/01 23:56:30 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,9 +71,11 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path)
 {
 	t_mini	*n;
 	DIR		*dir;
+	char	*env;
 
 	n = sub_cmds->content;
-	if (!is_builtin(n) && !ft_get_env("PATH", cmd->envp))
+	env = ft_get_env("PATH", cmd->envp);
+	if (!is_builtin(n) && !env)
 		ft_perror(NDIR, *n->full_cmd, 127);
 	else {
 		dir = cmd_checks(cmd, sub_cmds->content, &s, path);
@@ -89,6 +91,7 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path)
 	if (dir)
 		closedir(dir);
 	}
+	free(env);
 }
 
 void	*exec_cmd(t_command *cmd, t_list *sub_cmds)
