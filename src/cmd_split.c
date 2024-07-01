@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cmd_split.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/17 11:32:51 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/30 23:28:31 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 00:56:54 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static int	ft_count_words(const char *s, int i[2])
 				i[0]++;
 			}
 			if (q[0])
-				return (-1);
+				return (free(q), -1);
 		}
 		else
 			i[0]++;
@@ -91,13 +91,13 @@ char	**ft_cmd_split(char const *str)
 
 	counts = ft_init_counters(2);
 	if (!str)
-		return (NULL);
+		return (free(counts), NULL);
 	nwords = ft_count_words(str, counts);
 	if (nwords == -1)
-		return (NULL);
+		return (free(counts), NULL);
 	aux = malloc((nwords + 1) * sizeof(char *));
 	if (aux == NULL)
-		return (NULL);
+		return (free(counts), NULL);
 	aux = ft_fill_array(aux, str);
 	aux[nwords] = NULL;
 	free(counts);
