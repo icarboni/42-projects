@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_cmd.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:08:42 by lguisado          #+#    #+#             */
-/*   Updated: 2024/07/01 23:56:30 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 00:07:57 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,8 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path)
 	env = ft_get_env("PATH", cmd->envp);
 	if (!is_builtin(n) && !env)
 		ft_perror(NDIR, *n->full_cmd, 127);
-	else {
+	else
+	{
 		dir = cmd_checks(cmd, sub_cmds->content, &s, path);
 		if (!is_builtin(n) && n)
 		{
@@ -88,8 +89,8 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path)
 			else if (n->full_path && access(n->full_path, X_OK) == -1)
 				ft_perror(NPERM, n->full_path, 127);
 		}
-	if (dir)
-		closedir(dir);
+		if (dir)
+			closedir(dir);
 	}
 	free(env);
 }
