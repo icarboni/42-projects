@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:10:16 by icarboni          #+#    #+#             */
-/*   Updated: 2024/07/01 00:27:42 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/01 16:06:14 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static char	**expand_cmd(char **args, t_command *cmd)
 	return (args);
 }
 
-int	ft_execute(char **args, t_command *cmd)
+int	ft_execute(t_command *cmd)
 {
 	int	is_exit;
 	int	i;
@@ -47,18 +47,15 @@ int	ft_execute(char **args, t_command *cmd)
 		g_status = 0;
 	if (g_status > 255)
 		g_status = g_status / 255;
-	if (args && is_exit)
+	if (is_exit)
 	{
 		ft_lstclear(&cmd->sub_cmds, free_content);
-		ft_free_matrix(&args);
 		return (0);
 	}
-	if (args)
-		ft_free_matrix(&args);
 	return (1);
 }
 
-char	**ft_parser(char *input, t_command *cmd)
+int		ft_parser(char *input, t_command *cmd)
 {
 	char	**split;
 	char	**expanded;
@@ -68,15 +65,12 @@ char	**ft_parser(char *input, t_command *cmd)
 	if (!split)
 	{
 		ft_perror(QUOTE, NULL, 1);
-		return (NULL);
+		return (0);
 	}
 	expanded = expand_cmd(split, cmd);
 	cmd->sub_cmds = fill_nodes(expanded);
 	ft_free_matrix(&expanded);
 	if (!cmd->sub_cmds)
-	{
-		ft_free_matrix(&split);
-		return (NULL);
-	}
-	return (split);
+		return (0);
+	return (1);
 }

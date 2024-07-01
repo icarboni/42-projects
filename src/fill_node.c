@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   fill_node.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:50:15 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/28 18:38:19 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/01 15:02:41 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,6 @@ static t_mini	*get_params(t_mini *node, char **args, char **trimmed, int *i)
 
 static t_list	*stop_fill(t_list *cmds, char **args, char **temp)
 {
-	(void) args;
 	ft_lstclear(&cmds, free_content);
 	ft_free_matrix(&temp);
 	ft_free_matrix(&args);
@@ -88,7 +87,10 @@ t_list	*fill_nodes(char **args)
 		ft_add_node(args, &i, &list, &last_elem);
 		last_elem->content = get_params(last_elem->content, args, trimmed, &i);
 		if (i < 0)
+		{
+			ft_free_matrix(&trimmed);
 			return (stop_fill(list, args, trimmed));
+		}
 		if (!args[i])
 			break ;
 		i++;

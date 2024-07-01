@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 23:32:09 by icarboni          #+#    #+#             */
-/*   Updated: 2024/07/01 00:07:58 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/01 16:02:13 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,6 +114,7 @@ char	**ft_matrix_replace_in(char ***big, char **small, int n)
 				aux[++i[2]] = ft_strdup(small[i[1]]);
 		}
 	}
+	ft_free_matrix(big);
 	*big = aux;
 	return (*big);
 }

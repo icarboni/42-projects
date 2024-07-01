@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/07/01 00:02:57 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/01 15:56:53 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,8 +88,8 @@ void	cd_error(char **str[2]);
 int		ft_atoi2(const char *nptr, long *nbr);
 int		ft_isspace(char c);
 // parse_args.c
-char	**ft_parser(char *out, t_command *cmd);
-int		ft_execute(char **args, t_command *cmd);
+int		ft_parser(char *out, t_command *cmd);
+int		ft_execute(t_command *cmd);
 
 // cmd_split.c
 char	**ft_cmd_split(char const *str);

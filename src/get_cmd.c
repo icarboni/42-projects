@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_cmd.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:08:42 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/28 18:42:43 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/01 19:28:37 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,18 +73,22 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path)
 	DIR		*dir;
 
 	n = sub_cmds->content;
-	dir = cmd_checks(cmd, sub_cmds->content, &s, path);
-	if (!is_builtin(n) && n)
-	{
-		if (n->full_cmd && dir)
-			ft_perror(IS_DIR, *n->full_cmd, 126);
-		else if (n->full_path && access(n->full_path, F_OK) == -1)
-			ft_perror(NDIR, n->full_path, 127);
-		else if (n->full_path && access(n->full_path, X_OK) == -1)
-			ft_perror(NPERM, n->full_path, 127);
-	}
+	if (!is_builtin(n) && !ft_get_env("PATH", cmd->envp))
+		ft_perror(NDIR, *n->full_cmd, 127);
+	else {
+		dir = cmd_checks(cmd, sub_cmds->content, &s, path);
+		if (!is_builtin(n) && n)
+		{
+			if (n->full_cmd && dir)
+				ft_perror(IS_DIR, *n->full_cmd, 126);
+			else if (n->full_path && access(n->full_path, F_OK) == -1)
+				ft_perror(NDIR, n->full_path, 127);
+			else if (n->full_path && access(n->full_path, X_OK) == -1)
+				ft_perror(NPERM, n->full_path, 127);
+		}
 	if (dir)
 		closedir(dir);
+	}
 }
 
 void	*exec_cmd(t_command *cmd, t_list *sub_cmds)
