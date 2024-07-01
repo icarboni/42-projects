@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:50:15 by icarboni          #+#    #+#             */
-/*   Updated: 2024/07/01 15:02:41 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 00:17:34 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,11 +53,10 @@ static t_mini	*get_params(t_mini *node, char **args, char **trimmed, int *i)
 	return (node);
 }
 
-static t_list	*stop_fill(t_list *cmds, char **args, char **temp)
+static t_list	*stop_fill(t_list *cmds, char **temp)
 {
 	ft_lstclear(&cmds, free_content);
 	ft_free_matrix(&temp);
-	ft_free_matrix(&args);
 	return (NULL);
 }
 
@@ -89,7 +88,7 @@ t_list	*fill_nodes(char **args)
 		if (i < 0)
 		{
 			ft_free_matrix(&trimmed);
-			return (stop_fill(list, args, trimmed));
+			return (stop_fill(list, trimmed));
 		}
 		if (!args[i])
 			break ;
