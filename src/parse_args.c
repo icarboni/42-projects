@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:10:16 by icarboni          #+#    #+#             */
-/*   Updated: 2024/07/01 16:06:14 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 00:07:25 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ int	ft_execute(t_command *cmd)
 	return (1);
 }
 
-int		ft_parser(char *input, t_command *cmd)
+int	ft_parser(char *input, t_command *cmd)
 {
 	char	**split;
 	char	**expanded;
