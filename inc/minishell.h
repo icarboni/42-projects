@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/07/01 15:56:53 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 16:14:26 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,7 +136,7 @@ int		ft_pwd(void);
 int		ft_echo(t_list *sub_cmds);
 
 //get_cmd.c
-void	get_cmd(t_command *cmd, t_list *sub_cmds, char **s, char *path);
+void	get_cmd(t_command *cmd, t_list *sub_cmds);
 void	*exec_cmd(t_command *cmd, t_list *sub_cmds);
 
 // exec.c
