@@ -3,17 +3,16 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+         #
+#    By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/01/25 15:15:36 by icarboni          #+#    #+#              #
-#    Updated: 2024/06/30 23:09:53 by icarboni         ###   ########.fr        #
+#    Updated: 2024/07/02 19:09:40 by icarboni         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME 	= minishell
 CC 		= gcc
-FLAGS = -Wall -Wextra -Werror -fsanitize=address -fsanitize=leak
-#FLAGS 	= -Wall -Wextra -Werror
+FLAGS 	= -Wall -Wextra -Werror
 
 SRC_DIR		= src/
 SRCS		= minishell.c \

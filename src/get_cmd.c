@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_cmd.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:08:42 by lguisado          #+#    #+#             */
-/*   Updated: 2024/07/02 16:56:23 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 18:58:02 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static void	cmd_full_path(t_mini *n, char ***s)
 	ft_free_matrix(s);
 }
 
-static int cmd_not_path_builtin(t_mini *n, char ***s, char *path)
+static int	cmd_not_path_builtin(t_mini *n, char ***s, char *path)
 {
 	if (!is_builtin(n) && !path)
 	{
@@ -66,7 +66,7 @@ static int cmd_not_path_builtin(t_mini *n, char ***s, char *path)
 static int	cmd_checks(t_command *cmd, t_mini *n, char ***s)
 {
 	char	*path;
-	
+
 	path = ft_get_env("PATH", cmd->envp);
 	if (ft_strchr(*n->full_cmd, '/'))
 		cmd_full_path(n, s);
@@ -74,7 +74,7 @@ static int	cmd_checks(t_command *cmd, t_mini *n, char ***s)
 	{
 		if (!cmd_not_path_builtin(n, s, path))
 		{
-			free(path);	
+			free(path);
 			return (0);
 		}
 	}
@@ -86,7 +86,7 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds)
 {
 	t_mini	*n;
 	DIR		*dir;
-	char 	**s;
+	char	**s;
 
 	n = sub_cmds->content;
 	if (n && n->full_cmd)
@@ -107,25 +107,4 @@ void	get_cmd(t_command *cmd, t_list *sub_cmds)
 	}
 	if (dir)
 		closedir(dir);
-}
-
-void	*exec_cmd(t_command *cmd, t_list *sub_cmds)
-{
-	int		fd[2];
-
-	get_cmd(cmd, sub_cmds);
-	if (pipe(fd) == -1)
-		return (ft_perror(PIPERR, NULL, 1));
-	if (!check_to_fork(cmd, sub_cmds, fd))
-		return (NULL);
-	close(fd[WRITE_END]);
-	if (sub_cmds->next && !((t_mini *)sub_cmds->next->content)->infile)
-		((t_mini *)sub_cmds->next->content)->infile = fd[READ_END];
-	else
-		close(fd[READ_END]);
-	if (((t_mini *)sub_cmds->content)->infile > 2)
-		close(((t_mini *)sub_cmds->content)->infile);
-	if (((t_mini *)sub_cmds->content)->outfile > 2)
-		close(((t_mini *)sub_cmds->content)->outfile);
-	return (NULL);
 }

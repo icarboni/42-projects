@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 01:49:32 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/28 17:58:49 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 18:57:43 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,5 +64,23 @@ int	ft_echo(t_list *sub_cmds)
 	}
 	if (!newline)
 		ft_putchar_fd('\n', 1);
+	return (0);
+}
+
+int	is_builtin(t_mini *n)
+{
+	if (!n->full_cmd)
+		return (0);
+	if ((n->full_cmd && ft_strchr(*n->full_cmd, '/'))
+		|| (n->full_path && ft_strchr(n->full_path, '/')))
+		return (0);
+	if (ft_strcmp(*n->full_cmd, "pwd")
+		|| ft_strcmp(*n->full_cmd, "env")
+		|| ft_strcmp(*n->full_cmd, "cd")
+		|| ft_strcmp(*n->full_cmd, "export")
+		|| ft_strcmp(*n->full_cmd, "unset")
+		|| ft_strcmp(*n->full_cmd, "echo")
+		|| ft_strcmp(*n->full_cmd, "exit"))
+		return (1);
 	return (0);
 }

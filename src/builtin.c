@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 01:49:32 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/28 18:52:58 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 18:57:35 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,22 +41,25 @@ int	builtin(t_command *cmd, t_list *sub_cmds, int *is_exit)
 	return (g_status);
 }
 
-int	is_builtin(t_mini *n)
+void	*exec_cmd(t_command *cmd, t_list *sub_cmds)
 {
-	if (!n->full_cmd)
-		return (0);
-	if ((n->full_cmd && ft_strchr(*n->full_cmd, '/'))
-		|| (n->full_path && ft_strchr(n->full_path, '/')))
-		return (0);
-	if (ft_strcmp(*n->full_cmd, "pwd")
-		|| ft_strcmp(*n->full_cmd, "env")
-		|| ft_strcmp(*n->full_cmd, "cd")
-		|| ft_strcmp(*n->full_cmd, "export")
-		|| ft_strcmp(*n->full_cmd, "unset")
-		|| ft_strcmp(*n->full_cmd, "echo")
-		|| ft_strcmp(*n->full_cmd, "exit"))
-		return (1);
-	return (0);
+	int		fd[2];
+
+	get_cmd(cmd, sub_cmds);
+	if (pipe(fd) == -1)
+		return (ft_perror(PIPERR, NULL, 1));
+	if (!check_to_fork(cmd, sub_cmds, fd))
+		return (NULL);
+	close(fd[WRITE_END]);
+	if (sub_cmds->next && !((t_mini *)sub_cmds->next->content)->infile)
+		((t_mini *)sub_cmds->next->content)->infile = fd[READ_END];
+	else
+		close(fd[READ_END]);
+	if (((t_mini *)sub_cmds->content)->infile > 2)
+		close(((t_mini *)sub_cmds->content)->infile);
+	if (((t_mini *)sub_cmds->content)->outfile > 2)
+		close(((t_mini *)sub_cmds->content)->outfile);
+	return (NULL);
 }
 
 static char	**ft_extend_and_free(char **mat, char *aux)

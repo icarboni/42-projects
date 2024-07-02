@@ -6,13 +6,13 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 22:01:38 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/28 18:04:21 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 19:02:06 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
 
-int	ft_check_identifier(char *identifier)
+static int	ft_check_identifier(char *identifier)
 {
 	int	i;
 
@@ -36,7 +36,7 @@ int	ft_check_identifier(char *identifier)
 	return (1);
 }
 
-int	ft_export_checks(char *arg, t_command *cmd)
+static int	ft_export_checks(char *arg, t_command *cmd)
 {
 	char	*identifier;
 	int		pos;
