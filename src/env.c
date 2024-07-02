@@ -6,11 +6,13 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 22:01:38 by icarboni          #+#    #+#             */
-/*   Updated: 2024/07/02 19:11:44 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 19:16:32 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
+
+extern int	g_status;
 
 char	*ft_get_env(char *key, char **envp)
 {

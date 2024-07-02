@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 18:10:16 by icarboni          #+#    #+#             */
-/*   Updated: 2024/07/02 00:07:25 by lguisado         ###   ########.fr       */
+/*   Updated: 2024/07/02 19:17:55 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
+
+extern int	g_status;
 
 static char	**expand_cmd(char **args, t_command *cmd)
 {

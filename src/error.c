@@ -6,11 +6,13 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 23:39:05 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/28 18:57:21 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 19:17:21 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
+
+extern int	g_status;
 
 void	*ft_perror(int err_type, char *param, int err)
 {

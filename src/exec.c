@@ -6,11 +6,13 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/16 02:12:51 by lguisado          #+#    #+#             */
-/*   Updated: 2024/06/28 18:52:24 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 19:17:27 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
+
+extern int	g_status;
 
 void	child_builtin(t_command *cmd, t_mini *n, t_list *sub_cmds)
 {

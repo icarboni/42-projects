@@ -6,11 +6,13 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:25:26 by icarboni          #+#    #+#             */
-/*   Updated: 2024/06/28 18:45:13 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 19:17:42 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../inc/minishell.h"
+
+extern int	g_status;
 
 int	get_fd(int oldfd, char *path, int flags[2])
 {

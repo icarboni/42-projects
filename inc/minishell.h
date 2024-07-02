@@ -6,7 +6,7 @@
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/25 15:15:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/07/02 19:12:07 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 19:16:25 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,6 @@
 
 # define READ_END 0
 # define WRITE_END 1
-
-extern int	g_status;
 
 typedef struct s_command
 {
