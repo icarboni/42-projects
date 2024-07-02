@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heredoc.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: lguisado <lguisado@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/15 20:49:18 by icarboni          #+#    #+#             */
-/*   Updated: 2024/07/02 00:42:53 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/07/02 00:48:47 by lguisado         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ char	*get_here_str(char *limit, char *warn)
 		if (!is_limit)
 			str1 = ft_strjoin(str1, "\n");
 		if (!is_limit)
-			str2 = ft_strjoin(str2, str1);	
+			str2 = ft_strjoin(str2, str1);
 		free(str1);
 	}
 	return (str2);
