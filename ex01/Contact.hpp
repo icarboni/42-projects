@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Contact.hpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/02 17:20:31 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/02 17:25:43 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/09/06 19:34:13 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,4 +32,5 @@ public:
 	void				set_nickname(std::string nickname);
 	void				set_secret(std::string secret);
 	void				set_number(std::string number);
+	
 };
