@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Harl.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/06 14:36:30 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/06 14:36:31 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/09/18 18:09:13 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,11 @@ Harl::Harl() {}
 Harl::~Harl() {}
 
 void	Harl::debug() const {
-	std::cout << "[DEBUG] - I love having extra bacon for my 7XL-double-cheese-triple-pickle-specialketchup burger. I really do !" << std::endl;
+	std::cout << "[DEBUG] - I love having extra bacon for my 7XL-double-cheese-triple-pickle-specialketchup burger. I really do!" << std::endl;
 }
 
 void	Harl::info() const {
-	std::cout << "[INFO] - I cannot believe adding extra bacon costs more money. You didn’t put enough bacon in my burger ! If you did, I wouldn’t be asking for more !" << std::endl;
+	std::cout << "[INFO] - I cannot believe adding extra bacon costs more money. You didn’t put enough bacon in my burger! If you did, I wouldn’t be asking for more!" << std::endl;
 }
 
 void	Harl::warning() const {
@@ -29,7 +29,7 @@ void	Harl::warning() const {
 }
 
 void	Harl::error() const {
-	std::cout << "[ERROR] - This is unacceptable ! I want to speak to the manager now.";
+	std::cout << "[ERROR] - This is unacceptable! I want to speak to the manager now.";
 }
 
 void	Harl::complain(str level) {

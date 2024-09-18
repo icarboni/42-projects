@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/06 14:35:57 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/06 14:35:58 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/09/18 17:26:34 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,23 +17,24 @@
 
 typedef std::string str;
 
-void	getNewLine(str &line, str first, str second) {
+void	getNewLine(str &line, str s1, str s2) {
 	size_t	startPos = 0;
 
-	while ((startPos = line.find(first, startPos)) != str::npos) {
-		line = line.substr(0, startPos) + second + line.substr(startPos + first.length());
-		startPos += second.length();
+	while ((startPos = line.find(s1, startPos)) != str::npos) {
+		line = line.substr(0, startPos) + s2 + line.substr(startPos + s1.length());
+		startPos += s2.length();
 	}
 }
 
 int	main(int ac, char **av) {
 	if (ac != 4) {
-		std::cout << "Usage : ./replace file_in string1 string2"; return 0;
+		std::cout << "Usage : ./replace file_in string1 string2";
+		return 0;
 	}
 	
 	str				in_file = av[1];
-	str				first = av[2];
-	str				second = av[3];
+	str				s1 = av[2];
+	str				s2 = av[3];
 	str				line;
 	str				out_file = in_file + ".replace";
 
@@ -42,7 +43,7 @@ int	main(int ac, char **av) {
 	
 	if (input.is_open()) {
 		while (std::getline(input, line)) {
-			getNewLine(line, first, second);
+			getNewLine(line, s1, s2);
 			output << line;
 			if (!input.eof())
 				output << std::endl;

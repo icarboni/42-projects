@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Zombie.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/06 14:34:24 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/06 14:34:25 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/09/18 16:35:10 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ class Zombie {
 
 		Zombie* newZombie(str name);
 		void	randomChump(str name);
+
 	private:
 		void	announce();
 		str	name;

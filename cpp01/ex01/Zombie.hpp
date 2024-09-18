@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Zombie.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/06 14:34:52 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/06 14:34:53 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/09/18 17:08:11 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,6 @@ class Zombie {
 		str		name;
 };
 
-Zombie	*zombieHorde(int n, str name);
+Zombie	*zombieHorde(int N, str name);
 
 #endif

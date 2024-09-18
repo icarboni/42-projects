@@ -1,0 +1,37 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2024/09/18 17:34:39 by icarboni          #+#    #+#              #
+#    Updated: 2024/09/18 17:34:40 by icarboni         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+NAME = animal
+
+SRCS = main.cpp Animal.cpp Dog.cpp Cat.cpp Brain.cpp
+OBJS = $(SRCS:.cpp=.o)
+
+CC = c++
+CFLAGS = -Wall -Wextra -Werror -std=c++98
+
+all: $(NAME)
+
+.cpp.o:
+	$(CC) $(CFLAGS) -c $< -o $(<:.cpp=.o)
+
+$(NAME): $(OBJS)
+	$(CC) $(OBJS) $(CFLAGS) -o $(NAME)
+
+clean:
+	@$(RM)  $(OBJS)
+
+fclean: clean
+	@$(RM) $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re

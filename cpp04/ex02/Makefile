@@ -3,28 +3,34 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+         #
+#    By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2024/09/06 14:36:46 by icarboni          #+#    #+#              #
-#    Updated: 2024/09/06 14:37:39 by icarboni         ###   ########.fr        #
+#    Created: 2024/09/18 17:35:31 by icarboni          #+#    #+#              #
+#    Updated: 2024/09/18 17:35:32 by icarboni         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-SRC = main.cpp Harl.cpp
-NAME = HarlFilter
-OBJ = $(SRC:.cpp=.o)
-FLAGS = -Wall -Wextra -Werror -std=c++98
+NAME = animal
+
+SRCS = main.cpp Animal.cpp Dog.cpp Cat.cpp Brain.cpp
+OBJS = $(SRCS:.cpp=.o)
+
+CC = c++
+CFLAGS = -Wall -Wextra -Werror -std=c++98
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	c++ $(FLAGS) $(OBJ) -o $(NAME)
+.cpp.o:
+	$(CC) $(CFLAGS) -c $< -o $(<:.cpp=.o)
+
+$(NAME): $(OBJS)
+	$(CC) $(OBJS) $(CFLAGS) -o $(NAME)
 
 clean:
-	rm -rf $(OBJ)
+	@$(RM)  $(OBJS)
 
 fclean: clean
-	rm -rf $(NAME)
+	@$(RM) $(NAME)
 
 re: fclean all
 

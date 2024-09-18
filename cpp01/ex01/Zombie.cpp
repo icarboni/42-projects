@@ -3,21 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   Zombie.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/06 14:34:56 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/06 14:34:57 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/09/18 17:06:22 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Zombie.hpp"
 
 Zombie::Zombie() {
-	std::cout << "Be careful ! a new zombie is in the house !" << std::endl;
+	std::cout << "A new zombie appeared!" << std::endl;
 }
 
 Zombie::~Zombie() {
-	std::cout << "A zombie died a second time." << std::endl;
+	std::cout << "A zombie died." << std::endl;
 }
 
 void	Zombie::announce() const {

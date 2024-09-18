@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Zombie.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/06 14:34:17 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/06 14:34:18 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/09/18 17:01:49 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 
 Zombie::Zombie(str name) {
 	this->name = name;
-	std::cout << "Be careful ! The zombie " << name << " is in the house !" << std::endl;
+	std::cout << "Be careful ! The zombie " << name << " just appeared!" << std::endl;
 }
 
 Zombie::~Zombie() {
-	std::cout << "Zombie " << this->name << " died a second time." << std::endl;
+	std::cout << "Zombie " << this->name << " died." << std::endl;
 }
 
 void	Zombie::announce() {

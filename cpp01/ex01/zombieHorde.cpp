@@ -3,22 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   zombieHorde.cpp                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/06 14:34:48 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/06 14:34:49 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/09/18 17:09:32 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Zombie.hpp"
 
-Zombie	*zombieHorde(int n, std::string name) {
+Zombie	*zombieHorde(int N, std::string name) {
 	int		i = -1;
-	Zombie	*horde = new Zombie[n];
+	Zombie	*horde = new Zombie[N];
 
-	while (++i < n) {
+	while (++i < N) {
 		horde[i].setName(name);
-		horde[i].announce();
 	}
 	return (horde);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/06 14:33:52 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/06 14:33:54 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/09/18 17:02:03 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	main() {
 	Zombie	*z = NULL;
 
-	z = z->newZombie("leM");
-	z->randomChump("leB");
+	z = z->newZombie("Foo");
+	z->randomChump("Ilenia");
 	delete z;
 }

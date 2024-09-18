@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: icarboni <icarboni@student.42malaga.com    +#+  +:+       +#+        */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/06 14:35:14 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/06 14:35:15 by icarboni         ###   ########.fr       */
+/*   Updated: 2024/09/18 17:15:34 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ int	main() {
 	str	*stringPTR = &string;
 	str	&stringREF = string;
 
-	std::cout << "string's adress : " << &string << std::endl;
-	std::cout << "string's ptr adress : " << stringPTR << std::endl;
-	std::cout << "string's ref adress : " << &stringREF << std::endl;
+	std::cout << "string's memory address : " << &string << std::endl;
+	std::cout << "string's ptr memory address : " << stringPTR << std::endl;
+	std::cout << "string's ref memory address : " << &stringREF << std::endl;
 
 	std::cout << "string's value : " << string << std::endl;
 	std::cout << "string's ptr value : " << *stringPTR << std::endl;
