@@ -5,103 +5,141 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:31:33 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:31:33 by icarboni         ###   ########.fr       */
+/*   Created: 2022/01/24 22:39:18 by shovsepy          #+#    #+#             */
+/*   Updated: 2024/09/23 18:22:34 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ClapTrap.hpp"
 
-ClapTrap::ClapTrap(void) {
-  this->hitPoints = 100;
-  this->energyPoints = 100;
-  this->attackDamage = 30;
+/* Constructors and the Destructor */
+ClapTrap::ClapTrap(void)
+{
+	std::cout << "ClapTrap: Created." << std::endl << std::endl;
+	this->hitPoints = 100;
+	this->energyPoints = 100;
+	this->attackDamage = 30;
 }
 
-ClapTrap::ClapTrap(const ClapTrap &src) {
-  std::cout << "ClapTrap got cloned\n--  Status -> Cloned  --" << std::endl;
-
-  *this = src;
+ClapTrap::ClapTrap(const ClapTrap& other)
+{
+	std::cout << "ClapTrap: Cloned." << std::endl << std::endl;
+	*this = other;  
 }
 
-ClapTrap::ClapTrap(std::string name) {
-  std::cout << "ClapTrap " << name << " is approaching\n--  Status -> Created --" << std::endl;
-
-  this->name = name;
-  this->hitPoints = 10;
-  this->energyPoints = 10;
-  this->attackDamage = 0;
+ClapTrap::ClapTrap(std::string name)
+{
+	std::cout << "ClapTrap " << name << ": Created." << std::endl << std::endl;
+	this->name = name;
+	this->hitPoints = 100;
+	this->energyPoints = 50;
+	this->attackDamage = 20;
 }
 
-ClapTrap::~ClapTrap(void) {
-  std::cout << "ClapTrap " << this->name << " is going to the scrapyard\n--  Status -> Dead  --" << std::endl;
+ClapTrap::~ClapTrap(void)
+{
+	std::cout << "ClapTrap " << this->name << ": Died." << std::endl << std::endl;
 }
 
-ClapTrap &ClapTrap::operator=(const ClapTrap &src) {
-  this->setName(src.getName());
-  this->setHitPoints(src.getHitPoints());
-  this->setEnergyPoints(src.getEnergyPoints());
-  this->setAttackDamage(src.getAttackDamage());
+/* Assignation operator overload */
+ClapTrap&			ClapTrap::operator=(const ClapTrap& other)
+{
+	this->setName(other.getName());
+	this->setHitPoints(other.getHitPoints());
+	this->setEnergyPoints(other.getEnergyPoints());
+	this->setAttackDamage(other.getAttackDamage());
 
-  return (*this);
+	return (*this);
 }
 
-const std::string &ClapTrap::getName(void) const {
-  return (this->name);
+/* Getters and Setters */
+const std::string&	ClapTrap::getName(void) const
+{
+	return (this->name);
 }
 
-unsigned int ClapTrap::getHitPoints(void) const {
-  return (this->hitPoints);
+unsigned int		ClapTrap::getHitPoints(void) const
+{
+	return (this->hitPoints);
 }
 
-unsigned int ClapTrap::getEnergyPoints(void) const {
-  return (this->energyPoints);
+unsigned int		ClapTrap::getEnergyPoints(void) const
+{
+	return (this->energyPoints);
 }
 
-unsigned int ClapTrap::getAttackDamage(void) const {
-  return (this->attackDamage);
+unsigned int		ClapTrap::getAttackDamage(void) const
+{
+	return (this->attackDamage);
 }
 
-void ClapTrap::setName(const std::string &name) {
-  this->name = name;
+void				ClapTrap::setName(const std::string& name)
+{
+	this->name = name;
 }
 
-void ClapTrap::setHitPoints(unsigned int hitPoints) {
-  this->hitPoints = hitPoints;
+void				ClapTrap::setHitPoints(unsigned int hitPoints)
+{
+	this->hitPoints = hitPoints;
 }
 
-void ClapTrap::setEnergyPoints(unsigned int energyPoints) {
-  this->energyPoints = energyPoints;
+void				ClapTrap::setEnergyPoints(unsigned int energyPoints)
+{
+	this->energyPoints = energyPoints;
 }
 
-void ClapTrap::setAttackDamage(unsigned int damage) {
-  this->attackDamage = damage;
+void				ClapTrap::setAttackDamage(unsigned int damage)
+{
+	this->attackDamage = damage;
 }
 
-void ClapTrap::attack(const std::string &target) {
-  if (this->energyPoints < 2) {
-    std::cout << "ClapTrap " << this->name << " run out of energy! ";
-    std::cout << "\nEP left -> " << this->energyPoints << "\n--  Status -> Exhausted  --" << std::endl;
-  } else {
-    this->energyPoints -= 2;
-
-    std::cout << "ClapTrap " << this->name << " is attacking " << target;
-    std::cout << "\nDamage done -> " << this->attackDamage;
-    std::cout << this->name << "\nLost 2 EP - Remaining -> " << this->energyPoints << "\n--  Status -> Attack  --" << std::endl;
-  }
+/* Action functions */
+void				ClapTrap::attack(const std::string& target)
+{
+	if (this->hitPoints == 0)
+	{
+		std::cout << "ClapTrap: " << this->name << " has no more hit Points " << std::endl;
+		return ;
+	}
+	if (this->energyPoints < 1)
+	{
+		std::cout << "ClapTrap: " << this->name << " does not have enough energy to attack" << std::endl << std::endl;
+		return ;
+	}
+	this->energyPoints -= 1;
+	std::cout << "ClapTrap: attacks " << target;
+	std::cout << " causing " << this->attackDamage << " of damage." << std::endl;
+	std::cout << "Energy: " << this->energyPoints << std::endl << std::endl;
 }
 
-void ClapTrap::takeDamage(unsigned int amount) {
-  if (amount > this->hitPoints) this->hitPoints = 0;
-  else this->hitPoints -= amount;
-
-  std::cout << "ClapTrap " << this->name << " took " << amount << " points of damage!";
-  std::cout << "\nHP Left -> " << this->hitPoints << "\n--  Status -> Damaged  --" << std::endl;
+void				ClapTrap::takeDamage(unsigned int amount)
+{
+	if (this->hitPoints == 0)
+	{
+		std::cout << "ClapTrap: " << this->name << " has no more hit Points " << std::endl;
+		return ;
+	}
+	if (amount > this->hitPoints)
+		this->hitPoints = 0;
+	else
+		this->hitPoints -= amount;
+	std::cout << "ClapTrap: takes " << amount << " of damage." << std::endl;
+	std::cout << "HitPoints: " << this->hitPoints << std::endl << std::endl;
 }
 
-void ClapTrap::beRepaired(unsigned int amount) {
-  this->hitPoints += amount;
-  
-  std::cout << "ClapTrap " << this->name << " got repaired by " << amount << " HP!";
-  std::cout << "\nHP Left -> " << this->hitPoints << "\n--  Status -> Repaired  --" << std::endl;
+void				ClapTrap::beRepaired(unsigned int amount)
+{
+	if (this->hitPoints == 0)
+	{
+		std::cout << "ClapTrap: " << this->name << " has no more hit Points." << std::endl << std::endl;
+		return ;
+	}
+	if (this->energyPoints < 1)
+	{
+		std::cout << "ClapTrap: " << this->name << " does not have enough energy to repair." << std::endl << std::endl;
+		return ;
+	}	
+	this->hitPoints += amount;
+	std::cout << "ClapTrap: got repaired by " << amount << " points." << std::endl;
+	std::cout << "HitPoints: " << this->hitPoints << std::endl << std::endl;
 }

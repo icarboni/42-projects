@@ -5,42 +5,34 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:31:15 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:31:15 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/23 17:15:53 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/23 18:09:25 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ClapTrap.hpp"
 
-int main()
+int	main()
 {
-  ClapTrap Alwaid("Alwaid");
+	ClapTrap	Ilenia("Ilenia");
+	
+	std::cout << "Hitpoints: " << Ilenia.getHitPoints() << std::endl;
+	std::cout << "Energy: " << Ilenia.getEnergyPoints() << std::endl;
+	std::cout << "Attack Damage: " << Ilenia.getAttackDamage() << std::endl << std::endl;
 
-  /*  --  SETTING UP ALWAID  --  */
-  Alwaid.setAttackDamage(7);
+	Ilenia.setAttackDamage(2);
+	std::cout << "Hitpoints: " << Ilenia.getHitPoints() << std::endl;
+	std::cout << "Energy: " << Ilenia.getEnergyPoints() << std::endl;
+	std::cout << "Attack Damage: " << Ilenia.getAttackDamage() << std::endl << std::endl;
+	
+	Ilenia.attack("Norminette");
+	Ilenia.attack("Cub3D");
+	Ilenia.takeDamage(3);
+	Ilenia.takeDamage(4);
+	Ilenia.beRepaired(10);
+	Ilenia.attack("Minishell");
+	Ilenia.attack("Inception");
+	Ilenia.attack("CPPs");
+	Ilenia.attack("Transcendence");
 
-  /*  --  CLAPTRAP INFO  --  */
-  std::cout << "\n  -- CLAPTRAP APPEARS --  \n";
-  std::cout << "-Alwaid Windrunner - The Horde Warchief\n";
-  std::cout << "--> HP: " << Alwaid.getHitPoints() << "\n";
-  std::cout << "--> EP: " << Alwaid.getEnergyPoints() << "\n";
-  std::cout << "--> DPS: " << Alwaid.getAttackDamage() << "\n";
-  std::cout << "--> Status: Active" << std::endl;
-
-  /*  --  FIGHT BEGINS  --  */
-  std::cout << "\nAlwaid enters Teldrassil burning it to the ground!\n" << std::endl;
-
-  Alwaid.attack("Alliance Troops");
-  Alwaid.attack("Alliance Healers");
-  Alwaid.takeDamage(5);
-  Alwaid.attack("Alliance Healers");
-  Alwaid.beRepaired(3);
-  Alwaid.attack("Alliance DPS");
-  Alwaid.takeDamage(2);
-  Alwaid.takeDamage(5);
-  Alwaid.attack("Alliance Alwaids");
-  Alwaid.beRepaired(4);
-  Alwaid.attack("Jaina Proudmoore");
-
-  std::cout << "\nHorde is victorious!\n" << std::endl;
 }

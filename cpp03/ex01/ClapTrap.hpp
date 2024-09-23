@@ -5,43 +5,40 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:31:23 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:31:23 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/23 17:15:49 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/23 18:14:45 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
-#include <string>
 #include <iostream>
+#include <string>
 
 class ClapTrap {
-	public:
-		ClapTrap(void);
-		ClapTrap(const ClapTrap &src);
-		ClapTrap(std::string name);
-		~ClapTrap(void);
-
-		ClapTrap &operator=(const ClapTrap &src);
-
-		const std::string &getName(void) const;
-
-		unsigned int getHitPoints(void) const;
-		unsigned int getEnergyPoints(void) const;
-		unsigned int getAttackDamage(void) const;
-
-		void setName(const std::string &name);
-		void setHitPoints(unsigned int hitPoints);
-		void setEnergyPoints(unsigned int energyPoints);
-		void setAttackDamage(unsigned int damage);
-
-		void attack(const std::string &target);
-		void takeDamage(unsigned int amount);
-		void beRepaired(unsigned int amount);
-
 	protected:
-		std::string name;
-		unsigned int hitPoints;
-		unsigned int energyPoints;
-		unsigned int attackDamage;
+		std::string		name;
+		unsigned int	hitPoints;
+		unsigned int	energyPoints;
+		unsigned int	attackDamage;
+	public:
+		ClapTrap();
+		ClapTrap(const ClapTrap& other);
+		ClapTrap(std::string name);
+		~ClapTrap();
+
+		ClapTrap&			operator=(const ClapTrap& other);
+
+		const std::string&	getName(void) const;
+		unsigned int		getHitPoints(void) const;
+		unsigned int		getEnergyPoints(void) const;
+		unsigned int		getAttackDamage(void) const;
+		void				setName(const std::string& name);
+		void				setHitPoints(unsigned int hitPoints);
+		void				setEnergyPoints(unsigned int energyPoints);
+		void				setAttackDamage(unsigned int damage);
+
+		void				attack(const std::string& target);
+		void				takeDamage(unsigned int amount);
+		void				beRepaired(unsigned int amount);
 };

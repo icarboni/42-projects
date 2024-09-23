@@ -5,42 +5,54 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:31:46 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:31:46 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/18 17:31:28 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/18 17:31:28 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScavTrap.hpp"
 
-ScavTrap::ScavTrap(void) : ClapTrap() {}
-
-ScavTrap::ScavTrap(const std::string &name) : ClapTrap(name) {
-  std::cout << "ScavTrap " << name << " is approaching\n--  Status -> Created --" << std::endl;
+ScavTrap::ScavTrap(void) : ClapTrap()
+{
+	std::cout << "ScavTrap: default constructor called. Using ClapTrap." << std::endl << std::endl;
 }
 
-ScavTrap::ScavTrap(const ScavTrap &src) : ClapTrap(src) {
-  std::cout << "ScavTrap " << this->name << " got cloned\n--  Status -> Cloned  --" << std::endl;
+ScavTrap::ScavTrap(const std::string& name) : ClapTrap(name)
+{
+	std::cout << "ScavTrap " << this->name << ": Created. Using ClapTrap." << std::endl << std::endl;
 }
 
-ScavTrap::~ScavTrap(void) {
-  std::cout << "ScavTrap " << this->name << " goes to the scrapyard\n--  Status -> Dead  --" << std::endl;
+ScavTrap::ScavTrap(const ScavTrap& other) : ClapTrap(other)
+{
+	std::cout << "ScavTrap: Cloned" << std::endl << std::endl;
 }
 
-void ScavTrap::attack(const std::string &target) {
-  if (this->energyPoints < 5) {
-    std::cout << "ScavTrap " << this->name << " ran out of energy";
-    std::cout << "\nEP Left -> " << this->energyPoints << "\n--  Status -> Exhausted  --" << std::endl;
-  }
-  else {
-    this->energyPoints -= 5;
-
-    std::cout << "ScavTrap " << this->name << " is attacking " << target;
-    std::cout << "\nDamage Done -> " << this->attackDamage;
-    std::cout << "\nEP Left -> " << this->energyPoints << "\n--  Status -> Attack  --" << std::endl;
-  }
+ScavTrap::~ScavTrap(void)
+{
+	std::cout << "ScavTrap " << this->name << ": Died." << std::endl << std::endl;
 }
 
-void ScavTrap::guardGate(void) const {
-  std::cout << "ScavTrap " << this->name << " is guarding the gate";
-  std::cout << "\n--  Status -> Guarding  --" << std::endl;
+void ScavTrap::attack(const std::string& target)
+{
+	if (this->hitPoints == 0)
+	{
+		std::cout << "ScavTrap: " << this->name << " has no more hit Points " << std::endl;
+		return ;
+	}
+	if (this->energyPoints < 1)
+	{
+		std::cout << "ScavTrap: " << this->name << " does not have enough energy to attack" << std::endl << std::endl;
+		return ;
+	}
+	this->energyPoints -= 1;
+	std::cout << "ScavTrap: attacks " << target;
+	std::cout << " causing " << this->attackDamage << " of damage." << std::endl;
+	std::cout << "Energy: " << this->energyPoints << std::endl << std::endl;
 }
+
+void	ScavTrap::guardGate(void) const
+{
+	std::cout << "ScavTrap: " << this->name << " is in gatekeeper mode" << std::endl << std::endl;
+}
+
+

@@ -16,14 +16,14 @@
 
 class ScavTrap : public ClapTrap
 {
-public:
-  ScavTrap(const std::string &name);
-  ScavTrap(const ScavTrap &src);
-  ScavTrap(void);
-  ~ScavTrap(void);
+  public:
+    ScavTrap();
+    ScavTrap(const std::string &name);
+    ScavTrap(const ScavTrap &src);
+    ~ScavTrap(void);
 
-  using ClapTrap::operator=;
+    using ClapTrap::operator=;
 
-  void attack(const std::string &target);
-  void guardGate(void) const;
+    void attack(const std::string &target);
+    void guardGate() const;
 };

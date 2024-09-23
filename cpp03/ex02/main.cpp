@@ -14,35 +14,20 @@
 
 int main()
 {
-  FragTrap temp("Alwaid");
-  FragTrap Alwaid("No name");
+  FragTrap Ilenia("Ilenia");
 
-  /*  --  SETTING UP ALWAID  --  */
-  temp.setEnergyPoints(7);
-  Alwaid = temp;
+  std::cout << "HitPoints: " << Ilenia.getHitPoints() << std::endl;
+  std::cout << "EnergyPoints: " << Ilenia.getEnergyPoints() << std::endl;
+  std::cout << "Attack Damage: " << Ilenia.getAttackDamage()  << std::endl << std::endl;
 
-  /*  --  FRAGTRAP INFO  --  */
-  std::cout << "\n  -- FRAGTRAP APPEARS --  \n";
-  std::cout << "-Alwaid Windrunner - The Horde Warchief\n";
-  std::cout << "--> HP: " << Alwaid.getHitPoints() << "\n";
-  std::cout << "--> EP: " << Alwaid.getEnergyPoints() << "\n";
-  std::cout << "--> DPS: " << Alwaid.getAttackDamage() << "\n";
-  std::cout << "--> Status: Active" << std::endl;
+  Ilenia.attack("Norminette");
+	Ilenia.attack("Cub3D");
+	Ilenia.takeDamage(3);
+	Ilenia.takeDamage(4);
+	Ilenia.beRepaired(10);
+	Ilenia.attack("Minishell");
+	Ilenia.attack("Inception");
+	Ilenia.highFivesGuys();
+	return (0);
 
-  /*  --  FIGHT BEGINS  --  */
-  std::cout << "\nAlwaid enters Orgrimmar fighting the Alliance!\n" << std::endl;
-
-  Alwaid.attack("Alliance Troops");
-  Alwaid.attack("Alliance Healers");
-  Alwaid.takeDamage(5);
-  Alwaid.attack("Alliance Healers");
-  Alwaid.beRepaired(3);
-  Alwaid.attack("Alliance DPS");
-  Alwaid.takeDamage(2);
-  Alwaid.takeDamage(5);
-  Alwaid.attack("Alliance Alwaids");
-  Alwaid.beRepaired(4);
-  Alwaid.attack("Jaina Proudmoore");
-
-  std::cout << "\nHorde is victorious!\n" << std::endl;
 }

@@ -5,46 +5,29 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:31:25 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:31:25 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/23 17:15:53 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/23 18:11:28 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "ClapTrap.hpp"
 #include "ScavTrap.hpp"
 
-int main()
+int	main()
 {
-  ScavTrap temp("Alwaid");
-  ScavTrap Alwaid("No name");
+	ScavTrap	Ilenia("Ilenia");
+	
+	std::cout << "Hitpoints: " << Ilenia.getHitPoints() << std::endl;
+	std::cout << "Energy: " << Ilenia.getEnergyPoints() << std::endl;
+	std::cout << "Attack Damage: " << Ilenia.getAttackDamage() << std::endl << std::endl;
 
-  /*  --  SETTING UP ALWAID  --  */
-  temp.setAttackDamage(77);
-  Alwaid = temp;
-
-  /*  --  SCAVTRAP INFO  --  */
-  std::cout << "\n  -- SCAVTRAP APPEARS --  \n";
-  std::cout << "-Alwaid Windrunner - The Horde Warchief\n";
-  std::cout << "--> HP: " << Alwaid.getHitPoints() << "\n";
-  std::cout << "--> EP: " << Alwaid.getEnergyPoints() << "\n";
-  std::cout << "--> DPS: " << Alwaid.getAttackDamage() << "\n";
-  std::cout << "--> Status: Active" << std::endl;
-
-  /*  --  FIGHT BEGINS  --  */
-  std::cout << "\nAlwaid enters Undercity fighting the Alliance!\n" << std::endl;
-
-  Alwaid.attack("Alliance Troops");
-  Alwaid.attack("Alliance Healers");
-  Alwaid.takeDamage(55);
-  Alwaid.attack("Alliance Healers");
-  Alwaid.beRepaired(33);
-  Alwaid.attack("Alliance DPS");
-  Alwaid.takeDamage(22);
-  Alwaid.takeDamage(55);
-  Alwaid.attack("Alliance Alwaids");
-  Alwaid.beRepaired(44);
-  Alwaid.attack("Jaina Proudmoore");
-
-  std::cout << "\nHorde is victorious!\n" << std::endl;
-  Alwaid.guardGate();
-  std::cout << "\nAlwaid is guarding the gate of Undercity\n" << std::endl;
+	Ilenia.attack("Norminette");
+	Ilenia.attack("Cub3D");
+	Ilenia.takeDamage(3);
+	Ilenia.takeDamage(4);
+	Ilenia.beRepaired(10);
+	Ilenia.attack("Minishell");
+	Ilenia.attack("Inception");
+	Ilenia.guardGate();
+	return (0);
 }
