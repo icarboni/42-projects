@@ -5,61 +5,50 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:34:21 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:34:23 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/24 16:11:05 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/24 16:30:29 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Cat.hpp"
 
-Cat::Cat() : type("Cat")
+Cat::Cat(void)
 {
-    this->brain = new Brain();
-    std::cout << "Cat created" << std::endl;
+	this->type = "Cat";
+	this->brain = new Brain();
+	std::cout << "Cat default constructor" << std::endl;
+	return;
 }
 
-Cat::~Cat()
+Cat::~Cat(void)
 {
-    delete this->brain;
-    std::cout << "Cat destroyed" << std::endl;
+	std::cout << "Cat destructor" << std::endl;
+	delete this->brain;
+	return;
 }
 
-Cat::Cat(const Cat &src) : Animal(src)
+Cat::Cat(const Cat &other) : Animal(other)
 {
-    this->brain = new Brain(*src.getBrain());
-    std::cout << "Cat cloned" << std::endl;
+	std::cout << "Cat copy constructor" << std::endl;
+	this->brain = new Brain();
+	*this = other;
+	return;
 }
 
-Cat &Cat::operator=(const Cat &src)
+Cat	&Cat::operator=(const Cat &other)
 {
-    Animal::operator=(src);
-    *this->brain = *src.getBrain();
-
-    std::cout << "Cat assigned" << std::endl;
-    return (*this);
+	std::cout << "Cat operator=() overload" << std::endl;
+	this->type = other.type;
+	*(this->brain) = *(other.brain);
+	return (*this);
 }
 
-void Cat::makeSound() const
+void	Cat::makeSound(void) const
 {
-    std::cout << "Meow Meow" << std::endl;
+	std::cout << "Meow" << std::endl;
 }
 
-std::string Cat::getType() const
+Brain	*Cat::get_brain() const
 {
-    return (this->type);
-}
-
-void Cat::setType(std::string type)
-{
-    this->type = type;
-}
-
-Brain *Cat::getBrain() const
-{
-    return (this->brain);
-}
-
-void Cat::setBrain(Brain *brain)
-{
-    this->brain = brain;
+	return (this->brain);
 }

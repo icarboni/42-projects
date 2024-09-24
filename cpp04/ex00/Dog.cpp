@@ -5,47 +5,41 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:33:46 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:33:47 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/24 16:10:08 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/24 16:30:29 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Dog.hpp"
 
-Dog::Dog() : type("Dog")
+Dog::Dog(void)
 {
-    std::cout << "Dog created" << std::endl;
+	this->type = "Dog";
+	std::cout << "Dog default constructor" << std::endl;
+	return;
 }
 
-Dog::~Dog()
+Dog::~Dog(void)
 {
-    std::cout << "Dog destroyed" << std::endl;
+	std::cout << "Dog destructor" << std::endl;
+	return;
 }
 
-Dog::Dog(const Dog &src) : Animal(src)
+Dog::Dog(Dog const &other) : Animal(other)
 {
-    std::cout << "Dog cloned" << std::endl;
-    *this = src;
+	std::cout << "Dog copy constructor" << std::endl;
+	*this = other;
+	return;
 }
 
-Dog &Dog::operator=(const Dog &src)
+Dog	&Dog::operator=(const Dog &other)
 {
-    if (this != &src)
-        this->type = src.type;
-    return (*this);
+	std::cout << "Dog operator=() overload" << std::endl;
+	this->type = other.getType();
+	return (*this);
 }
 
-void Dog::makeSound() const
+void	Dog::makeSound(void) const
 {
-    std::cout << "Woof Woof" << std::endl;
-}
-
-std::string Dog::getType() const
-{
-    return (this->type);
-}
-
-void Dog::setType(std::string type)
-{
-    this->type = type;
+	std::cout << "Woof" << std::endl;
 }

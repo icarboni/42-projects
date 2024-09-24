@@ -5,54 +5,75 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:34:35 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:34:37 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/24 16:11:22 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/24 16:46:03 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Animal.hpp"
 #include "Dog.hpp"
 #include "Cat.hpp"
+#include "Brain.hpp"
 
-int main()
+int	main( void )
 {
-    const Animal *dog = new Dog();
-    const Animal *cat = new Cat();
+	Animal *tab[4];
+	Brain *cat_brain;
+	Brain *dog_brain;
 
-    Brain *brain;
-    brain = dog->getBrain();
-    brain->setIdea(0, "I want to eat some sausages");
-    brain->setIdea(1, "I want to play with a ball");
+	for (int i = 0; i < 4; i++)
+	{
+		if (i < 2)
+		{
+			tab[i] = new Dog();
+			tab[i]->makeSound();
+		}
+		else
+		{
+			tab[i] = new Cat();
+			tab[i]->makeSound();
+		}
+		std::cout << std::endl;
+	}
+	dog_brain = tab[0]->get_brain();
+	cat_brain = tab[2]->get_brain();
+	
+	cat_brain->ideas[0] = dog_brain->ideas[0] = "Idea 0";
+	cat_brain->ideas[1] = dog_brain->ideas[1] = "Idea 1";
+	cat_brain->ideas[2] = dog_brain->ideas[2] = "Idea 2";
+	cat_brain->ideas[3] = dog_brain->ideas[3] = "Idea 3";
+	cat_brain->ideas[4] = dog_brain->ideas[4] = "[...]";
+	
+	std::cout << std::endl << std::endl;
+	std::cout << tab[0]->get_brain()->ideas[0] << std::endl;
+	*(tab[1]) = *(tab[0]);
+	std::cout << tab[1]->get_brain()->ideas[1] << std::endl;
+	std::cout << std::endl << std::endl;
+	std::cout << tab[2]->get_brain()->ideas[2] << std::endl;
+	*(tab[3]) = *(tab[2]);
+	std::cout << tab[3]->get_brain()->ideas[3] << std::endl;
+	std::cout << std::endl << std::endl;
 
-    brain = cat->getBrain();
-    brain->setIdea(0, "I want to eat some Churu");
-    brain->setIdea(1, "I want to play with a mouse");
+	delete tab[0];
+	std::cout << std::endl;
+	delete tab[1];
+	std::cout << std::endl;
+	delete tab[2];
+	std::cout << std::endl;
+	delete tab[3];
+	std::cout << std::endl << std::endl;
+	
+	const Animal* j = new Dog();
+	const Animal* i = new Cat();
+	delete j;
+	delete i;
 
-    const Animal *dog2 = new Dog(*static_cast<const Dog *>(dog));
-    const Animal *cat2 = new Cat(*static_cast<const Cat *>(cat));
+	std::cout << std::endl << std::endl;
 
-    std::cout << "Dog idea 0: " << dog->getBrain()->getIdea(0) << std::endl;
-    std::cout << "Dog idea 1: " << dog->getBrain()->getIdea(1) << std::endl;
+	Dog a;
+	std::cout << std::endl << std::endl;
+	Dog b(a);
+	std::cout << std::endl << std::endl;
 
-    std::cout << "*-------------------*" << std::endl;
-
-    std::cout << "Dog2 idea 0: " << dog2->getBrain()->getIdea(0) << std::endl;
-    std::cout << "Dog2 idea 1: " << dog2->getBrain()->getIdea(1) << std::endl;
-
-    std::cout << "*-------------------*" << std::endl;
-
-    std::cout << "Cat idea 0: " << cat->getBrain()->getIdea(0) << std::endl;
-    std::cout << "Cat idea 1: " << cat->getBrain()->getIdea(1) << std::endl;
-
-    std::cout << "*-------------------*" << std::endl;
-
-    std::cout << "Cat2 idea 0: " << cat2->getBrain()->getIdea(0) << std::endl;
-    std::cout << "Cat2 idea 1: " << cat2->getBrain()->getIdea(1) << std::endl;
-
-    delete dog;
-    delete cat;
-    delete dog2;
-    delete cat2;
-
-    return (0);
+	return (0);
 }

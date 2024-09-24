@@ -5,34 +5,30 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:35:24 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:35:25 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/24 16:12:06 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/24 16:12:52 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
+#include "Brain.hpp"
 #include "Animal.hpp"
 
 class Dog : public Animal
 {
-protected:
-    std::string type;
+	private :
 
-public:
-    Dog();
-    virtual ~Dog();
-    Dog(const Dog &src);
-    Dog &operator=(const Dog &src);
+	Brain *brain;
 
-    std::string getType() const;
-    void setType(std::string type);
+	public :
 
-    virtual void makeSound() const;
+	Dog();
+	virtual ~Dog();
+	Dog(const Dog &other);
+	Dog &operator=(const Dog &other);
 
-    virtual Brain *getBrain() const;
-    void setBrain(Brain *brain);
+	void makeSound() const;
 
-private:
-    Brain *brain;
+	Brain *get_brain(void) const;
 };

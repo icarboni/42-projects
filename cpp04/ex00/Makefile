@@ -5,33 +5,30 @@
 #                                                     +:+ +:+         +:+      #
 #    By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2024/09/18 17:33:58 by icarboni          #+#    #+#              #
-#    Updated: 2024/09/18 17:33:59 by icarboni         ###   ########.fr        #
+#    Created: 2024/09/24 16:15:10 by icarboni          #+#    #+#              #
+#    Updated: 2024/09/24 16:17:05 by icarboni         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
+SRC = main.cpp Animal.cpp Dog.cpp Cat.cpp WrongAnimal.cpp WrongCat.cpp
+OBJ = $(SRC:.cpp=.o)
+CC = g++
+RM = rm -f
+FLAGS = -Wall -Wextra -Werror -std=c++98 
+
 NAME = animal
-
-SRCS = main.cpp Animal.cpp Dog.cpp Cat.cpp
-OBJS = $(SRCS:.cpp=.o)
-
-CC = c++
-CFLAGS = -Wall -Wextra -Werror -std=c++98
 
 all: $(NAME)
 
-.cpp.o:
-	$(CC) $(CFLAGS) -c $< -o $(<:.cpp=.o)
-
-$(NAME): $(OBJS)
-	$(CC) $(OBJS) $(CFLAGS) -o $(NAME)
+$(NAME): $(OBJ)
+	$(CC) $(FLAGS) $(OBJ) -o $(NAME)
 
 clean:
-	@$(RM)  $(OBJS)
+	$(RM) $(OBJ)
 
 fclean: clean
-	@$(RM) $(NAME)
+	$(RM) $(NAME)
 
-re: fclean all
+re: fclean $(NAME)
 
 .PHONY: all clean fclean re

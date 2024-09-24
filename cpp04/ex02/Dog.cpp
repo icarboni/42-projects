@@ -5,62 +5,50 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:35:20 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:35:22 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/24 16:12:02 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/24 16:30:29 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Dog.hpp"
 
-Dog::Dog() : type("Dog")
+Dog::Dog(void)
 {
-    this->brain = new Brain();
-    std::cout << "Dog created" << std::endl;
+	this->type = "Dog";
+	this->brain = new Brain();
+	std::cout << "Dog default constructor" << std::endl;
+	return;
 }
 
-Dog::~Dog()
+Dog::~Dog(void)
 {
-    delete this->brain;
-    std::cout << "Dog destroyed" << std::endl;
+	std::cout << "Dog destructor" << std::endl;
+	delete this->brain;
+	return;
 }
 
-Dog::Dog(const Dog &src) : Animal(src)
+Dog::Dog(Dog const &other)
 {
-
-    this->brain = new Brain(*src.getBrain());
-    std::cout << "Dog cloned" << std::endl;
+	std::cout << "Dog copy constructor" << std::endl;
+	this->brain = new Brain();
+	*this = other;
+	return;
 }
 
-Dog &Dog::operator=(const Dog &src)
+Dog	&Dog::operator=(const Dog &other)
 {
-    Animal::operator=(src);
-    *this->brain = *src.getBrain();
-
-    std::cout << "Dog assigned" << std::endl;
-    return (*this);
+	std::cout << "Dog operator=() overload" << std::endl;
+	this->type = other.type;
+	*(this->brain) = *(other.brain);
+	return (*this);
 }
 
-void Dog::makeSound() const
+void	Dog::makeSound(void) const
 {
-    std::cout << "Woof Woof" << std::endl;
+	std::cout << "Woof" << std::endl;
 }
 
-std::string Dog::getType() const
+Brain	*Dog::get_brain(void) const
 {
-    return (this->type);
-}
-
-void Dog::setType(std::string type)
-{
-    this->type = type;
-}
-
-Brain *Dog::getBrain() const
-{
-    return (this->brain);
-}
-
-void Dog::setBrain(Brain *brain)
-{
-    this->brain = brain;
+	return (this->brain);
 }

@@ -5,26 +5,25 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:34:16 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:34:18 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/24 16:11:00 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/24 16:11:02 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
 #include <iostream>
+#include <string>
+#include <cstring>
 
 class Brain
 {
-protected:
-    std::string ideas[100];
+	public :
 
-public:
-    Brain();
-    virtual ~Brain();
-    Brain(const Brain &src);
-    Brain &operator=(const Brain &src);
+	Brain();
+	~Brain();
+	Brain(const Brain &other);
+	Brain &operator=(const Brain &oterh);
 
-    std::string getIdea(int index) const;
-    void setIdea(int index, std::string idea);
+	std::string	ideas[100];
 };

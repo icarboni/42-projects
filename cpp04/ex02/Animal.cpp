@@ -5,52 +5,46 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:34:57 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:34:59 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/24 16:11:40 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/24 16:35:53 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Animal.hpp"
 
-Animal::Animal() : type("Animal")
+Animal::Animal(void) : type("Animal")
 {
-    std::cout << "Animal created with default constructor" << std::endl;
+	std::cout << "Animal default constructor" << std::endl;
+	return;
 }
 
-Animal::Animal(std::string const &type) : type(type)
+Animal::~Animal(void)
 {
-    std::cout << "Animal created" << std::endl;
+	std::cout << "Animal destructor" << std::endl;
+	return;
 }
 
-Animal::~Animal()
+Animal::Animal(Animal const &other)
 {
-    std::cout << "Animal destroyed" << std::endl;
+	std::cout << "Animal copy constructor" << std::endl;
+	*this = other;
+	return;
 }
 
-Animal::Animal(const Animal &src)
+Animal &Animal::operator=(Animal const &other)
 {
-    std::cout << "Animal cloned" << std::endl;
-    *this = src;
+	std::cout << "Animal operator=() overload" << std::endl;
+	this->type = other.getType();
+	*(this->get_brain()) = *(other.get_brain());
+	return *this;
 }
 
-Animal &Animal::operator=(const Animal &src)
+std::string	Animal::getType(void) const
 {
-    if (this != &src)
-        this->type = src.type;
-    return (*this);
+	return (this->type);
 }
 
-void Animal::makeSound() const
+Brain *Animal::get_brain(void) const
 {
-    std::cout << "Animal sound" << std::endl;
-}
-
-std::string Animal::getType() const
-{
-    return (this->type);
-}
-
-void Animal::setType(std::string type)
-{
-    this->type = type;
+	return (NULL);
 }

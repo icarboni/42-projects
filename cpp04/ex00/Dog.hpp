@@ -5,10 +5,11 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:33:50 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:33:52 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/24 16:10:15 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/24 16:10:16 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #pragma once
 
@@ -16,17 +17,12 @@
 
 class Dog : public Animal
 {
-protected:
-    std::string type;
+	public :
 
-public:
-    Dog();
-    virtual ~Dog();
-    Dog(const Dog &src);
-    Dog &operator=(const Dog &src);
+	Dog();
+	virtual ~Dog();
+	Dog(const Dog &other);
+	Dog &operator=(const Dog &other);
 
-    std::string getType() const;
-    void setType(std::string type);
-
-    virtual void makeSound() const;
+	virtual void makeSound() const;
 };

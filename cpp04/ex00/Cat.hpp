@@ -5,10 +5,11 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:33:41 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:33:44 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/24 16:10:03 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/24 16:10:04 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #pragma once
 
@@ -16,17 +17,12 @@
 
 class Cat : public Animal
 {
-protected:
-    std::string type;
+	public :
 
-public:
-    Cat();
-    virtual ~Cat();
-    Cat(const Cat &src);
-    Cat &operator=(const Cat &src);
+	Cat();
+	virtual ~Cat();
+	Cat(const Cat &other);
+	Cat &operator=(const Cat &other);
 
-    std::string getType() const;
-    void setType(std::string type);
-
-    virtual void makeSound() const;
+	virtual void makeSound() const;
 };

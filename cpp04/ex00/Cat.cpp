@@ -5,47 +5,41 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/18 17:33:37 by icarboni          #+#    #+#             */
-/*   Updated: 2024/09/18 17:33:39 by icarboni         ###   ########.fr       */
+/*   Created: 2024/09/24 16:09:58 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/24 16:30:29 by icarboni         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Cat.hpp"
 
-Cat::Cat() : type("Cat")
+Cat::Cat(void)
 {
-    std::cout << "Cat created" << std::endl;
+	this->type = "Cat";
+	std::cout << "Cat default constructor" << std::endl;
+	return;
 }
 
-Cat::~Cat()
+Cat::~Cat(void)
 {
-    std::cout << "Cat destroyed" << std::endl;
+	std::cout << "Cat destructor" << std::endl;
+	return;
 }
 
-Cat::Cat(const Cat &src) : Animal(src)
+Cat::Cat(const Cat &other) : Animal(other)
 {
-    std::cout << "Cat cloned" << std::endl;
-    *this = src;
+	std::cout << "Cat copy constructor" << std::endl;
+	*this = other;
+	return;
 }
 
-Cat &Cat::operator=(const Cat &src)
+Cat	&Cat::operator=(const Cat &other)
 {
-    if (this != &src)
-        this->type = src.type;
-    return (*this);
+	std::cout << "Cat operator=() overload" << std::endl;
+	this->type = other.getType();
+	return (*this);
 }
 
-void Cat::makeSound() const
+void	Cat::makeSound(void) const
 {
-    std::cout << "Meow Meow" << std::endl;
-}
-
-std::string Cat::getType() const
-{
-    return (this->type);
-}
-
-void Cat::setType(std::string type)
-{
-    this->type = type;
+	std::cout << "Meow" << std::endl;
 }
