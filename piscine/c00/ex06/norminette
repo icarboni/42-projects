@@ -1,0 +1,18 @@
+2022-08-10T18:07:35 Created temporary directory: /private/var/folders/zz/zyxvpxvq6csfxvn_n000cdch0033b4/T/pip-ephem-wheel-cache-9bi86hpz
+2022-08-10T18:07:35 Created temporary directory: /private/var/folders/zz/zyxvpxvq6csfxvn_n000cdch0033b4/T/pip-req-tracker-d4s9_j_g
+2022-08-10T18:07:35 Created requirements tracker '/private/var/folders/zz/zyxvpxvq6csfxvn_n000cdch0033b4/T/pip-req-tracker-d4s9_j_g'
+2022-08-10T18:07:35 Created temporary directory: /private/var/folders/zz/zyxvpxvq6csfxvn_n000cdch0033b4/T/pip-install-2uk2cmzj
+2022-08-10T18:07:35 Cleaning up...
+2022-08-10T18:07:35 Removed build tracker '/private/var/folders/zz/zyxvpxvq6csfxvn_n000cdch0033b4/T/pip-req-tracker-d4s9_j_g'
+2022-08-10T18:07:35 ERROR: You must give at least one requirement to install (see "pip help install")
+2022-08-10T18:07:35 Exception information:
+2022-08-10T18:07:35 Traceback (most recent call last):
+2022-08-10T18:07:35   File "/Library/Frameworks/Python.framework/Versions/3.7/lib/python3.7/site-packages/pip/_internal/cli/base_command.py", line 179, in main
+2022-08-10T18:07:35     status = self.run(options, args)
+2022-08-10T18:07:35   File "/Library/Frameworks/Python.framework/Versions/3.7/lib/python3.7/site-packages/pip/_internal/commands/install.py", line 289, in run
+2022-08-10T18:07:35     self.name, wheel_cache
+2022-08-10T18:07:35   File "/Library/Frameworks/Python.framework/Versions/3.7/lib/python3.7/site-packages/pip/_internal/cli/base_command.py", line 306, in populate_requirement_set
+2022-08-10T18:07:35     '(see "pip help %(name)s")' % opts)
+2022-08-10T18:07:35 pip._internal.exceptions.CommandError: You must give at least one requirement to install (see "pip help install")
+2022-08-10T18:07:35 You are using pip version 19.0.3, however version 22.2.2 is available.
+2022-08-10T18:07:35 You should consider upgrading via the 'pip install --upgrade pip' command.
