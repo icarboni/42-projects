@@ -1,0 +1,28 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Brain.hpp                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: icarboni <icarboni@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/09/24 16:11:52 by icarboni          #+#    #+#             */
+/*   Updated: 2024/09/24 16:11:54 by icarboni         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#pragma once
+
+#include <iostream>
+#include <string>
+
+class Brain
+{
+	public :
+
+	Brain();
+	~Brain();
+	Brain(const Brain &other);
+	Brain &operator=(const Brain &oterh);
+
+	std::string	ideas[100];
+};
